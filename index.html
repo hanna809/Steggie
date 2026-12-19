@@ -1,0 +1,1205 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Adventures of Steggie</title>
+<meta name="claude:search" content="A dated picture storybook of short illustrated kids' stories about a purple toy stegosaurus skeleton and her friends. Readers tap through ten-page stories, newest first, and hunt for a hidden mini dinosaur in each one to collect it in a dino card deck. Warm, golden photo-style pictures like a children's picture book or bedtime story app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lilac:#b58ad6; --deep:#5b2d82; --soft:#f4ecfb; --cream:#fffaf3; --ink:#2e1a40; --sun:#ffc94d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);
+    background:var(--soft);
+    background-image:radial-gradient(circle at 15% 10%,#e8d7f7 0 18%,transparent 19%),radial-gradient(circle at 90% 85%,#e8d7f7 0 14%,transparent 15%);
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+
+  /* Home */
+  .home{padding:28px 18px 40px}
+  .title{text-align:center;margin:8px 0 6px}
+  .title small{display:block;font-size:18px;font-weight:500;color:var(--lilac);letter-spacing:.5px}
+  .title h1{font-size:40px;line-height:1.05;color:var(--deep);font-weight:700}
+  .sub{text-align:center;font-size:17px;color:#7a5f93;margin-bottom:22px}
+  .story-card{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:#fff;border:0;border-radius:22px;padding:10px;margin-bottom:14px;
+    box-shadow:0 4px 0 #d9c3ee,0 8px 20px rgba(91,45,130,.10);cursor:pointer;font:inherit;color:inherit;
+    transition:transform .12s;
+  }
+  .story-card:active{transform:scale(.97)}
+  .story-card img{width:96px;height:96px;object-fit:cover;border-radius:16px;flex:none}
+  .story-card .n{font-size:14px;font-weight:600;color:var(--lilac);text-transform:uppercase;letter-spacing:.6px}
+  .story-card .t{font-size:22px;font-weight:600;color:var(--deep);line-height:1.15}
+  .story-card .p{font-size:15px;color:#8a7499;margin-top:2px}
+  .foot{text-align:center;font-size:14px;color:#9b86ad;margin-top:18px}
+
+  /* Reader */
+  .reader{display:none;flex-direction:column;min-height:100vh;min-height:100dvh;padding:12px 14px 18px}
+  .bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .btn-home{border:0;background:#fff;color:var(--deep);font:600 16px 'Fredoka';padding:9px 14px;border-radius:999px;box-shadow:0 3px 0 #d9c3ee;cursor:pointer}
+  .story-name{font-size:16px;font-weight:600;color:var(--lilac);text-align:right;flex:1;margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .page{flex:1;display:flex;flex-direction:column;background:var(--cream);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 #d9c3ee,0 12px 30px rgba(91,45,130,.12);touch-action:pan-y}
+  .page img{width:100%;max-height:58vh;max-height:58dvh;object-fit:contain;display:block;background:#efe4f8}
+  .text{padding:18px 20px 20px;font-size:25px;line-height:1.38;font-weight:500;flex:1;display:flex;align-items:center}
+  .text b{color:var(--deep);font-weight:700}
+  .the-end{font-size:34px;color:var(--deep);font-weight:700;text-align:center;width:100%}
+  .nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+  .arrow{width:64px;height:64px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:30px;cursor:pointer;box-shadow:0 4px 0 #3c1c58;flex:none}
+  .arrow:disabled{opacity:.25}
+  .arrow:active{transform:translateY(2px);box-shadow:0 2px 0 #3c1c58}
+  .dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .dot{width:12px;height:12px;border-radius:50%;background:#dcc8ee}
+  .dot.on{background:var(--deep);transform:scale(1.25)}
+  .fade{animation:fade .35s ease}
+  .story-card.special{position:relative;background:linear-gradient(135deg,#ffd6ea 0%,#ffe9f4 45%,#d8ecff 100%);border:3px solid #ff9cc8;box-shadow:0 4px 0 #f5a3c9,0 8px 22px rgba(255,105,170,.25);padding-right:64px}
+  .story-card.special .n{color:#d6478a}
+  .story-card.special .t{color:#b0216a}
+  .story-card.special .p{color:#c2557f;font-weight:600}
+  .balloons{position:absolute;top:-14px;right:8px;font-size:30px;letter-spacing:-6px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+  .reader.special .page{background:linear-gradient(160deg,#ffe0ef 0%,#fff3f9 50%,#e0efff 100%);border:4px solid #ff9cc8;box-shadow:0 0 0 4px #d8ecff,0 0 30px 6px rgba(255,105,170,.45),0 8px 0 #f5a3c9;animation:glow 2.6s ease-in-out infinite}
+  .reader.special .page img{background:transparent}
+  .reader.special .text b{color:#b0216a}
+  .reader.special .story-name{color:#d6478a}
+  .reader.special .story-name::after{content:' 🎈🎉'}
+  .reader.special .arrow{background:#e0559a;box-shadow:0 4px 0 #a8326b}
+  .reader.special .dot.on{background:#e0559a}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 4px #d8ecff,0 0 22px 4px rgba(255,105,170,.35),0 8px 0 #f5a3c9}50%{box-shadow:0 0 0 4px #d8ecff,0 0 38px 10px rgba(120,180,255,.5),0 8px 0 #f5a3c9}}
+  .burst{position:fixed;width:0;height:0;pointer-events:none;z-index:50}
+  .burst span{position:absolute;left:0;top:0;opacity:0;transform:translate(-50%,-50%) scale(.2);animation:pop 1.6s cubic-bezier(.15,.8,.3,1) forwards}
+  @keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}55%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(calc(var(--r) * .6)) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 140px)) rotate(var(--r)) scale(.9)}}
+  .end-note{margin-top:14px;font-size:24px;line-height:1.35;font-weight:600;color:var(--deep);background:#fff;border:3px dashed var(--lilac);border-radius:20px;padding:14px 16px}
+  @keyframes fade{from{opacity:0;transform:translateX(var(--dx,20px))}to{opacity:1;transform:none}}
+
+  /* Dino Deck */
+  .pic{position:relative;align-self:center;width:100%;max-width:58vh;max-width:58dvh}
+  .pic img{width:100%;max-height:none!important;height:auto}
+  .hit{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:40%;-webkit-tap-highlight-color:transparent}
+  .deckbtn{display:block;width:100%;margin:0 0 16px;border:0;border-radius:22px;padding:16px;font:600 22px 'Fredoka',sans-serif;color:#fff;background:linear-gradient(135deg,#2f7d4f,#5aa66c);box-shadow:0 4px 0 #1f5636;cursor:pointer}
+  .deck{display:none;padding:12px 14px 30px}
+  .deck h2{font:700 30px 'Fredoka',sans-serif;color:var(--deep);margin:10px 0 4px;text-align:center}
+  .kids{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+  .kids button{border:0;border-radius:999px;padding:10px 16px;font:600 18px 'Fredoka',sans-serif;background:#fff;color:var(--deep);box-shadow:0 3px 0 #d9c3ee;cursor:pointer}
+  .kids button.on{background:var(--deep);color:#fff;box-shadow:0 3px 0 #3c1c58}
+  .count{text-align:center;font:700 22px 'Fredoka',sans-serif;color:var(--deep);margin:4px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .slot{aspect-ratio:5/8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .slot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+  .slot.no{background:#efe4f8;border:3px dashed #cdb3e6;color:#8a6aa8;font:600 13px 'Fredoka',sans-serif;padding:6px}
+  .slot.no b{font-size:40px;line-height:1}
+  .unlock{margin-top:22px;background:#fff;border-radius:20px;padding:14px;text-align:center;font-size:16px;color:#6b5580}
+  .unlock input{font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #cdb3e6;width:60%;max-width:220px}
+  .unlock button{font:600 17px 'Fredoka',sans-serif;border:0;border-radius:12px;padding:11px 14px;background:var(--deep);color:#fff;margin-left:6px;cursor:pointer}
+  .modal{position:fixed;inset:0;background:rgba(40,15,60,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+  .modal.show{display:flex}
+  .mbox{background:#fff;border-radius:26px;padding:20px;max-width:360px;width:100%;text-align:center;box-shadow:0 8px 0 #e0559a}
+  .mbox img{display:block;margin:0 auto;width:150px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:caught .7s ease}
+  @keyframes caught{0%{transform:scale(.3) rotate(-15deg)}70%{transform:scale(1.1)}100%{transform:none}}
+  .mbox h3{font:700 26px 'Fredoka',sans-serif;color:var(--deep);margin:10px 0 6px;line-height:1.15}
+  .mbox p{font-size:18px;color:#6b5580;margin:6px 0}
+  .mbox .who{display:grid;gap:10px;margin-top:10px}
+  .mbox .who button{border:0;border-radius:16px;min-height:56px;font:700 22px 'Fredoka',sans-serif;background:var(--deep);color:#fff;cursor:pointer}
+  .mbox .who button.got{opacity:.5}
+  .mbox .x{margin-top:12px;border:0;background:#efe4f8;color:var(--deep);border-radius:14px;padding:10px 18px;font:600 17px 'Fredoka',sans-serif;cursor:pointer}
+  .slot{position:relative}
+  .slot .rlab{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font:700 11px 'Fredoka',sans-serif;padding:2px 8px;border-radius:999px;background:#e7f3ea;color:#2f7d4f}
+  .slot.rare .rlab{background:#dcecff;color:#1d5fb8}
+  .slot.epic .rlab{background:linear-gradient(90deg,#ffd76a,#ffb347);color:#7a3d00}
+  .slot.rare:not(.no) img{filter:drop-shadow(0 0 6px rgba(60,140,255,.8))}
+  .slot.epic:not(.no) img{filter:drop-shadow(0 0 8px rgba(255,190,40,.95));animation:shine 2.4s ease-in-out infinite}
+  @keyframes shine{50%{filter:drop-shadow(0 0 14px rgba(255,210,80,1))}}
+  .slot .times{position:absolute;top:-6px;right:-6px;background:#e0559a;color:#fff;font:700 15px 'Fredoka',sans-serif;border-radius:999px;padding:3px 8px;box-shadow:0 2px 0 #a8326b}
+  .grid{row-gap:18px}
+  .rtag{display:inline-block;margin:8px 0 0!important;font:700 15px 'Fredoka',sans-serif!important;padding:3px 12px;border-radius:999px;background:#e7f3ea;color:#2f7d4f!important}
+  .rtag.rare{background:#dcecff;color:#1d5fb8!important}
+  .rtag.epic{background:linear-gradient(90deg,#ffd76a,#ffb347);color:#7a3d00!important}
+  .dcard{position:relative;aspect-ratio:5/7;border-radius:14px;padding:5px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(160deg,#5fc47a,#2f8f56);box-shadow:0 4px 0 #1f6b3d,0 6px 14px rgba(0,0,0,.18);color:#fff;text-align:center;overflow:visible}
+  .dcard.rare{background:linear-gradient(160deg,#6db4ff,#2f62d9);box-shadow:0 4px 0 #1f3f96,0 0 14px rgba(80,150,255,.55)}
+  .dcard.epic{background:linear-gradient(120deg,#ffe27a,#ffb13d,#ff7ac0,#ffe27a);background-size:300% 300%;animation:holo 4s ease-in-out infinite;box-shadow:0 4px 0 #b86a00,0 0 18px rgba(255,190,60,.8)}
+  @keyframes holo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .dtop{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:2px 4px 0}
+  .dname{font:700 13px 'Fredoka',sans-serif;line-height:1.05;text-align:left;text-shadow:0 1px 0 rgba(0,0,0,.25);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dstars{font-size:11px;color:#fff6b8;flex:none;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+  .dart{flex:1;min-height:0;border-radius:10px;background:radial-gradient(circle at 50% 40%,#fff8e6 0%,#ffe3a8 45%,#f5b96b 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
+  .dcard.rare .dart{background:radial-gradient(circle at 50% 40%,#f2fbff 0%,#bfe3ff 50%,#7fb6f2 100%)}
+  .dcard.epic .dart{background:radial-gradient(circle at 50% 40%,#fffbe8 0%,#ffe9a8 45%,#ffc46b 100%)}
+  .dart img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))!important;animation:none!important}
+  .dchips{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+  .dchips span{background:rgba(255,255,255,.92);color:#3a2a4a;border-radius:999px;padding:1px 6px;font:600 9.5px 'Fredoka',sans-serif;white-space:nowrap}
+  .drare{font:700 10px 'Fredoka',sans-serif;letter-spacing:.3px;padding-bottom:2px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .dcard .times{position:absolute;top:-8px;right:-8px;background:#e0559a;color:#fff;font:700 15px 'Fredoka',sans-serif;border-radius:999px;padding:3px 8px;box-shadow:0 2px 0 #a8326b;z-index:2}
+  .mcard{width:190px;margin:0 auto;animation:caught .7s ease}
+  .mcard .dname{font-size:17px!important;white-space:normal}.mcard .dstars{font-size:15px}.mcard .dchips span{font-size:12px;padding:2px 8px}.mcard .drare{font-size:13px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .grid .dcard{cursor:pointer}
+  .dart{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#fff3d6 55%,#ffe0a6 100%)!important}
+  .dcard.rare .dart{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#e3f2ff 55%,#b9dcff 100%)!important}
+  .dcard.epic .dart{background:radial-gradient(circle at 50% 45%,#ffffff 0%,#fff1c2 55%,#ffd36b 100%)!important}
+  .dart img{width:92%!important;height:92%!important}
+  .facts{text-align:left;margin:12px 0 6px;padding-left:22px;font-size:18px;line-height:1.35;color:#4a2a63}
+  .facts li{margin:6px 0}
+  .nd{font:700 16px 'Fredoka',sans-serif;color:#b0216a!important}
+  .ff{font:600 17px 'Fredoka',sans-serif;color:#2f7d4f!important;background:#e7f3ea;border-radius:12px;padding:8px 10px}
+  .mbox{max-height:92vh;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="home" id="home">
+    <div class="title"><small>🦕 Jack's Bedtime Stories 🦕</small><h1>The Adventures of Steggie</h1></div>
+    <p class="sub">📖 Steggie's Diary · pick a day!</p>
+    <button class="deckbtn" id="deckBtn" hidden>🦖 Dino Decks</button>
+    <div id="list"></div>
+    <p class="foot">Made with love for Jack 💜<br>From Grownup Hanna</p>
+  </section>
+
+  <section class="reader" id="reader">
+    <div class="bar">
+      <button class="btn-home" id="homeBtn">🏠 Stories</button>
+      <div class="story-name" id="storyName"></div>
+    </div>
+    <div class="page" id="page"></div>
+    <div class="nav">
+      <button class="arrow" id="prev" aria-label="Previous page">◀</button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" id="next" aria-label="Next page">▶</button>
+    </div>
+  </section>
+
+  <section class="deck" id="deck">
+    <div class="bar"><button class="btn-home" id="deckHome">🏠 Stories</button></div>
+    <h2>🦖 Dino Decks</h2>
+    <div id="deckBody"></div>
+    <div class="unlock" id="unlockBox">
+      <div id="unlockMsg">Grown-ups: type your secret word to unlock your Dino Deck on this phone.</div>
+      <form id="unlockForm" style="margin-top:10px"><input id="word" autocomplete="off" autocapitalize="off" placeholder="Secret word"><button>Unlock</button></form>
+    </div>
+  </section>
+  <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+</div>
+
+<script>
+// ===== Stories: add new ones to this list =====
+// Stories with a future date stay hidden until that day (Melbourne time).
+const ALL_STORIES = [
+  {
+    id: "baking", date: "2026-12-22",
+    title: "Steggie's Christmas Baking",
+    blurb: "Steggie bakes Christmas biscuits… but somebody keeps sniffing around!",
+    endNote: "🎄 Only 3 more sleeps until Christmas!",
+    hidden: { page: 8, dino: "little Velociraptor", key: "velociraptor", box: [50, 8, 22, 20] },
+    pages: [
+      { img: "img/bake1.jpg", text: "Grownup Hanna got out the big bowl, the flour, the eggs and the cookie cutters. Steggie bounced up and down. <b>“Are we baking CHRISTMAS biscuits?!”</b>" },
+      { img: "img/bake2.jpg", text: "Steggie tipped in the flour. <b>POOF!</b> A big white cloud went everywhere… and now Steggie was a WHITE dinosaur! <b>“Oops!”</b>" },
+      { img: "img/bake3.jpg", text: "Next, the egg. Steggie climbed up on the bowl and cracked it very, very carefully. <b>Crack! Plop!</b>" },
+      { img: "img/bake4.jpg", text: "Stir, stir, STIR! The spoon was bigger than Steggie, but she stirred with all her might. <b>“Huff… puff… this dough is THICK!”</b>" },
+      { img: "img/bake5.jpg", text: "Grownup Hanna rolled the dough out flat. Steggie looked at all the cutters. A star? A tree? Hmm…" },
+      { img: "img/bake6.jpg", text: "Steggie picked the DINOSAUR cutter and pushed it down hard. <b>“Look! A Steggie biscuit!”</b>" },
+      { img: "img/bake7.jpg", text: "Into the oven went the tray. Steggie watched through the glass as the biscuits turned golden. <b>Mmm, they smelled SO good!</b>" },
+      { img: "img/bake8.jpg", text: "Then a big brown nose popped up over the bench. <b>Sniff, sniff, SNIFF.</b> Bella could smell them too…" },
+      { img: "img/bake9.jpg", text: "When the biscuits were cool, Steggie decorated them with red and green icing. Dots, stripes and sparkly Christmas trees!" },
+      { img: "img/bake10.jpg", text: "Wait a minute… one biscuit was GONE! Bella licked her lips. She had crumbs on her nose! <b>“BELLA! Was that YOU?!”</b>" },
+      { img: "img/bake11.jpg", text: "Steggie couldn't stay cross. She gave Bella her very own Christmas treat, a doggy bone biscuit. Wag, wag, wag!" },
+      { img: "img/bake12.jpg", text: "Then Steggie and Bella sat by the twinkly tree with a whole plate of Christmas biscuits. <b>“Best. Bakers. EVER!”</b> 🦕🎄" }
+    ]
+  },
+  {
+    id: "elf", date: "2026-12-21",
+    title: "Steggie and the Sneaky Elf",
+    blurb: "A cheeky elf called Jingles moves in… and Steggie keeps getting the blame!",
+    endNote: "🎄 Only 4 more sleeps until Christmas!",
+    hidden: { page: 7, dino: "little Compsognathus", key: "compsognathus", box: [72, 55, 9, 10] },
+    pages: [
+      { img: "img/elf1.jpg", text: "One morning, Steggie found someone NEW sitting on Grownup Hanna's Christmas tree. A little felt elf in a pointy red hat! <b>“Who are YOU?”</b>" },
+      { img: "img/elf2.jpg", text: "The elf gave a big cheeky wink. <b>“I'm Jingles! I'm here to see who's naughty… and who's NICE!”</b>" },
+      { img: "img/elf3.jpg", text: "Steggie wanted to be SUPER nice. She got a little cloth and polished the Christmas hearts until they shone. <b>Rub, rub, rub!</b>" },
+      { img: "img/elf4.jpg", text: "But while Steggie wasn't looking, sneaky Jingles tangled the fairy lights all around her tail! <b>Hee hee hee!</b>" },
+      { img: "img/elf5.jpg", text: "Grownup Hanna came to untangle the mess. <b>“Steggie! Did YOU do this?”</b> Jingles just sat there looking innocent." },
+      { img: "img/elf6.jpg", text: "Then Jingles sat right on top of Steggie! <b>SQUASH!</b> <b>“Oi! Jingles! I'm not a CUSHION!”</b>" },
+      { img: "img/elf7.jpg", text: "<b>YEE-HAA!</b> Jingles rode the little red bull like a rodeo cowboy! His hat went flying and he knocked over the Christmas card." },
+      { img: "img/elf8.jpg", text: "The card landed right on top of Steggie. <b>FLOP!</b> And Jingles? He was back in his spot, smiling like nothing happened." },
+      { img: "img/elf9.jpg", text: "Steggie had a plan. She stood super still next to the Christmas dolls, pretending to be a decoration… and watched." },
+      { img: "img/elf10.jpg", text: "Jingles tiptoed past with the red ribbon… and Steggie jumped out! <b>“GOTCHA!”</b> <b>“AAAH!”</b> squeaked Jingles." },
+      { img: "img/elf11.jpg", text: "Jingles giggled. <b>“Sorry, Steggie! I was just having fun.”</b> So they hung the Christmas hearts back up together, as a team." },
+      { img: "img/elf12.jpg", text: "When the fairy lights twinkled that night, Steggie and Jingles sat side by side on the heater. <b>“Best friends?”</b> <b>“Best friends!”</b> 🦕🎄" }
+    ]
+  },
+  {
+    id: "tinsel", date: "2026-12-20",
+    title: "Tinsel on the Tractor",
+    blurb: "Steggie gives the old green tractor a sparkly Christmas makeover!",
+    endNote: "🎄 Only 5 more sleeps until Christmas!",
+    hidden: { page: 5, dino: "little Dilophosaurus", key: "dilophosaurus", box: [23, 25, 9, 17] },
+    pages: [
+      { img: "img/tinsel1.jpg", text: "Steggie found a big box by the old shed. Inside was tinsel, tinsel and MORE tinsel! And shiny red baubles! <b>“Ooooh! It's CHRISTMAS stuff!”</b>" },
+      { img: "img/tinsel2.jpg", text: "Steggie had a BIG idea. She grabbed the gold tinsel in her mouth and dragged it all the way across the gravel to the old green tractor." },
+      { img: "img/tinsel3.jpg", text: "The tractor tyre was GIANT. Steggie climbed up, up, up, holding the tinsel tight. <b>“Nearly… there…!”</b>" },
+      { img: "img/tinsel4.jpg", text: "She made it to the seat! Round and round the steering wheel went the gold tinsel. <b>“Now THAT'S a Christmas tractor!”</b>" },
+      { img: "img/tinsel5.jpg", text: "Then Bella grabbed the red tinsel. <b>Tug! Tug! TUG!</b> <b>“Bella! That's for the TRACTOR, not for you!”</b>" },
+      { img: "img/tinsel6.jpg", text: "Bella won. She lay down all wrapped up in red tinsel, grinning like a big Christmas present. Steggie laughed and let her keep it." },
+      { img: "img/tinsel7.jpg", text: "Next, Steggie hung shiny red baubles all along the tractor bucket. <b>One, two, three, four, five, SIX!</b>" },
+      { img: "img/tinsel8.jpg", text: "Last of all, Steggie climbed right up the tall exhaust pipe and popped a gold star on top. <b>“Perfect!”</b>" },
+      { img: "img/tinsel9.jpg", text: "Uncle Steve came out and stopped. He put his hands on his hips and stared. <b>“Well, I'll be… who decorated my tractor?”</b> Steggie waved." },
+      { img: "img/tinsel10.jpg", text: "Uncle Steve jumped on and off they went! <b>Putt-putt-putt!</b> Steggie rode up the front, and Bella trotted along in her red tinsel." },
+      { img: "img/tinsel11.jpg", text: "A whole mob of kangaroos lined up at the fence to watch the Christmas tractor parade go by. <b>“Merry Christmas, roos!”</b>" },
+      { img: "img/tinsel12.jpg", text: "At sunset, the tractor sparkled with twinkly lights. Steggie and Bella snuggled up in the bucket. <b>“Best. Christmas tractor. EVER!”</b> 🦕🎄" }
+    ]
+  },
+  {
+    id: "wind", date: "2026-12-19",
+    title: "Steggie and the Big Wind",
+    blurb: "A HUGE wind blew Jack's cubby over! Steggie and Oscar to the rescue…",
+    endNote: "🎄 Only 6 more sleeps until Christmas!",
+    hidden: { page: 6, dino: "little Spinosaurus", key: "spinosaurus", box: [74, 58, 13, 10] },
+    pages: [
+      { img: "img/wind1.jpg", text: "<b>WHOOOOSH!</b> The wind at Jack's house was SO strong! Steggie held onto the tomato stake with all four feet. <b>“Hold on, Steggie! HOLD ON!”</b>" },
+      { img: "img/wind2.jpg", text: "When the wind calmed down, Steggie and Oscar went to check the yard… and gasped. <b>Jack's cubby house had blown right over!</b>" },
+      { img: "img/wind3.jpg", text: "Oscar gave the cubby a big sniff. Steggie peeked in. <b>“Hellooo? Anybody in there?”</b> Nope. Just a few leaves." },
+      { img: "img/wind4.jpg", text: "<b>“Quick, Oscar! To the veggie garden!”</b> Steggie hopped on Oscar's back, and off he trotted, ears flapping in the wind." },
+      { img: "img/wind5.jpg", text: "Steggie checked the strawberries. One, two, three… <b>“Phew! All safe and red!”</b>" },
+      { img: "img/wind6.jpg", text: "The tomatoes were still hanging on too. Oscar sniffed the orange flowers. <b>“Good job, garden! You were SO brave!”</b>" },
+      { img: "img/wind7.jpg", text: "Then Daddy came out in his shorts (of course!) and pushed the cubby back up. Oscar helped. Steggie pushed with all her might. <b>“Heeeave!”</b>" },
+      { img: "img/wind8.jpg", text: "<b>TA-DA!</b> The cubby was back on its feet! Steggie did a happy stomp on the roof. Oscar did a happy wag." },
+      { img: "img/wind9.jpg", text: "Oscar gave a GIANT shake. Leaves and fur flew everywhere! Steggie held onto the grass. <b>“Careful, Oscar! I nearly blew away too!”</b>" },
+      { img: "img/wind10.jpg", text: "Then the two friends sat together by the cubby, safe and cosy, watching the leaves dance past. <b>“Silly old wind. We fixed it!”</b> 🦕" }
+    ]
+  },
+  {
+    id: "mower", date: "2026-12-18",
+    title: "Shelby and the Ride-On Mower",
+    blurb: "Steggie is Shelby's co-pilot… and they mow something AMAZING!",
+    endNote: "🎄 Only 7 more sleeps until Christmas!",
+    hidden: { page: 6, dino: "little Gallimimus", key: "gallimimus", box: [7, 34, 21, 19] },
+    pages: [
+      { img: "img/mow1.jpg", text: "Steggie was waiting on the seat of the big red ride-on mower in the old tin shed. Here came Shelby! <b>“Are we mowing TODAY?”</b>" },
+      { img: "img/mow2.jpg", text: "First things first. Shelby popped teeny yellow ear muffs on Steggie's head. <b>“Mowers are LOUD. Gotta look after those dino ears!”</b>" },
+      { img: "img/mow3.jpg", text: "<b>BRRRRRMMM!</b> Off they went into the long grass. Shelby drove, and Steggie rode up the front as co-pilot." },
+      { img: "img/mow4.jpg", text: "<b>WHOOSH!</b> Grass flew out the side of the mower. <b>“Look, Shelby! We're making a stripe!”</b>" },
+      { img: "img/mow5.jpg", text: "A whole mob of kangaroos stopped to stare. Steggie gave them a big wave. <b>“G'day, roos! Nothing to see here, just MOWING!”</b>" },
+      { img: "img/mow6.jpg", text: "Then Steggie climbed up onto the steering wheel. <b>“Captain Steggie says turn left! Now right! Now round and round!”</b>" },
+      { img: "img/mow7.jpg", text: "Mowing is thirsty work. Shelby gave Steggie a drink from a teeny bottle cap. <b>Slurp, slurp. “Ahhh!”</b>" },
+      { img: "img/mow8.jpg", text: "Then they looked back at the paddock… and gasped! All that left and right and round and round had made a <b>GIANT DINOSAUR</b> in the grass!" },
+      { img: "img/mow9.jpg", text: "Steggie climbed up the fence post to see it better. Big spiky back, long spiky tail. <b>“It's ME! It's a GIANT Steggie!”</b>" },
+      { img: "img/mow10.jpg", text: "When the sun went down, Steggie sat on Shelby's shoulder and they looked out at their dino paddock. <b>“Best. Mowing. EVER!”</b> 🦕" }
+    ]
+  },
+  {
+    id: "sorting", date: "2026-12-17",
+    title: "The Oyster Rollercoaster",
+    blurb: "Steggie, Blinky and Pingu ride the oyster sorting machine… WHEEE!",
+    endNote: "🎄 Only 8 more sleeps until Christmas!",
+    hidden: { page: 8, dino: "little Parasaurolophus", key: "parasaurolophus", box: [77, 29, 15, 22] },
+    pages: [
+      { img: "img/sort1.jpg", text: "Steggie, Blinky and Pingu were back at the oyster farm! They rode into the big tin shed on <b>Alfie's</b> fluffy back. <b>“Ooooh! What's that shiny machine?”</b>" },
+      { img: "img/sort2.jpg", text: "Olive and Bodhi's dad, Jason, tipped a crate of bumpy oysters onto the machine. <b>RATTLE, RATTLE!</b> The oysters started moving all by themselves!" },
+      { img: "img/sort3.jpg", text: "Steggie had a BIG idea. She hopped right onto the moving belt with the oysters. <b>“Look at me! It's a ROLLERCOASTER!”</b>" },
+      { img: "img/sort4.jpg", text: "Blinky and Pingu jumped on too, and threw their arms up in the air. <b>“WHEEEEE!”</b> Round the bend they rolled!" },
+      { img: "img/sort5.jpg", text: "Then… <b>SPLISH, SPLASH, SPRAY!</b> The oyster shower came on, and everybody got soaked! Pingu loved it. Penguins LOVE water!" },
+      { img: "img/sort6.jpg", text: "Uh oh! The belt ran out, and Steggie went sliding down a shiny slippery slide. <b>“Whoaaaa! Where am I GOING?”</b>" },
+      { img: "img/sort7.jpg", text: "<b>PLOP!</b> Steggie landed right in a crate full of oysters. <b>“Hey! I'm not an oyster… am I?”</b>" },
+      { img: "img/sort8.jpg", text: "Sniff, sniff, sniff! Alfie poked her big fluffy nose into the crate. <b>“That's a VERY funny-looking oyster,”</b> she thought." },
+      { img: "img/sort9.jpg", text: "Alfie gently picked Steggie up in her soft mouth, very carefully, and carried her out. Blinky and Pingu cheered from her back. <b>“Our hero, Alfie!”</b>" },
+      { img: "img/sort10.jpg", text: "When the sun went down, everyone snuggled up with sleepy Alfie on the jetty. <b>“Can we ride the oyster rollercoaster again tomorrow?”</b> yawned Steggie. 🦪" }
+    ]
+  },
+  {
+    id: "santa", date: "2026-12-16",
+    title: "Steggie's Letter to Santa",
+    blurb: "The wind took Steggie's letter… then a cockatoo took it too!",
+    endNote: "🎅 Only 9 more sleeps until Christmas!",
+    hidden: { page: 5, dino: "little Brachiosaurus", key: "brachiosaurus", box: [64, 33, 18, 21] },
+    pages: [
+      { img: "img/letter1.jpg", text: "Christmas was coming, and Steggie had a VERY important job. <b>“I need to write my letter to Santa!”</b> Bella rested her chin on the table to watch." },
+      { img: "img/letter2.jpg", text: "Steggie hugged the big red crayon and scribbled SO hard. Stars, squiggles and a purple dinosaur. <b>“That's me, Santa!”</b>" },
+      { img: "img/letter3.jpg", text: "Steggie pushed the letter into a shiny red envelope with a gold star. Bella gave the flap a big <b>SLURP</b> to stick it shut. <b>“Thanks, Bella!”</b>" },
+      { img: "img/letter4.jpg", text: "Steggie climbed on top of the letterbox to post it. Then… <b>WHOOSH!</b> A big gust of wind grabbed the envelope! <b>“Hey! Come BACK!”</b>" },
+      { img: "img/letter5.jpg", text: "<b>“Quick, Bella, after it!”</b> Steggie jumped on Bella's back, and off they raced across the paddock. <b>Giddy-up!</b>" },
+      { img: "img/letter6.jpg", text: "The envelope got stuck on the fence! Steggie climbed up the post, higher and higher. <b>“Nearly… got… it…”</b>" },
+      { img: "img/letter7.jpg", text: "Then a big white cockatoo swooped down and grabbed the envelope in his beak! <b>“SQUAWK!”</b> Steggie and Bella's mouths fell wide open." },
+      { img: "img/letter8.jpg", text: "Off flew the cockatoo, up over the gum trees, with Steggie's letter! <b>“Where are you GOING?”</b> Steggie called." },
+      { img: "img/letter9.jpg", text: "Steggie and Bella watched him fly all the way to the sunset. Steggie smiled. <b>“I think he's taking it to the North Pole! Special delivery for Santa!”</b>" },
+      { img: "img/letter10.jpg", text: "Back inside by the twinkly tree, Steggie and Bella snuggled up. And look… the cockatoo left a feather behind, to say <b>“Letter delivered!”</b> 🎅" }
+    ]
+  },
+  {
+    id: "quad", date: "2026-12-15",
+    title: "Shelby's Quad Bike Jump",
+    blurb: "Steggie rides on the front of Shelby's quad bike… hold on tight!",
+    endNote: "🏍️ Remember: ALWAYS wear your helmet, just like Shelby and Steggie!",
+    hidden: { page: 7, dino: "little Pentaceratops", key: "pentaceratops", box: [87, 51, 13, 16] },
+    pages: [
+      { img: "img/quad1.jpg", text: "Shelby was going for a ride on the quad bike, and Steggie got to come too! <b>“Can we go FAST?”</b>" },
+      { img: "img/quad2.jpg", text: "First things first. Shelby popped a teeny red helmet on Steggie's head. <b>“No helmet, no ride!”</b> Bella thought Steggie looked very cool." },
+      { img: "img/quad3.jpg", text: "Shelby put her helmet on too. Steggie held on tight to the front rack. <b>VROOM, VROOM!</b>" },
+      { img: "img/quad4.jpg", text: "Off they zoomed down the dusty track! Steggie's plates flapped in the wind, and Bella raced along beside them." },
+      { img: "img/quad5.jpg", text: "Uh oh, a BIG muddy puddle! <b>SPLOOOSH!</b> Mud went EVERYWHERE!" },
+      { img: "img/quad6.jpg", text: "Steggie was mud from nose to tail. Then she looked up… and saw a big dirt bump right in front of them! <b>“Shelby? SHELBYYY?!”</b>" },
+      { img: "img/quad7.jpg", text: "<b>WHOOOOSH!</b> Up and over the bump they went! Steggie held on with all four feet. Bella stopped to watch the show." },
+      { img: "img/quad8.jpg", text: "They landed in a big puff of dust. Steggie's tummy did a flip-flop, and Shelby gave her a big thumbs up. <b>“AGAIN!”</b>" },
+      { img: "img/quad9.jpg", text: "Back at the shed, Shelby hosed all the mud off Steggie. Bella had a little drink from the puddle. Yuck, Bella!" },
+      { img: "img/quad10.jpg", text: "Then they sat together and watched the sun go down over the paddocks. <b>“Best ride EVER!”</b> 🏍️" }
+    ]
+  },
+  {
+    id: "oyster", date: "2026-12-14",
+    title: "Steggie Visits the Oyster Farm",
+    blurb: "Steggie, Blinky and Pingu go to work with Jason and Alfie on the oyster farm!",
+    endNote: "🦪 Thank you Jason and Alfie for having us on the oyster farm!",
+    hidden: { page: 6, dino: "little Plesiosaurus", key: "plesiosaurus", box: [74, 37, 16, 25] },
+    pages: [
+      { img: "img/oyster1.jpg", text: "Today Steggie, Blinky and Pingu were going to WORK! They rode down the jetty in a crate with Olive and Bodhi's dad, Jason (he's Grownup Hanna's brother!), and his dog <b>Alfie</b> trotted along too." },
+      { img: "img/oyster2.jpg", text: "<b>VROOM!</b> Off zoomed the boat across the sparkly water. Alfie sat right at the front, and the toys snuggled up against her fluffy tummy. <b>“Wheeee!”</b>" },
+      { img: "img/oyster3.jpg", text: "Look at all those black baskets floating on the water! <b>“It's a whole oyster CITY!”</b> said Steggie. Alfie had seen it all before." },
+      { img: "img/oyster4.jpg", text: "Jason lifted up a basket, dripping with water. It was FULL of big, lumpy, bumpy oysters! <b>“Ooooh,”</b> said Blinky." },
+      { img: "img/oyster5.jpg", text: "Steggie crept up to one oyster for a closer look. It was very knobbly… and very still. <b>“Hello? Is anybody in there?”</b>" },
+      { img: "img/oyster6.jpg", text: "Then Pingu had an idea. Penguins LOVE water! <b>SPLASH!</b> In he dived, flippers first! <b>“PINGU!”</b>" },
+      { img: "img/oyster7.jpg", text: "Steggie was brave. She hopped onto the floating baskets and walked along them like stepping stones. <b>Wobble… wobble…</b> Alfie watched VERY carefully." },
+      { img: "img/oyster8.jpg", text: "When Steggie got back on the boat, Alfie gave her a great big <b>SLURP!</b> <b>“Alfie, I'm already wet!”</b> Blinky laughed and laughed." },
+      { img: "img/oyster9.jpg", text: "Pingu climbed back on board holding a teeny baby oyster. <b>“I found one! Can I keep him?”</b>" },
+      { img: "img/oyster10.jpg", text: "When the sun went down, everyone curled up with Alfie for a snooze on the way home. What a day on the oyster farm! 🦪" }
+    ]
+  },
+  {
+    id: "wrap", date: "2026-12-13",
+    title: "Steggie's Wrapping Disaster",
+    blurb: "Steggie helps Shelby wrap the Christmas presents… what could go wrong?",
+    endNote: "🎁 Only 12 more sleeps until Christmas!",
+    hidden: { page: 5, dino: "little Pterodactyl", key: "pterodactyl", box: [66, 8, 18, 22] },
+    pages: [
+      { img: "img/wrap1.jpg", text: "Shelby had a BIG pile of Christmas presents to wrap. Steggie hopped up on the table. <b>“I'm a GREAT helper!”</b>" },
+      { img: "img/wrap2.jpg", text: "Shelby rolled out the shiny red paper with the little gold stars. Steggie held it down with her feet. <b>“Ooooh, sparkly!”</b>" },
+      { img: "img/wrap3.jpg", text: "Next, the sticky tape! Steggie grabbed it… and got tape on her nose, her plates AND her tail. <b>“Uh oh. I'm STUCK!”</b>" },
+      { img: "img/wrap4.jpg", text: "Then Steggie rolled the wrong way… and got rolled up INSIDE the paper! Just her head and tail poked out. <b>“Steggie sausage roll!”</b> laughed Shelby." },
+      { img: "img/wrap5.jpg", text: "Shelby unrolled the paper and out tumbled Steggie, all upside-down and dizzy. <b>“Wheeeee… whoa!”</b>" },
+      { img: "img/wrap6.jpg", text: "Meanwhile, Bella had found a big green bow… and stuck it right on her head! She looked VERY fancy." },
+      { img: "img/wrap7.jpg", text: "Steggie climbed into a box to help. <b>“Is this present for ME?”</b> Shelby started folding the paper over the top…" },
+      { img: "img/wrap8.jpg", text: "Wait a minute! That present had a spiky tail sticking out… and it was WIGGLING! <b>“Steggie, is that you?”</b>" },
+      { img: "img/wrap9.jpg", text: "Shelby opened the lid and out popped Steggie with a big green bow on her head. <b>“SURPRISE!”</b>" },
+      { img: "img/wrap10.jpg", text: "At last, all the presents were wrapped and under the tree. Steggie sat on top of the pile, and Bella kept her bow on. <b>“Best helpers EVER!”</b> 🎁" }
+    ]
+  },
+  {
+    id: "tree", date: "2026-12-12",
+    title: "Steggie and Shelby Deck the Tree",
+    blurb: "Shelby and Steggie decorate the Christmas tree… but Bella has other ideas!",
+    endNote: "🎄 Only 13 more sleeps until Christmas!",
+    hidden: { page: 6, dino: "little Ankylosaurus", key: "ankylosaurus", box: [64, 29, 20, 17] },
+    pages: [
+      { img: "img/tree1.jpg", text: "Shelby had a VERY special job today. She carried in a real little Christmas tree, and Steggie rode along on the bucket. <b>“It's tree day!”</b>" },
+      { img: "img/tree2.jpg", text: "First, the lights! Steggie tried to help… and got ALL tangled up. Now SHE was glowing like a Christmas tree! <b>“Shelby! HELP!”</b>" },
+      { img: "img/tree3.jpg", text: "Shelby held Steggie up so she could hang a shiny red bauble on the tree. <b>“Perfect!”</b>" },
+      { img: "img/tree4.jpg", text: "But when Steggie turned around… Bella had a bauble in her mouth! <b>“BELLA! That's not a ball!”</b>" },
+      { img: "img/tree5.jpg", text: "Bella thought it was a game! Off she trotted, tail wagging. <b>“Come BACK!”</b> Steggie chased her across the floor." },
+      { img: "img/tree6.jpg", text: "Bella flopped into her dog bed and dropped the bauble. Steggie tiptoed in to rescue it. Bella looked VERY innocent. 😇" },
+      { img: "img/tree7.jpg", text: "Now for the most important bit. Shelby lifted Steggie up, up, UP to the very top of the tree…" },
+      { img: "img/tree8.jpg", text: "…and Steggie popped the sparkly gold star right on top! <b>“TA-DA!”</b>" },
+      { img: "img/tree9.jpg", text: "When it got dark, they switched on the lights. Steggie and Bella sat under the tree and stared. <b>“Ooooooh!”</b>" },
+      { img: "img/tree10.jpg", text: "Shelby cuddled Steggie in front of the twinkly tree while Bella snored. <b>“Best Christmas tree EVER!”</b> 🎄" }
+    ]
+  },
+  {
+    id: "seed", date: "2026-12-11",
+    title: "Steggie Plants a Seed",
+    blurb: "Where's the best place to plant a seed? NOT Jack's bed!",
+    hidden: { page: 4, dino: "little Velociraptor", key: "velociraptor", box: [55, 70, 32, 26] },
+    pages: [
+      { img: "img/seed1.jpg", text: "Jack was away on holidays, so Steggie, Blinky and Pingu snuck over to his house with a secret surprise… a big stripy <b>sunflower seed!</b> <b>“Let's plant it for Jack!”</b>" },
+      { img: "img/seed2.jpg", text: "<b>“Where do seeds like to sleep?”</b> asked Steggie. <b>“In a cosy bed, of course!”</b> So she tucked it into Jack's dino pillow, and Blinky helped dig with his trowel." },
+      { img: "img/seed3.jpg", text: "Seeds need water! <b>SPLOOSH!</b> Uh oh. Now Jack's pillow was SOAKING wet. <b>“Maybe… not the bed,”</b> said Steggie." },
+      { img: "img/seed4.jpg", text: "Next stop, the sandbox! Blinky dug a big hole and Steggie rolled the seed in. <b>“Perfect!”</b>" },
+      { img: "img/seed5.jpg", text: "Pingu gave the seed a drink… and gave Steggie one too! <b>SPLASH!</b> Blinky laughed and laughed. But the water just sank away into the sand. <b>Glug, glug, GONE!</b>" },
+      { img: "img/seed6.jpg", text: "Then along came <b>Oscar</b>. Dig, dig, DIG! Sand flew everywhere… and out popped the seed! <b>“OSCAR! That's OUR seed!”</b>" },
+      { img: "img/seed7.jpg", text: "Steggie had a big think. Where do the tomatoes grow? Where do the flowers grow? <b>“The VEGGIE GARDEN!”</b>" },
+      { img: "img/seed8.jpg", text: "Steggie patted the soft dirt down. <b>Pat, pat, pat.</b> Pingu gave it a gentle drink, and Blinky stood guard. <b>No dogs allowed!</b>" },
+      { img: "img/seed9.jpg", text: "The next morning they raced back… and there it was! A teeny green <b>sprout!</b> <b>“It's GROWING!”</b>" },
+      { img: "img/seed10.jpg", text: "Steggie, Blinky and Pingu cuddled up beside their little sprout as the sun went down. <b>“Grow big and tall for Jack!”</b> 🌻" }
+    ]
+  },
+  {
+    id: "jackbday", date: "2026-12-10", special: true,
+    title: "Happy Birthday, Jack!",
+    blurb: "Steggie makes Jack a birthday surprise!",
+    endNote: "🎂 Happy 4th Birthday, Jack! Love from Steggie, Bella and Grownup Hanna 💜",
+    hidden: { page: 7, dino: "little Triceratops", key: "triceratops", box: [66, 72, 24, 27] },
+    pages: [
+      { img: "img/jackbday1.jpg", text: "Steggie woke up before the sun. Today was a VERY special day. <b>“It's Jack's BIRTHDAY! Jack is FOUR!”</b>" },
+      { img: "img/jackbday2.jpg", text: "Steggie wanted to make Jack a birthday cupcake. She stirred and stirred and stirred… <b>PUFF!</b> Flour went everywhere!" },
+      { img: "img/jackbday3.jpg", text: "Steggie was covered in flour from nose to tail. She looked like a ghost dino! Bella helped clean up. <b>Slurp, slurp, SLURP!</b>" },
+      { img: "img/jackbday4.jpg", text: "Then Steggie very, very carefully pushed in a big blue <b>number 4</b> candle. <b>“Perfect!”</b>" },
+      { img: "img/jackbday5.jpg", text: "Next, the present! But the ribbon had other ideas. Steggie got ALL tangled up. <b>“Bella! HELP!”</b>" },
+      { img: "img/jackbday6.jpg", text: "Bella wanted to be a present too, so she wore a big red bow. <b>“Very fancy, Bella!”</b>" },
+      { img: "img/jackbday7.jpg", text: "Steggie climbed to the very top of the gatepost with the balloons, so Jack could see them ALL the way from his holiday. <b>“HAPPY BIRTHDAY, JACK!”</b>" },
+      { img: "img/jackbday8.jpg", text: "When the sun went down, Steggie lit the candle on the verandah. It glowed and glowed." },
+      { img: "img/jackbday9.jpg", text: "Steggie made a birthday wish for Jack, took a GIANT breath and blew… <b>WHOOOOSH!</b>" },
+      { img: "img/jackbday10.jpg", text: "Steggie and Bella sat on the verandah with the cupcake, the present and the balloons. <b>“Happy birthday, Jack! We love you!”</b> 💜" }
+    ]
+  },
+  {
+    id: "escape", date: "2026-12-09",
+    title: "The Great Dino Escape",
+    blurb: "Jack's dinosaur cards came to LIFE!",
+    endNote: "🦖 Steggie needs YOUR help! The escaped dinos are hiding, and one will be hiding in every story from now on. Look really carefully and help Steggie find them ALL!",
+    pages: [
+      { img: "img/escape1.jpg", text: "Jack got <b>magic dinosaur cards</b> for his birthday! Steggie peeked at the first one. It was <b>sparkling</b>… and <b>wiggling</b>…" },
+      { img: "img/escape2.jpg", text: "<b>WHOOSH!</b> A teeny T-Rex jumped right OUT of the card! <b>“RAWR!”</b> Steggie jumped so high her plates rattled." },
+      { img: "img/escape3.jpg", text: "Then <b>POP! POP! POP!</b> Out came a Triceratops, a Velociraptor and a little orange Stegosaurus! <b>“Uh oh,”</b> said Steggie." },
+      { img: "img/escape4.jpg", text: "The orange Stegosaurus had plates JUST like Steggie's! They looked at each other, nose to nose. <b>“COUSIN!”</b>" },
+      { img: "img/escape5.jpg", text: "But the Velociraptor was SO fast! <b>Zoom!</b> Across the kitchen bench. And the Pterodactyl was flapping over the bananas! <b>“Come BACK!”</b>" },
+      { img: "img/escape6.jpg", text: "The long-necked Argentinosaurus stretched up, up, UP… and pinched the strawberry right off the birthday cake! <b>“Hey! That's JACK'S!”</b> gasped Steggie." },
+      { img: "img/escape7.jpg", text: "<b>CRASH!</b> The Triceratops knocked down the block tower. The T-Rex was hiding in a gumboot! And… who's that under the couch? 👀" },
+      { img: "img/escape8.jpg", text: "Then Steggie saw the suitcases. Jack was going on <b>holidays!</b> <b>“But who's going to catch all the dinos?”</b>" },
+      { img: "img/escape9.jpg", text: "The house went quiet. Very… very… quiet. But look <b>really</b> closely. Somebody is still hiding in here! Can you spot them?" },
+      { img: "img/escape10.jpg", text: "Steggie looked at all the empty cards. <b>“Jack, the dinos are hiding EVERYWHERE! Will you help me find them?”</b>" }
+    ]
+  },
+  {
+    id: "facetime", date: "2026-12-08",
+    title: "Steggie's Birthday FaceTime",
+    blurb: "Ring ring! It's Olive and Bodhi!",
+    pages: [
+      { img: "img/facetime1.jpg", text: "<b>Ring ring!</b> Auntie Han's phone lit up. It was <b>Olive and Bodhi</b> on FaceTime! Steggie ran so fast she skidded right across the table. <b>“HELLOOOO!”</b>" },
+      { img: "img/facetime2.jpg", text: "Blinky and Pingu squished in too, to wave to their old friends. Pingu gave a cheeky <b>WINK</b>. Blinky gave a big slow <b>BLINK</b>." },
+      { img: "img/facetime3.jpg", text: "Olive and Bodhi had made Auntie Han birthday cards! Hearts, stars and a GIANT <b>purple</b> heart. <b>“Purple is the BEST colour!”</b> gasped Steggie." },
+      { img: "img/facetime4.jpg", text: "Then Steggie saw a sparkly silver koala hugging a big red heart. <b>“It's BLINKY!”</b>" },
+      { img: "img/facetime5.jpg", text: "Blinky was SO proud, he couldn't stop blinking. <b>Blink, blink, BLINK!</b>" },
+      { img: "img/facetime6.jpg", text: "There were stickers too! A cockatoo, a smiley taco and an <b>“I Ate My Whole Meal”</b> award. <b>“I ate ALL my leaves today,”</b> said Steggie. <b>“Do I get one?”</b>" },
+      { img: "img/facetime7.jpg", text: "Steggie wore her award sticker like a gold medal. <b>“Champion eater!”</b>" },
+      { img: "img/facetime8.jpg", text: "Pingu loved the cards SO much, he gave everyone a great big proud <b>WINK</b>." },
+      { img: "img/facetime9.jpg", text: "Steggie leaned right up close to the phone. <b>“Olive, Bodhi, come for a PLAY DATE! You can meet Jack and we can ALL play together!”</b>" },
+      { img: "img/facetime10.jpg?v=2", text: "That night, Steggie, Blinky and Pingu snuggled up next to the cards. <b>“Best birthday presents EVER,”</b> Steggie yawned. <b>“Play date soon!”</b> Zzzz…" }
+    ]
+  },
+  {
+    id: "jackparty", date: "2026-12-05",
+    title: "Steggie at Jack's Birthday Party",
+    blurb: "Snags, sprinklers and a brownie with FOUR candles! 🎂",
+    special: true,
+    endNote: "Happy 4th birthday, Jack! 🎂<br>Love from Steggie and Grownup Hanna xx",
+    pages: [
+      { img: "img/jackparty1.jpg?v=2", text: "It was PARTY DAY! Balloons were tied to the old shed posts. Steggie climbed up high to see everything. <b>“Jack's birthday party is HERE!”</b>" },
+      { img: "img/jackparty2.jpg?v=2", text: "<b>Sizzle, sizzle!</b> Snags and onions on the barbie! Steggie peeked over the edge. <b>“Mmm… that smells YUMMY!”</b>" },
+      { img: "img/jackparty3.jpg?v=2", text: "Big shaggy Oscar sat SO nicely. Steggie rolled him a little bit of snag. <b>“Shhh, Oscar. It's our secret!”</b>" },
+      { img: "img/jackparty4.jpg?v=2", text: "Then the sprinkler came on! Jack and his friends ran and jumped through the water. <b>Splish, splash, SQUEAL!</b>" },
+      { img: "img/jackparty5.jpg?v=2", text: "Steggie had a turn too! <b>“Wheee! It's raining sparkles!”</b>" },
+      { img: "img/jackparty6.jpg?v=2", text: "Next came the bubbles. Big, shiny, rainbow bubbles floated over the grass. <b>“Come back, bubble!”</b>" },
+      { img: "img/jackparty7.jpg?v=2", text: "A bubble landed right on Steggie's nose. <b>POP!</b> Oscar came bounding over to chase the bubbles. <b>Chomp, chomp, CHOMP!</b>" },
+      { img: "img/jackparty8.jpg?v=2", text: "Then out came a big chocolate brownie with candles on top. Steggie counted them. <b>“One, two, three, FOUR! Jack is FOUR!”</b>" },
+      { img: "img/jackparty9.jpg?v=2", text: "Everyone sang <b>“Happy birthday, dear Jack!”</b> Jack blew SO hard, he nearly did a faceplant in the brownie! <b>WHOOSH!</b> Out went all four candles. <b>“Hooray!”</b> cheered Steggie." },
+      { img: "img/jackparty10.jpg?v=2", text: "When the sun went down, Steggie and Oscar shared the very last bit of snag. <b>“Best party EVER,”</b> yawned Steggie. <b>“Happy birthday, Jack!”</b>" }
+    ]
+  },
+  {
+    id: "grad", date: "2026-12-07",
+    title: "Shelby's Big Day",
+    blurb: "Steggie sneaks into a VERY fancy pocket!",
+    pages: [
+      { img: "img/grad1.jpg", text: "Today was a BIG day. Shelby was graduating from school! Uncle Steve popped Steggie into his shirt pocket. <b>“I'm coming too!”</b>" },
+      { img: "img/grad2.jpg", text: "Steggie peeked out at the giant school hall. SO many chairs! SO many people!" },
+      { img: "img/grad3.jpg", text: "Steggie put on her teeny graduation cap. <b>“Now I'm a graduate too!”</b>" },
+      { img: "img/grad4.jpg", text: "Then it was Shelby's turn. Up the steps she went, in her pretty light blue dress. <b>“Go, Shelby!”</b> whispered Steggie." },
+      { img: "img/grad5.jpg", text: "Shelby won an <b>AWARD!</b> Steggie bounced up and down in the pocket. <b>Bounce, bounce, BOUNCE!</b>" },
+      { img: "img/grad6.jpg", text: "Then Shelby gave a speech to the whole hall. She was SO brave. Steggie listened to every word." },
+      { img: "img/grad7.jpg", text: "At home, Grownup Hanna and Bella watched it all on the TV. <b>“That's our girl!”</b>" },
+      { img: "img/grad8.jpg", text: "Steggie guarded Shelby's flowers while Uncle Steve and Jesse clapped and cheered SO loud." },
+      { img: "img/grad9.jpg", text: "Shelby hugged her beautiful roses. Steggie threw her teeny cap up in the air. <b>“Hooray for Shelby!”</b>" },
+      { img: "img/grad10.jpg", text: "That night, Steggie fell asleep on Shelby's award, with Bella snoring beside her. <b>“So proud of you, Shelby.”</b>" }
+    ]
+  },
+  {
+    id: "roof", date: "2026-12-06",
+    title: "Steggie and the Silver Blanket Roof",
+    blurb: "The shed gets tucked in for bed!",
+    pages: [
+      { img: "img/roof1.jpg", text: "Steggie peeked out. Giant shiny silver rolls were lined up along the top of the shed. <b>“Sleeping bags! The shed is going to bed!”</b>" },
+      { img: "img/roof2.jpg", text: "And look who came to help: <b>Uncle Ben!</b> He had a big floppy hat and a blue shirt. <b>“Yay, more helpers!”</b>" },
+      { img: "img/roof3.jpg", text: "<b>Up, up, UP</b> went Steggie on the red scissor lift, all the way to the roof." },
+      { img: "img/roof4.jpg", text: "The roofers rolled out the silver blanket. <b>Whoosh!</b> It was so shiny, Steggie could see herself. <b>“Hello, purple me!”</b>" },
+      { img: "img/roof5.jpg", text: "Then Uncle Steve and Uncle Ben carried a long roof sheet up, like a giant surfboard. Steggie hopped on for a ride. <b>“Surf's up!”</b>" },
+      { img: "img/roof6.jpg", text: "<b>BANG, BANG, BANG!</b> went the screws. Steggie wiggled and jiggled with every bang." },
+      { img: "img/roof7.jpg", text: "Steggie climbed the tall pole to the little weather station. <b>“Wind check… not too windy! Keep going!”</b>" },
+      { img: "img/roof8.jpg", text: "Uncle Ben pushed the very last sheet into place. <b>Click!</b>" },
+      { img: "img/roof9.jpg", text: "Steggie ran all the way along the roof, from one end to the other. <b>“No more holes! The shed is all tucked in!”</b>" },
+      { img: "img/roof10.jpg", text: "At sunset, Steggie and Bella sat by the solar panels and looked at the big shiny roof. <b>“Night night, shed. Thank you, Uncle Steve and Uncle Ben!”</b>" }
+    ]
+  },
+  {
+    id: "partyprep", date: "2026-12-04",
+    title: "Steggie Can't Wait for the Party!",
+    blurb: "One more sleep! One more sleep!",
+    pages: [
+      { img: "img/partyprep1.jpg", text: "Steggie woke up SO excited. <b>“Jack's birthday party is TOMORROW!”</b>" },
+      { img: "img/partyprep2.jpg", text: "She bounced up and down on her bed. <b>“One more sleep! One more sleep!”</b>" },
+      { img: "img/partyprep3.jpg", text: "<b>“Jack needs a card!”</b> Steggie grabbed a big green crayon and drew a dinosaur. <b>Scribble, scribble!</b>" },
+      { img: "img/partyprep4.jpg", text: "Steggie stood back and looked. A big green dinosaur, just like Jack's pants! <b>“Jack is going to LOVE it!”</b>" },
+      { img: "img/partyprep5.jpg", text: "Next, a balloon! Steggie blew and blew and BLEW. The red balloon got bigger… and bigger…" },
+      { img: "img/partyprep6.jpg", text: "<b>WHOOSH!</b> The balloon zoomed off around the room! Bella chased it. <b>Woof! Woof!</b>" },
+      { img: "img/partyprep7.jpg", text: "Steggie tried on a teeny party hat. <b>“Do I look fancy, Bella?”</b> Bella gave her a big sniff." },
+      { img: "img/partyprep8.jpg", text: "Then they practised singing. <b>“Happy birthday to you…”</b> Bella howled along. <b>“AWOOOO!”</b>" },
+      { img: "img/partyprep9.jpg", text: "Steggie put the card by the front door so nobody would forget it." },
+      { img: "img/partyprep10.jpg", text: "Steggie snuggled into bed with her party hat still on. <b>“Night night. Tomorrow… PARTY!”</b>" }
+    ]
+  },
+  {
+    id: "bath", date: "2026-12-03",
+    title: "Steggie's Bath Time",
+    blurb: "Bubbles, a duck boat and a dino burrito!",
+    pages: [
+      { img: "img/bath1.jpg", text: "Steggie had been playing in the mud ALL day. Mud on her ribs. Mud on her plates. Mud on her tail! <b>“Uh oh… I think I need a BATH!”</b>" },
+      { img: "img/bath2.jpg", text: "Steggie climbed up onto the edge of the big bath. <b>Splish, splash</b>, the warm water filled up." },
+      { img: "img/bath3.jpg", text: "In went the bubbles. <b>Squirt, squirt, SQUIRT!</b> Bubbles grew up and up and UP!" },
+      { img: "img/bath4.jpg", text: "Steggie jumped in. <b>SPLOOSH!</b> <b>“Wheee!”</b>" },
+      { img: "img/bath5.jpg", text: "A yellow rubber duck came floating past. <b>“Quack!”</b> Steggie hopped on its back for a boat ride." },
+      { img: "img/bath6.jpg", text: "Steggie piled a big mountain of bubbles on her head. <b>“Look, a bubble hat!”</b>" },
+      { img: "img/bath7.jpg", text: "Then the biggest bubble EVER floated down… and landed right on her head! <b>POP!</b>" },
+      { img: "img/bath8.jpg", text: "Bella poked her head over the side and licked the bubbles. <b>“Bella! Bubbles aren't for eating!”</b> Bella sneezed. <b>ACHOO!</b>" },
+      { img: "img/bath9.jpg", text: "All clean! Steggie got wrapped up snug in a fluffy towel, like a dino burrito." },
+      { img: "img/bath10.jpg", text: "Steggie and Bella cuddled up on the bath mat, warm and sleepy. <b>“Squeaky clean,”</b> yawned Steggie. <b>“Ready for more muddy adventures tomorrow!”</b>" }
+    ]
+  },
+  {
+    id: "egg", date: "2026-12-02",
+    title: "Steggie and the Very Big Egg",
+    blurb: "Am I going to be a big sister?!",
+    pages: [
+      { img: "img/egg1.jpg", text: "Out in the long grass, Steggie found something round and white. An EGG! <b>“A dinosaur egg! I'm going to be a big sister!”</b>" },
+      { img: "img/egg2.jpg", text: "Steggie rolled the egg very, very carefully. <b>Roll… roll… roll.</b> <b>“Gently does it!”</b>" },
+      { img: "img/egg3.jpg", text: "She made a cosy nest out of straw and tucked the egg in." },
+      { img: "img/egg4.jpg", text: "Steggie sat on the egg to keep it warm, just like dinosaur mummies do. <b>“Shhh, baby. I'm here.”</b>" },
+      { img: "img/egg5.jpg", text: "Bella came sniffing. <b>“No, Bella! This is MY baby!”</b>" },
+      { img: "img/egg6.jpg", text: "Then a big fluffy brown hen came stomping over. <b>“BAWK! BAWK!”</b> she said. <b>“That's MY egg!”</b>" },
+      { img: "img/egg7.jpg", text: "Steggie was surprised. <b>“Oh! It's not a dino egg… it's a CHICKEN egg!”</b>" },
+      { img: "img/egg8.jpg", text: "<b>Crack… crack… CRACK!</b> The egg wobbled. Out popped a teeny fluffy yellow chick! <b>“Cheep!”</b>" },
+      { img: "img/egg9.jpg", text: "The chick looked at Steggie and gave her a cuddle. <b>“Cheep cheep!”</b> Mama Hen clucked happily." },
+      { img: "img/egg10.jpg", text: "Steggie, Mama Hen and the little chick all cuddled up together by the nest. <b>“I'm not a big sister,”</b> smiled Steggie, <b>“but I'm a big FRIEND!”</b>" }
+    ]
+  },
+  {
+    id: "cubby", date: "2026-12-01",
+    title: "Steggie Builds a Cubby",
+    blurb: "A rainy day, a blanket… and a BIG idea!",
+    pages: [
+      { img: "img/cubby1.jpg", text: "It was a rainy day, so Steggie had to stay inside. Then she had a BIG idea. <b>“Let's build a cubby!”</b>" },
+      { img: "img/cubby2.jpg", text: "Steggie grabbed a blanket off the couch. <b>Tug, tug, TUG!</b> It was SO big and she was SO little." },
+      { img: "img/cubby3.jpg", text: "Next, pillows for the walls. <b>Plop! Plop! PLOP!</b>" },
+      { img: "img/cubby4.jpg", text: "Bella came to help… by lying right on top of the blanket. <b>“Bella! That's the ROOF!”</b>" },
+      { img: "img/cubby5.jpg", text: "At last the cubby was finished. Steggie switched on a little torch. Inside, everything glowed. <b>“Ooooh, cosy!”</b>" },
+      { img: "img/cubby6.jpg", text: "Snack time! Steggie brought in a cracker. <b>Crunch, crunch, crunch.</b>" },
+      { img: "img/cubby7.jpg", text: "Then Bella's tail went <b>wag, wag, WAG…</b> <b>WHOOMP!</b> The whole cubby fell down!" },
+      { img: "img/cubby8.jpg", text: "Steggie popped her head out from under the blanket. <b>“Bella!”</b> Bella gave her the saddest, sorriest puppy eyes." },
+      { img: "img/cubby9.jpg", text: "<b>“That's okay, Bella,”</b> said Steggie. <b>“Let's build it again, but BIGGER, so you fit too!”</b>" },
+      { img: "img/cubby10.jpg", text: "Steggie and Bella snuggled inside their giant cubby, with the torch glowing. <b>“The best cubbies are the ones you share.”</b>" }
+    ]
+  },
+  {
+    id: "bluey", date: "2026-11-30",
+    title: "Steggie Meets Bluey the Blue-Tongue",
+    blurb: "Eek! A monster… or a new friend?",
+    pages: [
+      { img: "img/bluey1.jpg", text: "Steggie found the little pond. A white water lily was blooming, with a sunny yellow middle! <b>“I have to see it up close!”</b>" },
+      { img: "img/bluey2.jpg", text: "<b>Hop!</b> Steggie jumped onto a big shiny lily pad. <b>Hop! Hop!</b> Onto another one, and then a teeny baby one." },
+      { img: "img/bluey3.jpg", text: "Wibble, wobble… she made it all the way to the flower. It smelled as sweet as honey." },
+      { img: "img/bluey4.jpg", text: "Under the water, orange goldfish swam past. <b>“Hello, fishies!”</b> Blub, blub, they said." },
+      { img: "img/bluey5.jpg", text: "Then Steggie spotted something big and stripy curled up in a shiny black tub. It had orange eyes. <b>“Eek! A MONSTER!”</b>" },
+      { img: "img/bluey6.jpg", text: "Steggie hid behind a mossy rock and peeked out. The monster was looking right at her…" },
+      { img: "img/bluey7.jpg", text: "Then it opened its mouth, and out came a big <b>BLUE</b> tongue! <b>“Hello! I'm Bluey,”</b> said the lizard. <b>“I'm a blue-tongue, and I'm friendly!”</b>" },
+      { img: "img/bluey8.jpg", text: "Steggie giggled. <b>“Your tongue is blue, and my bones are purple!”</b>" },
+      { img: "img/bluey9.jpg", text: "Bluey and Steggie lay in the warm sun on the rocks by the pond, side by side." },
+      { img: "img/bluey10.jpg", text: "Then Bluey's girlfriend Blossom came out to say hello too! Steggie snuggled right in the middle of her two new friends to watch the golden sunset. <b>“New friends can look a bit different,”</b> she smiled, <b>“but they can be the BEST friends.”</b>" }
+    ]
+  },
+  {
+    id: "mud", date: "2026-11-29",
+    title: "Steggie and the Mud Puddle Day",
+    blurb: "SPLOSH! Uh oh… sinking!",
+    pages: [
+      { img: "img/mud1.jpg", text: "Steggie was SO tired from building the shed. She curled up on the windowsill for a rest. Then she heard a car… <b>Jack was here!</b>" },
+      { img: "img/mud2.jpg", text: "Jack and Bella ran outside to play in the mud puddles. Steggie felt a bit shy, so she watched from the window." },
+      { img: "img/mud3.jpg", text: "<b>STOMP! SPLASH!</b> Jack jumped in the puddles in his blue dinosaur pants with the rainbow spikes. <b>“Cool hair, Jack!”</b> whispered Steggie." },
+      { img: "img/mud4.jpg", text: "Next they went down to the dam. Bella swam and splashed. <b>Splish, splash, SPLOOSH!</b>" },
+      { img: "img/mud5.jpg", text: "Jack threw rocks into the big mud puddle. <b>PLOP!</b> Bella went bananas, jumping and barking at every splash!" },
+      { img: "img/mud6.jpg", text: "Soon it was time for Jack to go home. Steggie gave a little wave from the window. <b>“Bye, Jack!”</b>" },
+      { img: "img/mud7.jpg", text: "Steggie tiptoed outside. <b>“What's all the fuss about? I want a turn!”</b>" },
+      { img: "img/mud8.jpg", text: "She took a big run-up and… <b>SPLOSH!</b> <b>“Wheee!”</b>" },
+      { img: "img/mud9.jpg", text: "Uh oh. Steggie was so tiny that she started to sink. Down, down, down she went, until only her plates, her tail and two big eyes were poking out! <b>“Help!”</b>" },
+      { img: "img/mud10.jpg", text: "Bella waded in and carefully carried her out. Steggie was muddy from nose to tail! <b>“Maybe BIG puddles are for big kids,”</b> she giggled, <b>“and LITTLE puddles are for little dinos!”</b>" }
+    ]
+  },
+  {
+    id: "rainy", date: "2026-11-28",
+    title: "Steggie and the Rainy Roof",
+    blurb: "Pitter-patter... the roof is going on!",
+    pages: [
+      { img: "img/rainy1.jpg", text: "<b>Drip, drop, drip!</b> It rained ALL day. Steggie peeked out at the muddy puddles. <b>“Oh no! The builders will get soaked!”</b>" },
+      { img: "img/rainy2.jpg", text: "But then MORE helpers came! <b>Splash, splash, splash</b> went their big boots through the mud. <b>“One, two, three… LOTS of helpers!”</b> cheered Steggie." },
+      { img: "img/rainy3.jpg", text: "Up, up, up went the scissor lift with a giant roll of wire net. <b>“Is that a spider web for the shed?”</b> Steggie wondered." },
+      { img: "img/rainy4.jpg", text: "The boys rolled the net right across the top. It holds the roof safe and snug, like a big safety blanket." },
+      { img: "img/rainy5.jpg", text: "Then the shiny roof sheets went on, one by one. <b>CLANG! CLANG!</b> The shed was getting its hat!" },
+      { img: "img/rainy6.jpg", text: "Steggie and Bella helped carry a bolt through the puddles. <b>SPLASH!</b> Bella shook herself and got mud everywhere!" },
+      { img: "img/rainy7.jpg", text: "Steggie ran under the new roof. <b>Pitter-patter, pitter-patter</b> went the rain on top. <b>“It's raining… but I'm DRY!”</b> The shed's very first job was being an umbrella." },
+      { img: "img/rainy8.jpg", text: "The boys were cold and wet, but they kept working SO hard. Steggie brought them a warm cup of Milo." },
+      { img: "img/rainy9.jpg", text: "<b>“Thank you, helpers!”</b> Steggie gave every soggy boot a big high five." },
+      { img: "img/rainy10.jpg", text: "Steggie and Bella snuggled under the roof and listened to the rain. <b>“Tomorrow…”</b> yawned Steggie, <b>“MORE roof!”</b>" }
+    ]
+  },
+  {
+    id: "sleepy", date: "2026-11-27",
+    title: "Steggie's Sleepy Shed Day",
+    blurb: "Just... a little... nap...",
+    pages: [
+      { img: "img/sleepy1.jpg", text: "After Mummy's big birthday party, Steggie was SO tired. She did a giant yawn on the bonnet of the ute. <b>“Just… a little… nap.”</b>" },
+      { img: "img/sleepy2.jpg", text: "She found a cosy bed inside a big roll of shiny wire. It was like a sleeping tunnel! But then… <b>plip… plop…</b>" },
+      { img: "img/sleepy3.jpg", text: "<b>RAIN!</b> It dripped straight through the shed's ladder roof and landed right on her nose. <b>“Hey! This shed has no roof yet!”</b>" },
+      { img: "img/sleepy4.jpg", text: "She tried napping next to the generator. <b>BRRRRRM!</b> <b>“Way too noisy!”</b>" },
+      { img: "img/sleepy5.jpg", text: "Bella came trotting past and splashed in a big puddle. <b>SPLOOSH!</b> Steggie got wet all over. Was she awake now? Nope. Still sleepy." },
+      { img: "img/sleepy6.jpg", text: "Up high, the builders on the red and green lifts were putting a <b>verandah</b> on the back of the shed. A verandah is like a big hat brim. It keeps the rain off!" },
+      { img: "img/sleepy7.jpg", text: "Steggie rode the green lift up, up, up to check on it. It rocked gently, and she nearly fell asleep way up in the sky." },
+      { img: "img/sleepy8.jpg", text: "Back on the ground, she checked the bracing. It's the shed giving itself a <b>big hug</b>, so the wind can't wobble it. Steggie gave the post a big cuddle too." },
+      { img: "img/sleepy9.jpg", text: "Then the rain stopped and the sun came out. Everything sparkled. Steggie found a warm, dry spot at the bottom of a big post." },
+      { img: "img/sleepy10b.jpg", text: "She curled up on a snuggly blanket and looked at the sky through the roof rungs. <b>“When the roof goes on, this will be the best nap spot in the whole world.”</b> Snore… Shhh. Steggie's asleep. <b>Next time: THE ROOF!</b>" }
+    ]
+  },
+  {
+    id: "mumbday", date: "2026-11-26",
+    title: "Steggie's Big Birthday Surprise",
+    blurb: "Happy birthday, Mummy! 🎂",
+    special: true,
+    endNote: "To the best mummy in the world.<br>We love you, Kate xx",
+    pages: [
+      { img: "img/mumbday1.jpg?v=2", text: "Steggie woke up before the sun. Today was the most important day of the whole year. It was <b>Mummy's birthday!</b> “Shhh, Oscar,” she whispered. “We're on a secret mission to show Mummy how much we love her.”" },
+      { img: "img/mumbday2.jpg?v=2", text: "<b>First job: flowers.</b> Mummy makes everything bloom, so she deserves the prettiest flower in the whole garden. Steggie picked a pink one, and Oscar guarded it all the way home." },
+      { img: "img/mumbday3.jpg?v=2", text: "<b>Next job: a card.</b> Steggie dipped her feet in purple paint. Stomp, stomp, STOMP! Every footprint meant “I love you”. Oops… her tail got painty too!" },
+      { img: "img/mumbday4.jpg?v=2", text: "<b>Then the cake.</b> Mummy makes the best cuddles, the best dinners and the best everything, so she needed the BEST cake. Steggie cracked an egg. SPLAT! The flour went POOF! Now Steggie was a white dinosaur." },
+      { img: "img/mumbday5.jpg?v=2", text: "Oscar gave her a big slurpy lick to clean her up. <b>“That tickles!”</b> giggled Steggie. “Thanks, Oscar!”" },
+      { img: "img/mumbday6.jpg?v=2", text: "While the cake baked, Steggie and Oscar watched it rise through the oven window. Up… up… up! <b>“It's going to be as BIG as our love for Mummy,”</b> said Steggie." },
+      { img: "img/mumbday7.jpg?v=2", text: "<b>Decorating time!</b> Steggie added sprinkles for every time Mummy made them laugh. That was a LOT of sprinkles. They even got stuck on her back plates!" },
+      { img: "img/mumbday8.jpg?v=2", text: "Then they hid behind the couch and kept SO still… Tiptoe, tiptoe. <b>Here come Mummy's footsteps!</b>" },
+      { img: "img/mumbday9.jpg?v=2", text: "<b>“SURPRISE! Happy birthday, Mummy!”</b> Steggie jumped out with her purple footprint card, and Oscar's waggy tail went whoosh-whoosh-whoosh!" },
+      { img: "img/mumbday10.jpg?v=2", text: "Mummy made a wish and blew out the candle. Steggie gave her the biggest dino hug. <b>“You're the best Mummy in the whole wide world. We love you to the moon and back… and back again!”</b> 💜" }
+    ]
+  },
+  {
+    id: "ladder", date: "2026-11-25",
+    title: "Steggie and the Giant Ladder Roof",
+    blurb: "A ladder to the SKY!",
+    pages: [
+      { img: "img/ladder1.jpg?v=2", text: "Steggie looked up at the shed. Thin steel rungs went all the way across the top. <b>“Wow! A giant ladder to the SKY!”</b>" },
+      { img: "img/ladder2.jpg?v=2", text: "The little digger lifted a big steel beam up high. Steggie climbed on its arm for a ride. <b>“Going up!”</b>" },
+      { img: "img/ladder3.jpg?v=2", text: "Way up on the roof beam, Steggie peeked over the edge. Everything below looked teeny tiny. <b>“Hello down there!”</b>" },
+      { img: "img/ladder4.jpg?v=2", text: "Back on the ground, Steggie walked along a long steel beam, tail out straight. Wibble… wobble… <b>“I didn't fall off!”</b>" },
+      { img: "img/ladder5.jpg?v=2", text: "The ute's toolbox was open. Steggie peeked inside. Spanners, drills and SO many tools! <b>“Ooooh, shiny!”</b>" },
+      { img: "img/ladder6.jpg?v=2", text: "Then Steggie sat on the generator. <b>Brrrrrm, brrrrrm.</b> It made her plates tickle! <b>“Hee hee!”</b>" },
+      { img: "img/ladder7.jpg?v=2", text: "Bella sniffed and sniffed the gravel. Then Steggie spotted something shiny. <b>“Look, Bella! A bolt!”</b>" },
+      { img: "img/ladder8.jpg?v=2", text: "Steggie carried the bolt all the way back to the builder's boots. <b>“Special delivery! You dropped this!”</b>" },
+      { img: "img/ladder9.jpg?v=2", text: "Steggie climbed onto the green tractor to watch the lifts go up and down. <b>“Great work up there!”</b>" },
+      { img: "img/ladder10.jpg?v=2", text: "Then Steggie and Bella lay down under the shed and looked up through the rungs at the big blue sky. <b>“Tomorrow… the ROOF!”</b>" }
+    ]
+  },
+  {
+    id: "foreman", date: "2026-11-24",
+    title: "Steggie the Site Foreman",
+    blurb: "The BIG machines are here!",
+    pages: [
+      { img: "img/foreman1.jpg?v=2", text: "<b>Beep, beep!</b> A GIANT truck came rumbling up the driveway. Steggie jumped on the fence post and waved it in. <b>“The big machines are here!”</b>" },
+      { img: "img/foreman2.jpg?v=2", text: "Steggie climbed onto the trailer to check the green lift. Big rubber tracks, chunky chains. <b>“Looks good to me, boss!”</b>" },
+      { img: "img/foreman3.jpg?v=2", text: "Then up, up, UP went the green lift! Steggie held on to the rail. <b>“Wow! I can see the whole farm!”</b>" },
+      { img: "img/foreman4.jpg?v=2", text: "Steggie rode on the yellow telehandler while its long arm lifted a giant steel frame. <b>“Easy… easy… nice and slow!”</b>" },
+      { img: "img/foreman5.jpg?v=2", text: "The first frame stood up tall. Steggie looked up… and up… and UP. <b>“This shed is ENORMOUS!”</b>" },
+      { img: "img/foreman6.jpg?v=2", text: "Steggie checked the bucket of shiny bolts. <b>“One for here, one for there… we need LOTS of bolts!”</b>" },
+      { img: "img/foreman7.jpg?v=2", text: "Uncle Steve carried a long steel beam, and Steggie rode on the end. Bella trotted along to help. <b>“Choo choo! Beam coming through!”</b>" },
+      { img: "img/foreman8.jpg?v=2", text: "Way up high, Steggie showed the builder where the bolt goes. <b>“Right there! Perfect!”</b>" },
+      { img: "img/foreman9.jpg?v=2", text: "By afternoon, there were frames everywhere! Steggie stood on the steel pile and gave her biggest roar. <b>“ROOOAR! Great work, team!”</b>" },
+      { img: "img/foreman10.jpg?v=2", text: "At sunset, Steggie and Bella lay in the grass and looked at the giant shed frames. <b>“Tomorrow… we build MORE!”</b>" }
+    ]
+  },
+  {
+    id: "chainsaw", date: "2026-11-23",
+    title: "Steggie and the Chainsaw Class",
+    blurb: "Safety first, Steggie!",
+    pages: [
+      { img: "img/chainsaw1.jpg?v=2", text: "Today Steggie went to the Highlands Hall with Shelby and her friend. She waited on the railing by the big yellow door. <b>“We're going to learn about CHAINSAWS!”</b>" },
+      { img: "img/chainsaw2.jpg?v=2", text: "<b>Beep… beep… beep!</b> A big white truck full of logs came backing in. Steggie jumped up on the fence post. <b>“Back a bit… back a bit… STOP!”</b>" },
+      { img: "img/chainsaw3.jpg?v=2", text: "The truck stopped right on the spot. Steggie climbed up onto its big shiny bumper. <b>“Good parking, Mr Truck!”</b>" },
+      { img: "img/chainsaw4.jpg?v=2", text: "Then Steggie inspected every single log. She counted the rings. <b>“One, two, three… this tree is SUPER old!”</b>" },
+      { img: "img/chainsaw5.jpg?v=2", text: "Inside the hall, the tables were FULL of orange chainsaws. Steggie checked them all, from top to bottom. <b>“This one's good. This one's good. This one's good too!”</b>" },
+      { img: "img/chainsaw6.jpg?v=2", text: "Steggie peeked at a chain. It had lots of pointy teeth. <b>“Sharp teeth! Look with your eyes, not your hands!”</b>" },
+      { img: "img/chainsaw7.jpg?v=2", text: "The girls learned how to make the chain just right. Steggie held on and helped. <b>“Not too loose… not too tight… PERFECT!”</b>" },
+      { img: "img/chainsaw8.jpg?v=2", text: "Then Steggie tried on the safety pants. They were a teeny bit too big. <b>“Hello? Where did I go?”</b>" },
+      { img: "img/chainsaw9.jpg?v=2", text: "Outside, the girls put on their helmets and earmuffs. Steggie watched from a safe spot, way, way back. <b>“Safety first!”</b>" },
+      { img: "img/chainsaw10.jpg?v=2", text: "Shelby cut a perfect round slice of wood, and Steggie sat on it like a throne. <b>“You girls are chainsaw champions!”</b>" }
+    ]
+  },
+  {
+    id: "laundry", date: "2026-11-22",
+    title: "Steggie's Laundry Duty",
+    blurb: "Wheeee! Round and round!",
+    pages: [
+      { img: "img/laundry1.jpg", text: "Today was washing day! Steggie hopped up on the old stool next to the peg basket. <b>“I'm the official Peg Helper!”</b>" },
+      { img: "img/laundry2.jpg", text: "Steggie gave the basket a little tug… <b>CRASH!</b> Pegs went EVERYWHERE! <b>“Whoopsie!”</b>" },
+      { img: "img/laundry3.jpg", text: "So Steggie lined them all up in a nice neat row. <b>“One… two… three… four… FIVE shiny pegs!”</b>" },
+      { img: "img/laundry4.jpg", text: "Steggie picked up a peg in her mouth, just like Bella with a stick. <b>“Delivery for the clothesline!”</b>" },
+      { img: "img/laundry5.jpg", text: "Up, up, up the big pole she climbed. Hold on tight, Steggie!" },
+      { img: "img/laundry6.jpg", text: "Steggie tiptoed along the wire, wibble, wobble, using her tail to balance. <b>“Look at me!”</b>" },
+      { img: "img/laundry7.jpg", text: "Then <b>SNAP!</b> A peg clipped onto her tail. Now Steggie was hanging upside down! <b>“Uh oh!”</b>" },
+      { img: "img/laundry8.jpg", text: "Then the wind blew and the clothesline went round and round and ROUND! <b>“WHEEEEE!”</b>" },
+      { img: "img/laundry9.jpg", text: "When it stopped, Steggie dropped down onto a soft, fluffy towel. Plop! <b>“The world is still spinning!”</b>" },
+      { img: "img/laundry10.jpg", text: "At last all the pegs were back in the basket and the washing was flapping in the sun. <b>“Peg Helper, job done!”</b>" }
+    ]
+  },
+  {
+    id: "fruithunt", date: "2026-11-21",
+    title: "Steggie's Fruit Hunt",
+    blurb: "Too high, too hard, too SOUR!",
+    pages: [
+      { img: "img/fruit1.jpg", text: "Steggie's tummy went <b>grrrumble</b>. <b>“I'm SO hungry,”</b> she said. <b>“I'm going on a fruit hunt!”</b> First stop, the cherry tree." },
+      { img: "img/fruit2.jpg", text: "Up, up, up she climbed. Then she saw it… a shiny red <b>cherry</b>! <b>“Yum!”</b>" },
+      { img: "img/fruit3.jpg", text: "Steggie stretched and s-t-r-e-t-c-h-e-d as tall as she could. But the cherry was <b>way</b> too high. <b>“Hmph!”</b>" },
+      { img: "img/fruit4.jpg", text: "Next, the plum tree! There were plums <b>everywhere</b>. Big round green ones, all in a row." },
+      { img: "img/fruit5.jpg", text: "Steggie gave a plum a great big bite. <b>BONK!</b> It was as hard as a rock! <b>“Ouchie, my teeth!”</b>" },
+      { img: "img/fruit6.jpg", text: "On the way down, Steggie got tangled in the old bird net. Wiggle, wiggle, <b>wiggle!</b> <b>“Let me go, silly net!”</b>" },
+      { img: "img/fruit7.jpg", text: "Then Steggie found the lemon tree. A big, round, yellow <b>lemon</b>! She gave it a huge hug. <b>“You look DELICIOUS!”</b>" },
+      { img: "img/fruit8.jpg", text: "Steggie took one teeny lick… <b>“BLEURGH!”</b> Her eyes squeezed shut and her spikes stood straight up. <b>“SOUR! SOUR! SOUR!”</b>" },
+      { img: "img/fruit9.jpg", text: "Steggie sat on the plum branch and patted a green plum. <b>“You're not ready yet, are you?”</b> she said. <b>“That's okay. I can wait.”</b>" },
+      { img: "img/fruit10.jpg", text: "As the sun went down, Steggie spotted one plum turning <b>purple</b>, just like her! <b>“Soon,”</b> she whispered. <b>“Soon it'll be fruit time!”</b>" }
+    ]
+  },
+  {
+    id: "spinningtruck", date: "2026-11-19",
+    title: "Steggie and the Big Spinning Truck",
+    blurb: "Round and round and round!",
+    pages: [
+      { img: "img/truck1.jpg", text: "Steggie woke up super early and ran straight to the holes. <b>“Today is the day,”</b> she said. <b>“Today the holes get FILLED!”</b>" },
+      { img: "img/truck2.jpg", text: "<b>Rumble rumble!</b> A GIANT yellow truck came up the driveway with a big white drum on its back. Steggie's mouth fell wide open. <b>“Wowee!”</b>" },
+      { img: "img/truck3.jpg", text: "The drum went round and round and round. So Steggie went round and round and round too… until she was SO dizzy she plopped right on her bottom. <b>“Whoopsie!”</b>" },
+      { img: "img/truck4.jpg", text: "Out came the long chute, and the concrete went <b>SPLOOSH!</b> right into the hole. <b>Jesse</b> held it steady with his big gloves. Steggie peeked over the edge." },
+      { img: "img/truck5.jpg", text: "There were chalk letters next to every hole. Steggie looked at them very carefully. <b>“Hmm… A… B… C…”</b> Site Inspectors have to check EVERYTHING." },
+      { img: "img/truck6.jpg", text: "<b>Kari</b> smoothed the top with a shiny flat trowel. Steggie found a teeny trowel and smoothed it too. Swish, swish, <b>swish!</b>" },
+      { img: "img/truck7.jpg", text: "Here came <b>Bella!</b> Steggie hopped up on her back. <b>“Giddy-up, Bella! Let's check all the circles!”</b>" },
+      { img: "img/truck8.jpg", text: "<b>Beep beep!</b> ANOTHER big spinning truck came! Steggie climbed up on a rock to show it where to go. <b>“Over here, Mr Truck!”</b>" },
+      { img: "img/truck9.jpg", text: "Soon there was a long row of smooth grey circles. Steggie counted them all. <b>“One… two… three… four… FIVE!”</b> …and lots more after that." },
+      { img: "img/truck10.jpg", text: "When the sun went down, Steggie sat on her rock and smiled. <b>“Now they go hard as rock,”</b> she whispered. <b>“Our shed is coming!”</b>" }
+    ]
+  },
+  {
+    id: "leftover", date: "2026-11-20",
+    title: "Steggie and the Leftover Concrete",
+    blurb: "Steggie was here!",
+    pages: [
+      { img: "img/leftover1.jpg", text: "All the holes were full, but there was still some concrete left over! Steggie put her claws on her hips. <b>“We can't waste it!”</b>" },
+      { img: "img/leftover2.jpg", text: "<b>Uncle Steve</b> scooped it up in the big green tractor bucket. Steggie hopped on the edge and held on tight. <b>“Where are we going?”</b>" },
+      { img: "img/leftover3.jpg", text: "Bumpity-bump, past the big trees, all the way to the old cream house. Steggie's spikes wobbled in the wind." },
+      { img: "img/leftover4.jpg", text: "Down went the bucket and out came the concrete. <b>SPLOOOSH!</b> Steggie jumped back. <b>“Whoa! That's a BIG mess!”</b>" },
+      { img: "img/leftover5.jpg", text: "The concrete was too wide to reach, so <b>Jesse</b> climbed right in and sat in the bucket! Steggie sat next to him. <b>“Move over, Jesse!”</b>" },
+      { img: "img/leftover6.jpg", text: "Jesse leaned out and smoothed the middle. Steggie smoothed it too with her teeny trowel. Swish, swish, <b>swish!</b>" },
+      { img: "img/leftover7.jpg", text: "Then <b>Jesse</b> smoothed the edges along the wall of the house. Steggie checked behind him. <b>“No lumps! Good job, Jesse!”</b>" },
+      { img: "img/leftover8b.jpg", text: "Then Steggie slipped! <b>“Whoooaaa!”</b> She nearly fell right in, but a big hand scooped her up just in time. <b>Phew!</b>" },
+      { img: "img/leftover9.jpg", text: "Steggie had an idea. She pressed one tiny foot into the corner of the wet concrete. <b>Squish!</b> A real dinosaur footprint!" },
+      { img: "img/leftover10.jpg", text: "The new slab was smooth and shiny. Steggie sat right next to her footprint. <b>“Not one drop wasted,”</b> she said. <b>“And now EVERYONE knows Steggie was here!”</b>" }
+    ]
+  },
+  {
+    id: "millionholes", date: "2026-11-18",
+    title: "Steggie and the Million Holes",
+    blurb: "Beep beep, robot friend!",
+    pages: [
+      { img: "img/site1.jpg", text: "<b>Rumble rumble!</b> A GIANT green tractor came roaring down the driveway carrying two enormous tubes. <b>“Ooh,”</b> said Steggie. <b>“Something BIG is happening at the farm!”</b>" },
+      { img: "img/site2.jpg", text: "Steggie followed the tractor to where the new shed is going to be. There were holes. Lots and <b>LOTS</b> of holes!" },
+      { img: "img/site3.jpg", text: "Steggie tiptoed to the edge of one and peeked in. <b>“Whoa! That's deeper than a dinosaur!”</b>" },
+      { img: "img/site4.jpg", text: "<b>“I'd better count them,”</b> said Steggie. <b>“One… two… three… four… five… eleventy… umm… LOTS!”</b>" },
+      { img: "img/site5.jpg", text: "Steggie found a big digger bucket full of water. <b>SPLASH!</b> <b>“A dinosaur bath! Perfect!”</b>" },
+      { img: "img/site6.jpg", text: "Next Steggie checked the big pile of wood. <b>Uncle Steve's</b> big boots stomped past. <b>“Looking good, Uncle Steve!”</b> said Steggie." },
+      { img: "img/site7.jpg", text: "<b>Beep beep beep!</b> A tall yellow machine was spinning a teeny red light. <b>“Hello, robot friend!”</b> said Steggie. The robot just kept beeping." },
+      { img: "img/site8.jpg", text: "Steggie climbed up on top of a giant white tube. <b>“Now I can see EVERYTHING!”</b>" },
+      { img: "img/site9.jpg", text: "The big green tractor towered over her like a mountain. Steggie wasn't scared one bit. <b>“I'm the Site Inspector,”</b> she said. <b>“Everything is ready!”</b>" },
+      { img: "img/site10.jpg", text: "As the sun went down, Steggie saw something coming… a big round <b>spinning truck!</b> <b>“Tomorrow,”</b> Steggie whispered, <b>“the holes get filled with CONCRETE!”</b> To be continued…" }
+    ]
+  },
+  {
+    id: "secretcard", date: "2026-11-17",
+    title: "Steggie's Secret Birthday Mission",
+    blurb: "Shhh! Don't tell Mummy!",
+    pages: [
+      { img: "img/bday1.jpg", text: "Steggie looked at the calendar. There was a big red circle on the <b>26th</b>. <b>“That's Mummy's BIRTHDAY!”</b>" },
+      { img: "img/bday2.jpg", text: "Steggie's tail went straight up in the air. <b>“I'm going to make Mummy a SURPRISE card!”</b>" },
+      { img: "img/bday3.jpg", text: "First, paper. Steggie pushed it with her nose. Push, push, <b>PUSH!</b> The paper was bigger than she was!" },
+      { img: "img/bday4.jpg", text: "Next, crayons. Red, yellow, green and purple. <b>Purple is the BEST colour,</b> of course." },
+      { img: "img/bday5.jpg", text: "Then Steggie bumped the glitter jar. <b>Uh oh…</b> WHOOSH! Glitter went EVERYWHERE!" },
+      { img: "img/bday6.jpg", text: "Glitter on her nose. Glitter on her spikes. Glitter on her tail. <b>“ACHOO!”</b> Now Steggie was SPARKLY!" },
+      { img: "img/bday7.jpg", text: "Sniff, sniff… here came <b>Bella!</b> Quick! Steggie hid the card under the cushion. Bella can't keep a secret!" },
+      { img: "img/bday8.jpg", text: "Steggie peeked out. Bella had gone. <b>“Phew! That was close!”</b>" },
+      { img: "img/bday9.jpg", text: "At last the card was finished. Hearts, stars and <b>“Happy Birthday Mummy”</b>. It was a bit wobbly, but it was made with LOVE." },
+      { img: "img/bday10.jpg", text: "Steggie gave a great big wink. <b>“Psst, Jack! It's a secret. Don't tell Mummy! Shhh!”</b>" }
+    ]
+  },
+  {
+    id: "playdate", date: "2026-11-16",
+    title: "Steggie's Play Date",
+    blurb: "Wink wink, Pingu!",
+    pages: [
+      { img: "img/playdate1.jpg", text: "<b>Olive</b> and <b>Bodhi</b> rang Auntie Han on the phone. <b>“Our toys would be good friends for Steggie!”</b> So they sent <b>Blinky the Koala</b> and <b>Pingu the Penguin</b> over to play." },
+      { img: "img/playdate2.jpg", text: "Pingu said hello with a big cheeky <b>WINK</b>. Blinky said hello with a big slow <b>BLINK</b>." },
+      { img: "img/playdate3.jpg", text: "Steggie tried to wink too… and she did it first go! <b>WINK!</b> Everyone cheered." },
+      { img: "img/playdate4.jpg", text: "<b>“Let's play hide and seek!”</b> said Steggie. Blinky hid behind the rug, but his fluffy ears poked out the top." },
+      { img: "img/playdate5.jpg", text: "Pingu hid behind the cupboard, but his big round tummy stuck out. <b>Found you, Pingu!</b>" },
+      { img: "img/playdate6.jpg", text: "Steggie is so teeny she squeezed right under the cupboard. Nobody could find her! Then Pingu spotted her spiky tail." },
+      { img: "img/playdate7.jpg", text: "Next they built a tall, tall tower of blocks. Swish went Steggie's tail. <b>CRASH!</b> <b>“Oops!”</b> So they built it again." },
+      { img: "img/playdate8.jpg", text: "Then it was picnic time on the rug. Crackers for everyone. <b>Crunch, crunch, crunch!</b>" },
+      { img: "img/playdate9.jpg", text: "Steggie told Pingu he was the best winker in the whole wide world. Pingu was SO happy he squeezed both eyes shut." },
+      { img: "img/playdate10.jpg", text: "All the friends snuggled into a sleepy cuddle pile. Steggie gave one last little wink. Zzzzz…" },
+      { img: "img/playdate2.jpg", text: "<b>“Thank you, Olive and Bodhi, for sending me my new friends!”</b> said Steggie. <b>“I can't wait for you to meet Jack, so we can ALL play together!”</b>" }
+    ]
+  },
+  {
+    id: "bigsmoke", date: "2026-11-15",
+    title: "Steggie Goes to the Big Smoke",
+    blurb: "The BIGGEST shop ever!",
+    pages: [
+      { img: "img/bigsmoke1.jpg", text: "Steggie hopped up on the dashboard. <b>“Where are we going, Auntie Han?”</b> <b>“To the BIG SMOKE!”</b> Vroom vroom!" },
+      { img: "img/bigsmoke2.jpg", text: "They stopped at a shop called <b>Spotlight</b>. It was the BIGGEST shop Steggie had ever seen! <b>“Wowee!”</b>" },
+      { img: "img/bigsmoke3.jpg", text: "Inside was a giant wall of wool. Blue, green, purple… every colour in the <b>whole world!</b>" },
+      { img: "img/bigsmoke4.jpg", text: "Steggie climbed onto the purple wool. She matched SO well that Auntie Han nearly bought her by mistake!" },
+      { img: "img/bigsmoke5.jpg", text: "Then she found the rainbow wool. <b>“It's like a fluffy rainbow!”</b> She gave it a big squishy hug." },
+      { img: "img/bigsmoke6.jpg", text: "Next, off to help <b>Uncle Steve</b> clean out a factory. <b>“More adventures!”</b> said Steggie." },
+      { img: "img/bigsmoke7.jpg", text: "At the factory was the BIGGEST bin shed Steggie had ever seen. It was full of boxes, bags and junk!" },
+      { img: "img/bigsmoke8.jpg", text: "Steggie climbed onto a wheelie bin and peeked inside. <b>“Phew! That's a LOT of rubbish! Pee-yew!”</b>" },
+      { img: "img/bigsmoke9.jpg", text: "On the drive home through the bush, Steggie gave a great big yawn. <b>YAWWWWN!</b>" },
+      { img: "img/bigsmoke10.jpg", text: "She fell fast asleep before they even got home. <b>Big smoke days are tiring days.</b> Zzzzz…" }
+    ]
+  },
+  {
+    id: "footings", date: "2026-11-14",
+    title: "Steggie the Shed Boss",
+    blurb: "Oi! Who's in my bucket?!",
+    pages: [
+      { img: "img/footings1.jpg", text: "Auntie Han went to get her hair made fancy, so Steggie went to work with <b>Uncle Steve</b> in the big tractor. <b>“Someone has to be the boss!”</b>" },
+      { img: "img/footings2.jpg", text: "<b>Daddy</b> helped Uncle Steve mark out the new shed with pegs, string and white lines. Steggie checked the corner. <b>“Perfectly straight!”</b>" },
+      { img: "img/footings3.jpg", text: "Steggie climbed up Uncle Steve's shovel to look around. There were dirt piles and holes <b>EVERYWHERE!</b>" },
+      { img: "img/footings4.jpg", text: "She tiptoed to the edge of a hole. It was SO deep! <b>“That's for the footings,”</b> said Uncle Steve. <b>“They hold the shed up.”</b>" },
+      { img: "img/footings5.jpg", text: "<b>“HELLOOOO!”</b> Steggie shouted into the hole. <b>“Hellooo… hellooo…”</b> the hole shouted back." },
+      { img: "img/footings6.jpg", text: "Then Steggie spotted the digger. When nobody was looking, she sneaked into the bucket…" },
+      { img: "img/footings7.jpg", text: "…but Uncle Steve found her! <b>“Oi! Who's in my bucket?!”</b>" },
+      { img: "img/footings8.jpg", text: "<b>“I'm the boss!”</b> said Steggie. Uncle Steve laughed and let her stay, as long as she kept REALLY still." },
+      { img: "img/footings9.jpg", text: "When the work was all done, Steggie rode home in the tractor with Uncle Steve. Bumpity-bump!" },
+      { img: "img/footings10b.jpg", text: "She was so tired, she fell fast asleep against Uncle Steve's big boots. <b>Boss work is HARD work.</b> Zzzzz…" }
+    ]
+  },
+  {
+    id: "dam", date: "2026-11-12",
+    title: "Steggie and Bella Go to the Dam",
+    blurb: "Giddy-up, Bella!",
+    pages: [
+      { img: "img/dam1.jpg", text: "Steggie woke up with a BIG idea. <b>“Today is an ADVENTURE day!”</b> On went her cowboy hat. On went her purple bandana." },
+      { img: "img/dam2.jpg", text: "<b>“WOOF!”</b> said Bella. <b>“Can I come?”</b> Steggie climbed up into Bella's saddle. <b>“Giddy-up, Bella!”</b>" },
+      { img: "img/dam3.jpg", text: "Down the hill they went, bumpity-bump, bumpity-bump, all the way to the dam. <b>“RIBBIT!”</b> said a frog. <b>SPLASH!</b> went the ducks." },
+      { img: "img/dam4.jpg", text: "Under the big gum tree, Bella flopped down for a snooze. Steggie gave a happy, sleepy smile. <b>“What a wonderful day together!”</b>" }
+    ]
+  },
+  {
+    id: "lost-ball", date: "2026-11-12",
+    title: "Steggie and the Lost Ball",
+    blurb: "Bella needs a hero!",
+    pages: [
+      { img: "img/ball1.jpg", text: "Bella was sad. Her favourite ball had rolled under the couch! <b>“Woof…”</b> she sighed." },
+      { img: "img/ball2.jpg", text: "<b>“Don't worry, Bella!”</b> said Steggie. <b>“I'm small AND bendy!”</b> Wiggle, wiggle, squeeze… under the couch she went." },
+      { img: "img/ball3.jpg", text: "It was dark and dusty under there. <b>“ACHOO!”</b> sneezed Steggie. Then she saw it… the ball!" },
+      { img: "img/ball4.jpg", text: "Push, push, <b>PUSH!</b> Out rolled the ball. Bella wagged so hard her whole bum wiggled. <b>“You're my hero, Steggie!”</b>" }
+    ]
+  },
+  {
+    id: "gardener", date: "2026-11-12",
+    title: "Steggie the Gardener",
+    blurb: "A very thirsty plant",
+    pages: [
+      { img: "img/garden1.jpg", text: "Steggie's plant looked droopy and sad. <b>“Oh no! You're thirsty!”</b>" },
+      { img: "img/garden2.jpg", text: "Steggie fetched her little watering can. Clink, clank, clink! It was a bit heavy for a little dinosaur." },
+      { img: "img/garden3.jpg", text: "Sprinkle, sprinkle, <b>sprinkle!</b> Drink up, plant!" },
+      { img: "img/garden4.jpg", text: "The plant grew big and green. Steggie gave it a great big hug. <b>“Grow happy, happy!”</b> Bella sniffed. Good job, Steggie!" }
+    ]
+  },
+  {
+    id: "coffee", date: "2026-11-12",
+    title: "Steggie Makes Mummy a Coffee",
+    blurb: "A very special surprise",
+    pages: [
+      { img: "img/coffee1.jpg", text: "Early one morning, Steggie tiptoed onto the kitchen bench. Shhh! It was a surprise for <b>Mummy</b>." },
+      { img: "img/coffee2.jpg", text: "Steggie pushed the big button. <b>Whirrr… gurgle… drip!</b> The coffee machine started to sing." },
+      { img: "img/coffee3.jpg", text: "Then the milk. Pour, pour… <b>“Oops!”</b> SPLASH! Bella didn't mind. Lick, lick, lick!" },
+      { img: "img/coffee4.jpg", text: "Steggie put the coffee on a tray with a pretty flower. <b>“Good morning, Mummy! I made it just for you!”</b>" }
+    ]
+  },
+  {
+    id: "gravel", date: "2026-11-13",
+    title: "Steggie the Site Supervisor",
+    blurb: "Hard hat on!",
+    pages: [
+      { img: "img/gravel1.jpg", text: "Big news! Hanna and Steve are getting a <b>new shed</b>! But first they need gravel. Steggie popped on her yellow hard hat and peeked out the window. <b>“Here comes the truck!”</b>" },
+      { img: "img/gravel2.jpg", text: "Steggie raced outside and climbed up a fence post. <b>“This way, Mr Truck! Over here!”</b> Rumble, rumble, <b>RUMBLE!</b>" },
+      { img: "img/gravel3.jpg", text: "Up went the truck. Down came the gravel. <b>CRASH! RATTLE! WHOOOSH!</b> Bella's ears went straight up. <b>“Woof!”</b>" },
+      { img: "img/gravel4.jpg", text: "Steve started the big green tractor. Steggie stood on the dirt pile with her clipboard. <b>“A little bit to the left, please!”</b>" },
+      { img: "img/gravel5.jpg", text: "Then Steggie climbed aboard. The tractor was SO big and Steggie was SO little! <b>“Scoop it, push it, spread it!”</b>" },
+      { img: "img/gravel6.jpg", text: "Steggie checked every single stone. <b>“Hmmm… this one is a good rock. Yes. Very good rock.”</b>" },
+      { img: "img/gravel7.jpg", text: "At last the gravel was nice and flat. Steggie ticked her clipboard. Gravel? Yes! Flat? Yes! <b>“Good job, team!”</b>" },
+      { img: "img/gravel8.jpg", text: "Steggie and Bella sat and dreamed of the big new shed. <b>“I can't wait,”</b> said Steggie. <b>“I'll be the boss of that too!”</b>" }
+    ]
+  },
+  {
+    id: "goodnight", date: "2026-11-12",
+    title: "Goodnight, Steggie",
+    blurb: "Time for a big yawn",
+    pages: [
+      { img: "img/bed1.jpg", text: "After a big, busy day, Steggie was soooo sleepy. <b>YAWWWWN!</b>" },
+      { img: "img/bed2.jpg", text: "First, teeth! Brush, brush, brush. Scrub those dino teeth nice and clean." },
+      { img: "img/bed3.jpg", text: "Then a goodnight nose-boop for Bella. <b>Boop!</b> <b>“Night night, Bella.”</b>" },
+      { img: "img/bed4.jpg", text: "Steggie snuggled under her dino blanket with her best teddy. <b>“Goodnight, Jack,”</b> she whispered. <b>“More adventures tomorrow!”</b>" }
+    ]
+  }
+];
+const TODAY = (()=>{ try { return new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Melbourne',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); } catch(e){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); } })();
+const STORIES = ALL_STORIES.filter(s => s.date <= TODAY);
+// =============================================
+
+const $ = id => document.getElementById(id);
+let story = null, idx = 0;
+
+function renderList(){
+  const ix = STORIES.map((s,i)=>({s,i}));
+  const chrono = [...ix].sort((a,b)=> a.s.date.localeCompare(b.s.date) || a.i-b.i);
+  const num = new Map(chrono.map((x,k)=>[x.s.id,k+1]));
+  const fmt = d => new Date(d+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
+  $('list').innerHTML = [...chrono].reverse().map(({s})=>`
+    <button class="story-card${s.special ? ' special' : ''}" data-id="${s.id}">${s.special ? '<span class="balloons" aria-hidden="true">🎈🎉🎈</span>' : ''}
+      <img src="${s.pages[0].img}" alt="">
+      <div><div class="n">Story ${num.get(s.id)} · ${fmt(s.date)}</div><div class="t">${s.title}</div><div class="p">${s.blurb}</div></div>
+    </button>`).join('');
+  document.querySelectorAll('.story-card').forEach(b=>b.onclick=()=>{ location.hash = b.dataset.id; });
+}
+
+function total(){ return story.pages.length + 1; } // + The End page
+
+const BURSTS = [
+  ['🎉','🎊','✨'],
+  ['⭐','🌟','✨'],
+  ['💜','💖','💕'],
+  ['🦕','🦖','🦕'],
+  ['🎈','🎈','🎉'],
+  ['🌸','🌼','🌷'],
+  ['🧁','🍰','🍭'],
+  ['🌈','☁️','✨'],
+  ['🎁','🎀','🎊'],
+  ['💖','🦕','⭐']
+];
+function burst(){
+  if (!story || !story.special) return;
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){}
+  const last = idx === total()-1;
+  const set = last ? BURSTS.flat() : BURSTS[idx % BURSTS.length];
+  const r = $('page').getBoundingClientRect();
+  const layer = document.createElement('div');
+  layer.className = 'burst';
+  layer.style.left = (r.left + r.width/2) + 'px';
+  layer.style.top = (r.top + Math.min(r.height*0.35, 260)) + 'px';
+  const n = last ? 46 : 26;
+  for (let i=0;i<n;i++){
+    const s = document.createElement('span');
+    s.textContent = set[Math.floor(Math.random()*set.length)];
+    const a = Math.random()*Math.PI*2, d = 90 + Math.random()*170;
+    s.style.setProperty('--x', Math.cos(a)*d + 'px');
+    s.style.setProperty('--y', (Math.sin(a)*d - 60) + 'px');
+    s.style.setProperty('--r', (Math.random()*540-270) + 'deg');
+    s.style.fontSize = (18 + Math.random()*20) + 'px';
+    s.style.animationDelay = (Math.random()*0.18) + 's';
+    layer.appendChild(s);
+  }
+  document.body.appendChild(layer);
+  setTimeout(()=>layer.remove(), 2000);
+}
+
+function renderPage(dir){
+  const p = $('page');
+  p.classList.remove('fade'); void p.offsetWidth;
+  p.style.setProperty('--dx', dir < 0 ? '-20px' : '20px');
+  if (idx < story.pages.length){
+    const pg = story.pages[idx];
+    const hd = story.hidden && story.hidden.key && story.hidden.box && story.hidden.page === idx+1 ? story.hidden : null;
+    p.innerHTML = `<div class="pic"><img src="${pg.img}" alt="">${hd ? `<button class="hit" aria-label="Something is hiding here" style="left:${hd.box[0]}%;top:${hd.box[1]}%;width:${hd.box[2]}%;height:${hd.box[3]}%"></button>` : ''}</div><div class="text"><p>${pg.text}</p></div>`;
+    if (hd) p.querySelector('.hit').onclick = e=>{ e.stopPropagation(); catchDino(hd.key, story.id); };
+  } else {
+    p.innerHTML = `<img src="${story.pages[story.pages.length-1].img}" alt=""><div class="text"><div style="width:100%;text-align:center"><p class="the-end">The End 💜</p>${story.endNote ? `<p class="end-note">${story.endNote}</p>` : ''}${story.hidden ? `<p class="end-note" style="cursor:pointer" onclick="this.textContent='🔍 It was the ${story.hidden.dino} on page ${story.hidden.page}! Did you spot it?'">🦖 Did you find the hidden mini dino? Tap to see!</p>` : ''}</div></div>`;
+  }
+  p.classList.add('fade');
+  $('prev').disabled = idx === 0;
+  $('next').textContent = idx === total()-1 ? '🏠' : '▶';
+  $('next').setAttribute('aria-label', idx === total()-1 ? 'Back to stories' : 'Next page');
+  $('dots').innerHTML = Array.from({length: total()}, (_,i)=>`<span class="dot${i===idx?' on':''}"></span>`).join('');
+  // preload next image
+  const n = story.pages[idx+1]; if (n){ const im = new Image(); im.src = n.img; }
+  burst();
+}
+
+function go(d){
+  const t = idx + d;
+  if (t < 0) return;
+  if (t >= total()){ location.hash = ''; return; }
+  idx = t; renderPage(d);
+}
+
+function route(){
+  const id = location.hash.replace('#','');
+  const s = STORIES.find(x=>x.id===id) || (id.startsWith('peek-') ? ALL_STORIES.find(x=>'peek-'+x.id===id) : null);
+  if (s){
+    story = s; idx = 0;
+    $('storyName').textContent = s.title;
+    $('home').style.display='none'; $('reader').style.display='flex';
+    $('reader').classList.toggle('special', !!s.special);
+    renderPage(1); window.scrollTo(0,0);
+  } else if (id === 'deck') {
+    story = null;
+    $('reader').style.display='none'; $('home').style.display='none'; $('deck').style.display='block';
+    renderDeck(); window.scrollTo(0,0); return;
+  } else {
+    story = null;
+    $('reader').style.display='none'; $('home').style.display='block';
+  }
+  $('deck').style.display='none';
+}
+
+
+// ===== Dino Deck =====
+const DINOS = {allosaurus:"Allosaurus",ankylosaurus:"Ankylosaurus",apatosaurus:"Apatosaurus",argentinosaurus:"Argentinosaurus",brachiosaurus:"Brachiosaurus",compsognathus:"Compsognathus",dilophosaurus:"Dilophosaurus",dimorphodon:"Dimorphodon",gallimimus:"Gallimimus",giganotosaurus:"Giganotosaurus",iguanodon:"Iguanodon",kronosaurus:"Kronosaurus",mosasaurus:"Mosasaurus",pachycephalosaurus:"Pachycephalosaurus",parasaurolophus:"Parasaurolophus",pentaceratops:"Pentaceratops",plesiosaurus:"Plesiosaurus",pteranodon:"Pteranodon",pterodactyl:"Pterodactyl",rhamphorhynchus:"Rhamphorhynchus",spinosaurus:"Spinosaurus",stegosaurus:"Stegosaurus",styracosaurus:"Styracosaurus",triceratops:"Triceratops",tyrannosaurus:"T-Rex",velociraptor:"Velociraptor",muttaburrasaurus:"Muttaburrasaurus",australovenator:"Australovenator",diamantinasaurus:"Diamantinasaurus",minmi:"Minmi",leaellynasaura:"Leaellynasaura",carnotaurus:"Carnotaurus",therizinosaurus:"Therizinosaurus",baryonyx:"Baryonyx",oviraptor:"Oviraptor",microraptor:"Microraptor",quetzalcoatlus:"Quetzalcoatlus",ichthyosaurus:"Ichthyosaurus",diplodocus:"Diplodocus",protoceratops:"Protoceratops",corythosaurus:"Corythosaurus",kentrosaurus:"Kentrosaurus"};
+const DKEYS = Object.keys(DINOS);
+// Rarity: common shows up often, rare now and then, epic hardly ever.
+const EPIC = ['tyrannosaurus','spinosaurus','giganotosaurus','argentinosaurus','quetzalcoatlus','therizinosaurus'];
+const RARE = ['mosasaurus','kronosaurus','pterodactyl','dilophosaurus','pachycephalosaurus','styracosaurus','pentaceratops','dimorphodon','australovenator','leaellynasaura','carnotaurus','baryonyx','microraptor'];
+const AUSSIE = ["muttaburrasaurus", "australovenator", "diamantinasaurus", "minmi", "leaellynasaura", "kronosaurus"];
+const rarity = k => EPIC.includes(k) ? 'epic' : RARE.includes(k) ? 'rare' : 'common';
+const RLABEL = {common:'Common', rare:'⭐ Rare', epic:'✨ EPIC ✨'};
+const FACTS = {allosaurus:["10-12 m long","m"],ankylosaurus:["6-10 m long","p"],apatosaurus:["23 m long","p"],argentinosaurus:["30-35 m long","p"],brachiosaurus:["25 m long","p"],compsognathus:["Up to 1.4 m long","m"],dilophosaurus:["Up to 7 m long","m"],dimorphodon:["1 m long","m","fly"],gallimimus:["6 m long","o"],giganotosaurus:["12 m long","m"],iguanodon:["Up to 10 m long","p"],kronosaurus:["9-10 m long","m","swim"],mosasaurus:["15-18 m long","m","swim"],pachycephalosaurus:["4.5 m long","p"],parasaurolophus:["9-10 m long","p"],pentaceratops:["Up to 6 m long","p"],plesiosaurus:["Up to 15 m long","m","swim"],pteranodon:["1.8 m long","m","fly"],pterodactyl:["Up to 1 m long","m","fly"],rhamphorhynchus:["1 m long","m","fly"],spinosaurus:["12-18 m long","m"],stegosaurus:["Up to 9 m long","p"],styracosaurus:["5.5 m long","p"],triceratops:["Up to 9 m long","p"],tyrannosaurus:["12 m long","m"],velociraptor:["Up to 1.8 m long","m"],muttaburrasaurus:["8 m long", "p"],australovenator:["6 m long", "m"],diamantinasaurus:["16 m long", "p"],minmi:["3 m long", "p"],leaellynasaura:["About 2 m long", "p"],carnotaurus:["8 m long", "m"],therizinosaurus:["9-10 m long", "p"],baryonyx:["9 m long", "m"],oviraptor:["2 m long", "o"],microraptor:["Under 1 m long", "m", "fly"],quetzalcoatlus:["Wings 10 m wide", "m", "fly"],ichthyosaurus:["2-3 m long", "m", "swim"],diplodocus:["26 m long", "p"],protoceratops:["2 m long", "p"],corythosaurus:["9 m long", "p"],kentrosaurus:["4.5 m long", "p"]};
+const FUN = {"allosaurus": ["It lived millions of years BEFORE T-Rex!", "It had little horn bumps above its eyes.", "Its name means 'different lizard'."], "ankylosaurus": ["It was built like a tank, covered in bony armour.", "It swung its tail club to bonk away hungry meat-eaters.", "Even its eyelids had armour!"], "apatosaurus": ["Lots of people used to call it Brontosaurus.", "Its neck was WAY longer than a giraffe's.", "It munched plants all day to fill its giant tummy."], "argentinosaurus": ["One of the BIGGEST animals that ever walked on land!", "It was as long as 3 school buses.", "It was found in Argentina. That's how it got its name!"], "brachiosaurus": ["Its front legs were longer than its back legs, like a giraffe.", "It could reach leaves as high as a 4-storey building.", "Its name means 'arm lizard'."], "compsognathus": ["One of the smallest dinosaurs, about as big as a chicken!", "It was a super speedy little hunter.", "It snapped up lizards and bugs."], "dilophosaurus": ["It had two crests on its head, like a fancy hat.", "Its name means 'two-crested lizard'.", "It was one of the biggest hunters of its time."], "dimorphodon": ["It's not a dinosaur. It's a flying reptile called a pterosaur!", "It had a HUGE head for its little body.", "It had two kinds of teeth. That's what its name means."], "gallimimus": ["It ran super fast, like an ostrich.", "Its name means 'chicken mimic'.", "It had a beak with no teeth."], "giganotosaurus": ["It might have been even bigger than T-Rex!", "Its name means 'giant southern lizard'.", "It lived in South America."], "iguanodon": ["It had a big spiky thumb!", "Its teeth looked like a giant iguana's teeth.", "It was one of the very first dinosaurs ever discovered."], "kronosaurus": ["It's not a dinosaur. It's a giant sea reptile!", "It swam in the sea right here in Australia!", "It had a huge head full of big teeth."], "mosasaurus": ["It's not a dinosaur. It's a giant sea lizard!", "It swam with flippers and a shark-like tail.", "It gulped down fish, turtles and even sharks."], "pachycephalosaurus": ["It had a super thick, bony dome on its head.", "Its name means 'thick-headed lizard'.", "It had little knobbly spikes around its head."], "parasaurolophus": ["Its long head crest worked like a trumpet to make honking sounds!", "It could walk on 2 legs or 4 legs.", "It munched on plants."], "pentaceratops": ["Its name means 'five-horned face'.", "It had one of the biggest heads of any land animal ever!", "It's a cousin of Triceratops."], "plesiosaurus": ["It's not a dinosaur. It's a sea reptile with a long neck!", "It swam with four flippers, like a turtle flying underwater.", "It snapped up fish."], "pteranodon": ["It's not a dinosaur. It's a flying reptile!", "It had no teeth. Its name means 'wing without teeth'.", "Its wings were wider than a car is long!"], "pterodactyl": ["It's not a dinosaur. It's a flying reptile called a pterosaur!", "It was only about as big as a seagull.", "It ate fish and bugs."], "rhamphorhynchus": ["It's not a dinosaur. It's a flying reptile!", "It had a long tail with a diamond shape on the end.", "It snatched fish out of the water with its pointy teeth."], "spinosaurus": ["It had a giant sail on its back.", "It loved swimming and catching fish.", "It was even longer than T-Rex!"], "stegosaurus": ["It's Steggie's real-life cousin!", "It had big plates on its back and 4 spikes on its tail.", "Its brain was only about the size of a lemon."], "styracosaurus": ["It had one giant horn on its nose, like a rhino!", "It had long spikes all around its frill.", "Its name means 'spiked lizard'."], "triceratops": ["It had three horns and a big bony frill.", "Its name means 'three-horned face'.", "It had a beak like a parrot for munching plants."], "tyrannosaurus": ["It had one of the strongest bites of any animal EVER.", "Its arms were tiny, but still strong!", "Its name means 'tyrant lizard king'."], "velociraptor": ["It was only about as big as a turkey!", "It had feathers, like a bird.", "It had a big curved claw on each foot."], "muttaburrasaurus": ["It was found near a town called Muttaburra in Queensland!", "Its big nose bump might have helped it make loud honks.", "It munched on tough plants."], "australovenator": ["Its name means 'southern hunter'.", "It was found in Queensland, Australia!", "It was slim and super speedy."], "diamantinasaurus": ["It was found near the Diamantina River in Queensland.", "It's one of Australia's biggest dinosaurs!", "It had a long neck for reaching plants."], "minmi": ["One of the smallest armoured dinosaurs!", "It was found in Queensland, Australia!", "Even its tummy had little armour bumps."], "leaellynasaura": ["It was found in VICTORIA, at a place called Dinosaur Cove!", "Its tail was about 3 times longer than its body!", "It was named after a little girl called Leaellyn."], "carnotaurus": ["Its name means 'meat-eating bull'.", "It had two horns, like a bull!", "Its arms were even tinier than T-Rex's!"], "therizinosaurus": ["It had some of the longest claws of any animal EVER, as long as a baseball bat!", "Even with giant claws, it ate plants!", "It was covered in fluffy feathers."], "baryonyx": ["Its name means 'heavy claw'.", "It loved catching fish.", "It had a snout like a crocodile."], "oviraptor": ["Its name means 'egg thief', but it was really looking after its OWN eggs!", "It had a beak with no teeth.", "It was covered in feathers, like a bird."], "microraptor": ["It had FOUR wings!", "It was about as big as a crow.", "Its shiny black feathers sparkled blue."], "quetzalcoatlus": ["It's not a dinosaur. It's a flying reptile!", "One of the biggest flying animals EVER.", "Standing up, it was as tall as a giraffe!"], "ichthyosaurus": ["It's not a dinosaur. It's a sea reptile!", "It looked a lot like a dolphin.", "It had big eyes for seeing deep underwater."], "diplodocus": ["One of the longest dinosaurs ever!", "It might have cracked its tail like a whip.", "Its peg-like teeth were perfect for stripping leaves."], "protoceratops": ["It was about as big as a sheep.", "It's a little cousin of Triceratops.", "Lots of its eggs and babies have been found!"], "corythosaurus": ["Its crest looked like a helmet!", "Its name means 'helmet lizard'.", "Its crest might have made loud honking sounds."], "kentrosaurus": ["It's a smaller cousin of Stegosaurus, and Steggie!", "Its name means 'spiky lizard'.", "It had long spikes on its shoulders and tail."]};
+const NOTDINO = ["dimorphodon", "kronosaurus", "mosasaurus", "plesiosaurus", "pteranodon", "pterodactyl", "rhamphorhynchus", "quetzalcoatlus", "ichthyosaurus"];
+const STARS = {common:"★", rare:"★★", epic:"★★★"};
+function cardHTML(k, n){
+  const f = FACTS[k] || ["",""], r = rarity(k);
+  const chips = [`<span>📏 ${f[0]}</span>`, `<span>${f[1]==='m' ? '🍖 Meat' : f[1]==='o' ? '🍓 Bit of everything' : '🌿 Plants'}</span>`];
+  if (f[2]==='fly') chips.push('<span>🪽 Flies</span>'); if (f[2]==='swim') chips.push('<span>🌊 Swims</span>');
+  if (AUSSIE.includes(k)) chips.push('<span>🦘 Aussie!</span>');
+  return `<div class="dcard ${r}" data-k="${k}"><div class="dtop"><span class="dname" style="${DINOS[k].length>13?'font-size:10px':DINOS[k].length>10?'font-size:11.5px':''}">${esc(DINOS[k])}</span><span class="dstars">${STARS[r]}</span></div>
+    <div class="dart"><img src="sticker/${k}.webp" alt="${esc(DINOS[k])}" loading="lazy"></div>
+    <div class="dchips">${chips.join('')}</div><div class="drare">${RLABEL[r]}</div>${n>1?`<span class="times">×${n}</span>`:''}</div>`;
+}
+// Secret words are stored only as scrambled hashes.
+const CODES = {
+  "50db0ea19918bc39ff64c689464e9bd5f3bfacc0b25a2c21386e0d9b4b223fa3": ["Grownup Hanna"],
+  "8a615c0231c452873cee9c84a07945447479aa4d1d973f702230f4682c9263c1": ["Jack"],
+  "b9de76394e6c179c887799bf9cffc52e34701f0da382f98f11a5f8853304e25c": ["The Bawley Bandits"]
+};
+// DS.caught[kid] = {dinoKey: timesFound}; DS.found[kid] = ['storyId', ...] so each story's dino counts once per kid.
+let DS = {kids:[], caught:{}, found:{}};
+try {
+  const v = JSON.parse(localStorage.getItem('steggieDeck'));
+  if (v && Array.isArray(v.kids)){
+    DS.kids = v.kids; DS.found = v.found || {};
+    for (const k of v.kids){ const c = (v.caught||{})[k]; DS.caught[k] = Array.isArray(c) ? Object.fromEntries(c.map(x=>[x,1])) : (c || {}); if(!DS.found[k]) DS.found[k]=[]; }
+  }
+} catch(e){}
+const saveDS = ()=>{ try { localStorage.setItem('steggieDeck', JSON.stringify(DS)); } catch(e){} };
+const esc = t => String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let deckKid = null;
+
+async function hashWord(w){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('steggie:'+w.trim().toLowerCase()));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+$('unlockForm').onsubmit = async e=>{
+  e.preventDefault();
+  const w = $('word').value; if (!w.trim()) return;
+  let h=''; try { h = await hashWord(w); } catch(err){}
+  const kids = CODES[h];
+  if (!kids){ $('unlockMsg').textContent = "Hmm, that's not a secret word. Try again!"; return; }
+  kids.forEach(k=>{ if(!DS.kids.includes(k)) DS.kids.push(k); if(!DS.caught[k]) DS.caught[k]={}; if(!DS.found[k]) DS.found[k]=[]; });
+  saveDS(); $('word').value=''; deckKid = kids[0];
+  $('unlockMsg').textContent = '🎉 Unlocked: ' + kids.join(' & ') + '!';
+  renderDeck();
+};
+function renderDeck(){
+  const body = $('deckBody');
+  if (!DS.kids.length){ body.innerHTML = '<p class="count">No decks on this phone yet.</p>'; return; }
+  if (!DS.kids.includes(deckKid)) deckKid = DS.kids[0];
+  const got = DS.caught[deckKid] || {};
+  const uniq = DKEYS.filter(k=>got[k]).length, total = DKEYS.reduce((n,k)=>n+(got[k]||0),0);
+  const order = [...DKEYS].sort((a,b)=>({epic:0,rare:1,common:2}[rarity(a)]-{epic:0,rare:1,common:2}[rarity(b)]));
+  body.innerHTML = `<div class="kids">${DS.kids.map(k=>`<button data-k="${esc(k)}" class="${k===deckKid?'on':''}">${esc(k)}</button>`).join('')}</div>
+    <p class="count">${uniq} of ${DKEYS.length} dinos found!${total>uniq ? `<br><small>${total} catches altogether</small>` : ''}</p>
+    <div class="grid">${order.map(k=> got[k]
+      ? cardHTML(k, got[k])
+      : `<div class="slot no ${rarity(k)}"><b>?</b>Still on the loose!<span class="rlab">${RLABEL[rarity(k)]}</span></div>`).join('')}</div>`;
+  body.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{ deckKid=b.dataset.k; renderDeck(); });
+  body.querySelectorAll('.grid .dcard').forEach(c=>c.onclick=()=>showInfo(c.dataset.k));
+}
+function modal(html){ $('mbox').innerHTML = html; $('modal').classList.add('show'); const x=$('mbox').querySelector('.x'); if(x) x.onclick=closeModal; }
+function closeModal(){ $('modal').classList.remove('show'); }
+$('modal').onclick = e=>{ if(e.target.id==='modal') closeModal(); };
+
+function showInfo(k){
+  const c = (DS.caught[deckKid]||{})[k] || 0, f = FUN[k] || [];
+  modal(`<div class="mcard">${cardHTML(k,1)}</div>${NOTDINO.includes(k) ? '<p class="nd">🤫 Shhh! Not actually a dinosaur!</p>' : ''}
+    <ul class="facts">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p>${esc(deckKid)} has found ${c} ${c===1?'time':'times'}.</p><button class="x">Back to deck</button>`);
+}
+function catchDino(key, sid){
+  const name = DINOS[key] || 'dino', r = rarity(key);
+  const img = `<div class="mcard">${cardHTML(key,1)}</div>`;
+  const tag = '';
+  if (!DS.kids.length){
+    modal(`${img}${tag}<h3>You found the ${esc(name)}!</h3><p>Ask a grown-up to unlock your Dino Deck so you can catch it.</p><button class="x">OK</button>`);
+    return;
+  }
+  const give = k=>{
+    const c = DS.caught[k] || (DS.caught[k]={}), f = DS.found[k] || (DS.found[k]=[]);
+    const fresh = !f.includes(sid);
+    if (fresh){ f.push(sid); c[key] = (c[key]||0) + 1; saveDS(); }
+    const n = c[key] || 0;
+    const head = !fresh ? `${esc(k)} already caught this one!`
+      : n === 1 ? `NEW DINO! The ${esc(name)} is in ${esc(k)}'s deck!`
+      : `Another ${esc(name)}! That's ${n} for ${esc(k)}!`;
+    modal(`${img}${tag}<h3>${head}</h3>${fresh && FUN[key] ? `<p class="ff">💡 ${esc(FUN[key][Math.min(n-1, FUN[key].length-1)])}</p>` : ''}<p>${DKEYS.filter(x=>c[x]).length} of ${DKEYS.length} dinos found.</p><button class="x">Yay! 🦖</button>`);
+    if (fresh) burst();
+  };
+  if (DS.kids.length === 1){ give(DS.kids[0]); return; }
+  modal(`${img}${tag}<h3>You found the ${esc(name)}!</h3><p>Who found it?</p><div class="who">${DS.kids.map(k=>`<button data-k="${esc(k)}" class="${(DS.found[k]||[]).includes(sid)?'got':''}">${esc(k)}</button>`).join('')}</div><button class="x">Not now</button>`);
+  $('mbox').querySelectorAll('.who button').forEach(b=>b.onclick=()=>give(b.dataset.k));
+}
+$('deckBtn').onclick = ()=>{ location.hash='deck'; };
+// The Dino Decks button only shows from the day of the first hidden dino (Melbourne time).
+if (TODAY >= '2026-12-10') $('deckBtn').hidden = false;
+$('deckHome').onclick = ()=>{ location.hash=''; };
+
+$('prev').onclick = ()=>go(-1);
+$('next').onclick = ()=>go(1);
+$('homeBtn').onclick = ()=>{ location.hash=''; };
+document.addEventListener('keydown', e=>{ if(!story) return; if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+
+// swipe
+let sx=null, sy=null;
+$('page').addEventListener('touchstart', e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+$('page').addEventListener('touchend', e=>{
+  if(sx===null) return;
+  const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) go(dx<0?1:-1);
+  sx=null;
+});
+
+window.addEventListener('hashchange', route);
+renderList(); route();
+</script>
+</body>
+</html>
+
+</body></html>
