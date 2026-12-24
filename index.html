@@ -1066,7 +1066,12 @@ const ALL_STORIES = [
   }
 ];
 const TODAY = (()=>{ try { return new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Melbourne',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); } catch(e){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); } })();
-const STORIES = ALL_STORIES.filter(s => s.date <= TODAY);
+// New stories come out at 5:30pm Melbourne time on their date (bedtime!). For a different time, add e.g. at: "07:00" to that story.
+const nowMelb = ()=>{ try { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Australia/Melbourne',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; } catch(e){ return TODAY+'T23:59'; } };
+const isOut = s => s.date + 'T' + (s.at || (s.date < '2026-12-25' ? '00:00' : '17:30')) <= nowMelb();
+const STORIES = ALL_STORIES.filter(isOut);
+// If the page was left open, pick up the new story when they come back to it.
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && !location.hash && ALL_STORIES.filter(isOut).length !== STORIES.length) location.reload(); });
 // =============================================
 
 const $ = id => document.getElementById(id);
