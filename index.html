@@ -180,8 +180,8 @@
     <h2>🦖 Dino Decks</h2>
     <div id="deckBody"></div>
     <div class="unlock" id="unlockBox">
-      <div id="unlockMsg">Grown-ups: type your secret word to unlock your Dino Deck on this phone.</div>
-      <form id="unlockForm" style="margin-top:10px"><input id="word" autocomplete="off" autocapitalize="off" placeholder="Secret word"><button>Unlock</button></form>
+      <div id="unlockMsg">Grown-ups: log in with your team's secret word. You only need to do it once on each phone or tablet.</div>
+      <form id="unlockForm" style="margin-top:10px"><input id="word" autocomplete="off" autocapitalize="off" placeholder="Secret word"><button>Log in</button></form>
     </div>
   </section>
   <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -1203,37 +1203,60 @@ const CODES = {
   "8a615c0231c452873cee9c84a07945447479aa4d1d973f702230f4682c9263c1": ["Jack"],
   "b9de76394e6c179c887799bf9cffc52e34701f0da382f98f11a5f8853304e25c": ["The Bawley Bandits"]
 };
-// DS.caught[kid] = {dinoKey: timesFound}; DS.found[kid] = ['storyId', ...] so each story's dino counts once per kid.
-let DS = {kids:[], caught:{}, found:{}};
+// Where the decks are saved so every phone shows the same one (Hanna's Google script). Empty = this phone only.
+const SYNC_URL = '';
+// Both teams had found every dino on the old storybook, so these are already ticked off up to this date.
+const HEAD_START = {teams:['Jack','The Bawley Bandits'], upTo:'2026-12-23'};
+const HIDDEN = Object.fromEntries(ALL_STORIES.filter(s=>s.hidden && s.hidden.key).map(s=>[s.id, {key:s.hidden.key, date:s.date}]));
+// DS.found[team] = ['storyId', ...]. DS.caught[team] = {dinoKey: timesFound} is always worked out from it.
+let DS = {kids:[], caught:{}, found:{}, keys:{}};
+let ALLTEAMS = null;
+function recount(k){
+  if (HEAD_START.teams.includes(k)) for (const id in HIDDEN) if (HIDDEN[id].date <= HEAD_START.upTo && !DS.found[k].includes(id)) DS.found[k].push(id);
+  const c = {}; DS.found[k].forEach(id=>{ const h = HIDDEN[id]; if (h) c[h.key] = (c[h.key]||0) + 1; });
+  DS.caught[k] = c;
+}
 try {
   const v = JSON.parse(localStorage.getItem('steggieDeck'));
   if (v && Array.isArray(v.kids)){
-    DS.kids = v.kids; DS.found = v.found || {};
-    for (const k of v.kids){ const c = (v.caught||{})[k]; DS.caught[k] = Array.isArray(c) ? Object.fromEntries(c.map(x=>[x,1])) : (c || {}); if(!DS.found[k]) DS.found[k]=[]; }
+    DS.kids = v.kids; DS.keys = v.keys || {};
+    for (const k of v.kids){ DS.found[k] = ((v.found||{})[k] || []).slice(); recount(k); }
   }
 } catch(e){}
 const saveDS = ()=>{ try { localStorage.setItem('steggieDeck', JSON.stringify(DS)); } catch(e){} };
+async function sync(k){
+  if (!SYNC_URL || !DS.keys[k]) return;
+  try {
+    const res = await fetch(SYNC_URL, {method:'POST', body: JSON.stringify({key: DS.keys[k], found: DS.found[k]})});
+    const d = await res.json();
+    if (!d || !Array.isArray(d.found) || !DS.kids.includes(k)) return;
+    DS.found[k] = [...new Set([...DS.found[k], ...d.found])]; recount(k);
+    if (d.teams) ALLTEAMS = d.teams;
+    saveDS(); if (location.hash === '#deck') renderDeck();
+  } catch(e){}  // no internet: it catches up next time
+}
+const syncAll = ()=>DS.kids.forEach(sync);
 const esc = t => String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let deckKid = null;
 
-async function hashWord(w){
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('steggie:'+w.trim().toLowerCase()));
+async function hashWord(w, salt){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((salt||'steggie:')+w.trim().toLowerCase()));
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
 $('unlockForm').onsubmit = async e=>{
   e.preventDefault();
   const w = $('word').value; if (!w.trim()) return;
-  let h=''; try { h = await hashWord(w); } catch(err){}
+  let h='', key=''; try { h = await hashWord(w); key = await hashWord(w, 'steggie-sync:'); } catch(err){}
   const kids = CODES[h];
   if (!kids){ $('unlockMsg').textContent = "Hmm, that's not a secret word. Try again!"; return; }
-  kids.forEach(k=>{ if(!DS.kids.includes(k)) DS.kids.push(k); if(!DS.caught[k]) DS.caught[k]={}; if(!DS.found[k]) DS.found[k]=[]; });
+  kids.forEach(k=>{ if(!DS.kids.includes(k)) DS.kids.push(k); if(!DS.found[k]) DS.found[k]=[]; DS.keys[k]=key; recount(k); });
   saveDS(); $('word').value=''; deckKid = kids[0];
-  $('unlockMsg').textContent = '🎉 Unlocked: ' + kids.join(' & ') + '!';
-  renderDeck();
+  $('unlockMsg').textContent = '🎉 Welcome, ' + kids.join(' & ') + '!';
+  renderDeck(); kids.forEach(sync);
 };
 function renderDeck(){
   const body = $('deckBody');
-  if (!DS.kids.length){ body.innerHTML = '<p class="count">No decks on this phone yet.</p>'; return; }
+  if (!DS.kids.length){ body.innerHTML = '<p class="count">Nobody is logged in on this phone yet.</p>'; return; }
   if (!DS.kids.includes(deckKid)) deckKid = DS.kids[0];
   const got = DS.caught[deckKid] || {};
   const uniq = DKEYS.filter(k=>got[k]).length, total = DKEYS.reduce((n,k)=>n+(got[k]||0),0);
@@ -1242,7 +1265,10 @@ function renderDeck(){
     <p class="count">${uniq} of ${DKEYS.length} dinos found!${total>uniq ? `<br><small>${total} catches altogether</small>` : ''}</p>
     <div class="grid">${order.map(k=> got[k]
       ? cardHTML(k, got[k])
-      : `<div class="slot no ${rarity(k)}"><b>?</b>Still on the loose!<span class="rlab">${RLABEL[rarity(k)]}</span></div>`).join('')}</div>`;
+      : `<div class="slot no ${rarity(k)}"><b>?</b>Still on the loose!<span class="rlab">${RLABEL[rarity(k)]}</span></div>`).join('')}</div>
+    ${deckKid==='Grownup Hanna' && ALLTEAMS ? `<div class="unlock"><b>Who's found what</b>${Object.entries(ALLTEAMS).map(([n,v])=>{ const miss = STORIES.filter(s=>HIDDEN[s.id] && !v.found.includes(s.id) && !(HEAD_START.teams.includes(n) && s.date <= HEAD_START.upTo)); return `<p><b>${esc(n)}</b><br>${miss.length ? 'Still to find: ' + miss.map(s=>esc(DINOS[s.hidden.key])+' ('+esc(s.title)+')').join(', ') : 'Found them all! 🎉'}<br><small>Last played: ${v.last ? new Date(v.last).toLocaleString('en-AU',{timeZone:'Australia/Melbourne',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) : 'not on the new site yet'}</small></p>`; }).join('')}</div>` : ''}
+    <p style="text-align:center"><button class="logout" style="border:0;background:none;color:#8a6aa8;font:600 14px Fredoka,sans-serif;text-decoration:underline;cursor:pointer;padding:12px">Log ${esc(deckKid)} out of this phone</button></p>`;
+  body.querySelector('.logout').onclick = ()=>{ const k = deckKid; if (!confirm('Log ' + k + ' out of this phone?')) return; DS.kids = DS.kids.filter(x=>x!==k); delete DS.found[k]; delete DS.caught[k]; delete DS.keys[k]; saveDS(); renderDeck(); };
   body.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{ deckKid=b.dataset.k; renderDeck(); });
   body.querySelectorAll('.grid .dcard').forEach(c=>c.onclick=()=>showInfo(c.dataset.k));
 }
@@ -1261,13 +1287,13 @@ function catchDino(key, sid){
   const img = `<div class="mcard">${cardHTML(key,1)}</div>`;
   const tag = '';
   if (!DS.kids.length){
-    modal(`${img}${tag}<h3>You found the ${esc(name)}!</h3><p>Ask a grown-up to unlock your Dino Deck so you can catch it.</p><button class="x">OK</button>`);
+    modal(`${img}${tag}<h3>You found the ${esc(name)}!</h3><p>Ask a grown-up to log in to your Dino Deck so you can catch it.</p><button class="x">OK</button>`);
     return;
   }
   const give = k=>{
     const c = DS.caught[k] || (DS.caught[k]={}), f = DS.found[k] || (DS.found[k]=[]);
     const fresh = !f.includes(sid);
-    if (fresh){ f.push(sid); c[key] = (c[key]||0) + 1; saveDS(); }
+    if (fresh){ f.push(sid); c[key] = (c[key]||0) + 1; saveDS(); sync(k); }
     const n = c[key] || 0;
     const head = !fresh ? `${esc(k)} already caught this one!`
       : n === 1 ? `NEW DINO! The ${esc(name)} is in ${esc(k)}'s deck!`
@@ -1300,7 +1326,8 @@ $('page').addEventListener('touchend', e=>{
 });
 
 window.addEventListener('hashchange', route);
-renderList(); route();
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) syncAll(); });
+renderList(); route(); syncAll();
 </script>
 </body>
 </html>
