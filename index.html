@@ -192,6 +192,26 @@
 // Stories with a future date stay hidden until that day (Melbourne time).
 const ALL_STORIES = [
   {
+    id: "cows", date: "2027-01-01",
+    title: "Steggie and the Hungry Cows",
+    blurb: "Steggie helps Shelby feed the cows… until somebody does a GIANT sneeze!",
+    hidden: { page: 6, dino: "little Muttaburrasaurus", key: "muttaburrasaurus", box: [73, 42, 26, 22] },
+    pages: [
+      { img: "img/cows1.jpg", text: "Steggie and Bella were helping Shelby on the farm. The ute was full of hay. <b>“Who's all this hay for?”</b> asked Steggie." },
+      { img: "img/cows2.jpg", text: "<b>Rumble, rumble, RUMBLE!</b> Here came the cows! Big ones, bigger ones, and REALLY big ones. <b>“Uh-oh,”</b> said Steggie. <b>“They look HUNGRY!”</b>" },
+      { img: "img/cows3.jpg", text: "Shelby picked up a big bale of hay. She is SO strong! Steggie trotted along beside her boots. <b>“I'm helping too!”</b>" },
+      { img: "img/cows4.jpg", text: "Shelby pulled the hay apart. Hay flew this way! Hay flew that way! Most of it landed on Steggie. <b>“Pffft! It's up my nose!”</b>" },
+      { img: "img/cows5.jpg", text: "Steggie looked up. Two GIANT wet noses were looking down. <b>Sniff, sniff, SNIFF.</b> <b>“Um… I'm not hay!”</b>" },
+      { img: "img/cows6.jpg", text: "A little calf came to say hello. <b>SLUUUURP!</b> <b>“Eww! Hee hee! That's one big slobbery kiss!”</b>" },
+      { img: "img/cows7.jpg", text: "Then a big cow got some hay up her nose. <b>“Ah… ahh… AHHH…”</b> Oh no. Look out, Steggie! <b>“CHOOOOO!”</b>" },
+      { img: "img/cows8.jpg", text: "Steggie flew through the air and… <b>SPLASH!</b> Right into the water trough! Bella peeked over the side. <b>“Don't laugh, Bella!”</b>" },
+      { img: "img/cows9.jpg", text: "The big cow felt bad about her sneeze. She put her nose down, nice and low. <b>“For me?”</b> said Steggie. <b>“All aboard!”</b>" },
+      { img: "img/cows10.jpg", text: "Up, up, UP! Now Steggie was the TALLEST dinosaur on the farm. <b>“I can see EVERYTHING from up here!”</b>" },
+      { img: "img/cows11.jpg", text: "Munch, munch, munch. All the cows had a yummy dinner. <b>“Good job, Shelby,”</b> said Steggie. <b>“Good job, ME!”</b>" },
+      { img: "img/cows12.jpg", text: "Steggie and Bella set off for home. But what was that noise behind them? <b>Clomp, clomp, CLOMP!</b> <b>“Um, Bella… I think they want to come TOO!”</b> 🐄🐄🐄" }
+    ]
+  },
+  {
     id: "nye", date: "2026-12-31", special: true,
     title: "Steggie Stays Up LATE",
     blurb: "It's New Year's Eve! Can Steggie stay awake until midnight?",
@@ -273,23 +293,23 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "cows", date: "2026-12-27",
-    title: "Steggie and the Hungry Cows",
-    blurb: "Steggie helps Shelby feed the cows… until somebody does a GIANT sneeze!",
-    hidden: { page: 6, dino: "little Muttaburrasaurus", key: "muttaburrasaurus", box: [73, 42, 26, 22] },
+    id: "globe", date: "2026-12-27",
+    title: "Steggie's Trip Around the World",
+    blurb: "Jack left his globe behind… and Steggie is going for a RIDE!",
+    hidden: { page: 7, dino: "little Pteranodon", key: "pteranodon", box: [69, 55, 30, 14] },
     pages: [
-      { img: "img/cows1.jpg", text: "Steggie and Bella were helping Shelby on the farm. The ute was full of hay. <b>“Who's all this hay for?”</b> asked Steggie." },
-      { img: "img/cows2.jpg", text: "<b>Rumble, rumble, RUMBLE!</b> Here came the cows! Big ones, bigger ones, and REALLY big ones. <b>“Uh-oh,”</b> said Steggie. <b>“They look HUNGRY!”</b>" },
-      { img: "img/cows3.jpg", text: "Shelby picked up a big bale of hay. She is SO strong! Steggie trotted along beside her boots. <b>“I'm helping too!”</b>" },
-      { img: "img/cows4.jpg", text: "Shelby pulled the hay apart. Hay flew this way! Hay flew that way! Most of it landed on Steggie. <b>“Pffft! It's up my nose!”</b>" },
-      { img: "img/cows5.jpg", text: "Steggie looked up. Two GIANT wet noses were looking down. <b>Sniff, sniff, SNIFF.</b> <b>“Um… I'm not hay!”</b>" },
-      { img: "img/cows6.jpg", text: "A little calf came to say hello. <b>SLUUUURP!</b> <b>“Eww! Hee hee! That's one big slobbery kiss!”</b>" },
-      { img: "img/cows7.jpg", text: "Then a big cow got some hay up her nose. <b>“Ah… ahh… AHHH…”</b> Oh no. Look out, Steggie! <b>“CHOOOOO!”</b>" },
-      { img: "img/cows8.jpg", text: "Steggie flew through the air and… <b>SPLASH!</b> Right into the water trough! Bella peeked over the side. <b>“Don't laugh, Bella!”</b>" },
-      { img: "img/cows9.jpg", text: "The big cow felt bad about her sneeze. She put her nose down, nice and low. <b>“For me?”</b> said Steggie. <b>“All aboard!”</b>" },
-      { img: "img/cows10.jpg", text: "Up, up, UP! Now Steggie was the TALLEST dinosaur on the farm. <b>“I can see EVERYTHING from up here!”</b>" },
-      { img: "img/cows11.jpg", text: "Munch, munch, munch. All the cows had a yummy dinner. <b>“Good job, Shelby,”</b> said Steggie. <b>“Good job, ME!”</b>" },
-      { img: "img/cows12.jpg", text: "Steggie and Bella set off for home. But what was that noise behind them? <b>Clomp, clomp, CLOMP!</b> <b>“Um, Bella… I think they want to come TOO!”</b> 🐄🐄🐄" }
+      { img: "img/globe1.jpg", text: "Jack came to play with Grownup Hanna and Steve on the farm. There were fruit trees EVERYWHERE! <b>“Is any of it ready to eat?”</b> asked Steggie." },
+      { img: "img/globe2.jpg", text: "Steggie checked the plums. They were hard and green and SOUR! <b>“Blergh! Not ready!”</b>" },
+      { img: "img/globe3.jpg", text: "Then Jack found the mulberry tree. The mulberries were big and dark and squishy. They were READY! <b>“Yum, yum, YUM!”</b>" },
+      { img: "img/globe4.jpg", text: "Uh-oh. Jack's hands were all PURPLE! Was Steggie purple from the mulberries too? <b>“Nope! I'm ALWAYS this colour!”</b>" },
+      { img: "img/globe5.jpg", text: "Soon it was time for Jack to go home. Bye-bye, Jack! But wait… what was that on the table? <b>“Jack! You forgot your GLOBE!”</b>" },
+      { img: "img/globe6.jpg", text: "That night, Steggie gave the globe a little push. Round and round and ROUND it went. It started to sparkle… <b>“Ooooooh!”</b>" },
+      { img: "img/globe7.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! Steggie was flying around the WHOLE WORLD! <b>“Look at me! I'm riding a GLOBE!”</b>" },
+      { img: "img/globe8.jpg", text: "First stop, Paris! Steggie got a fancy red hat and a croissant as big as she was. <b>Chomp!</b> <b>“Bonjour, breakfast!”</b>" },
+      { img: "img/globe9.jpg", text: "Next stop, Egypt! It was hot and sandy, and somebody had a very BIG nose. <b>Sniff, sniff, SNIFF.</b> <b>“Um… hello, Mr Camel!”</b>" },
+      { img: "img/globe10.jpg", text: "Last stop, Antarctica! <b>Brrrrr!</b> The penguins showed Steggie how to slide on her tummy. <b>“WHEEEEEEE!”</b>" },
+      { img: "img/globe11.jpg", text: "Then Steggie woke up. She was back on the table! <b>“Oh. It was only a dream.”</b> But wait a minute… why was there SNOW? And SAND? And what was that on her HEAD?" },
+      { img: "img/globe12.jpg", text: "Steggie packed the globe to take back to Jack, with a jar of mulberries too. All ready! Um, Steggie? Who is THAT in the suitcase? <b>“Uh-oh. Jack… can you keep a PENGUIN?”</b> 🐧" }
     ]
   },
   {
