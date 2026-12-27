@@ -196,13 +196,75 @@
 // Stories with a future date stay hidden until that day (Melbourne time).
 // Travel stories: add place: PLACES.xxx to a page and it gets a "Where is Steggie?" button with a spinning globe.
 // country must match the map's own name for it (that country is coloured purple).
+// If Steggie isn't in that picture, add notSteggie: true and the button says "Where is this?" instead.
 const PLACES = {
   paris: { name: "Paris, France", country: "France", lat: 48.86, lon: 2.35, fact: "People in France say “bonjour”. It means hello!" },
   egypt: { name: "Egypt", country: "Egypt", lat: 29.98, lon: 31.13, fact: "The big pyramids are more than 4,000 years old. That's even older than Grownup Hanna!" },
   japan: { name: "Japan", country: "Japan", lat: 36.7, lon: 138.5, fact: "Japan is made of thousands of islands. That means there is sea all the way around it!" },
+  kenya: { name: "Kenya", country: "Kenya", lat: -1.5, lon: 35.2, fact: "Kenya is in Africa. It has lions, elephants, giraffes AND zebras!" },
   antarctica: { name: "Antarctica", country: "Antarctica", lat: -72, lon: 125, fact: "It's the coldest place on Earth, right at the bottom of the world!" }
 };
 const ALL_STORIES = [
+  {
+    id: "sun", date: "2027-01-16",
+    title: "Where Does the Sun Go?",
+    blurb: "The sun is GONE! Who took it?",
+    hidden: { page: 5, dino: "little Gallimimus", key: "gallimimus", box: [0, 21, 22, 17] },
+    pages: [
+      { img: "img/sun1.jpg", text: "Steggie, Blinky and Pingu watched the sun go down. Down… down… down… <b>GONE!</b> <b>“Hey!”</b> said Steggie. <b>“Where did it GO?”</b>" },
+      { img: "img/sun2.jpg", text: "They looked out the window. Stars? Yes. Sun? No. <b>“Somebody has pinched the SUN!”</b> said Pingu." },
+      { img: "img/sun3.jpg", text: "So they looked for it. Blinky looked on the couch. Pingu looked in a gumboot. Steggie looked under the rug. No sun. Just an old biscuit." },
+      { img: "img/sun4.jpg", text: "Then Steggie had an idea. <b>“Let's say the torch is the SUN, and Jack's globe is the WORLD!”</b>" },
+      { img: "img/sun5.jpg", text: "Pingu held the torch nice and still. <b>Click!</b> One side of the world was bright. The other side was dark. <b>“Ooooooh!”</b>" },
+      { img: "img/sun6.jpg", text: "<b>“Look! There's Australia! That's where WE live!”</b> The sun is shining on us. That's <b>DAY TIME!</b>" },
+      { img: "img/sun7.jpg", text: "Then Blinky turned the globe, very, very slowly. The world is always spinning, just like this. You can't even feel it!" },
+      { img: "img/sun8.jpg", text: "Round it went, until Australia was in the dark. That's <b>NIGHT TIME!</b> <b>“So the sun didn't go anywhere,”</b> said Steggie. <b>“WE turned around!”</b>" },
+      { img: "img/sun9.jpg", place: PLACES.paris, notSteggie: true, text: "And when it's bedtime here, guess what? The sun is shining on <b>PARIS!</b> They're having breakfast! <b>“Oi! That's MY croissant!”</b> said Steggie." },
+      { img: "img/sun10.jpg", text: "<b>“We found the sun! We found the sun!”</b> They did the We-Found-The-Sun Dance all around the room." },
+      { img: "img/sun11.jpg", text: "<b>“Hang on,”</b> said Steggie. <b>“What about our friend the baby penguin, right down at the bottom of the world?”</b>" },
+      { img: "img/sun12.jpg", place: PLACES.antarctica, notSteggie: true, text: "In summer, the sun in Antarctica doesn't go down AT ALL! Not even at bedtime! <b>“Excuse me,”</b> said the penguin. <b>“Can somebody please turn that OFF?”</b> 😎" }
+    ]
+  },
+  {
+    id: "kenya", date: "2027-01-15",
+    title: "Steggie Goes to Kenya",
+    blurb: "Who has a PURPLE tongue? You’ll never guess!",
+    hidden: { page: 5, dino: "little Triceratops", key: "triceratops", box: [72, 79, 25, 19] },
+    pages: [
+      { img: "img/kenya1.jpg", text: "Steggie gave Jack's globe a big spin with her nose. Round and round and round. <b>“Where will I go today?”</b>" },
+      { img: "img/kenya2.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! Over the sea she went. <b>“Next stop… AFRICA!”</b>" },
+      { img: "img/kenya3.jpg", place: PLACES.kenya, text: "<b>Thump!</b> She was in <b>KENYA!</b> It was warm and golden, and the trees had flat tops, like tables. <b>“Jambo!”</b> That's how you say hello!" },
+      { img: "img/kenya4.jpg", text: "Steggie walked past some trees. One, two, three, four. Wait a minute. Trees don't have FEET! She looked up… and up… and UP…" },
+      { img: "img/kenya5.jpg", text: "It was a GIRAFFE! Giraffes are the tallest animals in the whole world. <b>“Hello up there!”</b> The giraffe bent all the way down to say hello." },
+      { img: "img/kenya6.jpg", text: "Then the giraffe stuck out her tongue. It was PURPLE! It's true, giraffes really do have purple tongues. <b>“We MATCH!”</b> said Steggie." },
+      { img: "img/kenya7.jpg", text: "Next she met an elephant. An elephant's trunk is a nose AND a hose! <b>PFFFFFFFT!</b> <b>“Hee hee! That tickles!”</b>" },
+      { img: "img/kenya8.jpg", text: "Uh-oh. Who was THAT? A great big lion with great big teeth! He opened his mouth wide, wide, WIDE… Steggie couldn't move!" },
+      { img: "img/kenya9.jpg", text: "<b>“Yaaaaaaaawn.”</b> He was only TIRED! Lions sleep nearly all day long. <b>“Phew!”</b> whispered Steggie. <b>“Night night, big kitty.”</b>" },
+      { img: "img/kenya10.jpg", text: "Then she saw the zebras. Stripes, stripes, STRIPES! And no two zebras have the same ones. <b>“Ooooh. I NEED some of those.”</b>" },
+      { img: "img/kenya11.jpg", text: "So Steggie found a paintbrush. A stripe here… a stripe there… <b>“Um, what are you doing?”</b> said the zebra. <b>“Nothing!”</b> said Steggie." },
+      { img: "img/kenya12.jpg", text: "When she got home, Bella had a good long look. <b>“Who are YOU?”</b> <b>“I'm not Steggie any more,”</b> said Steggie. <b>“I'm a ZEBRASAURUS!”</b> 🦓" }
+    ]
+  },
+  {
+    id: "float", date: "2027-01-14",
+    title: "Sink or Float?",
+    blurb: "Plop! Will it sink… or will it float?",
+    hidden: { page: 7, dino: "little Plesiosaurus", key: "plesiosaurus", box: [64, 59, 22, 23] },
+    pages: [
+      { img: "img/float1.jpg", text: "Today, Steggie was a SCIENTIST. She had special glasses and everything. <b>“I'm going to find out what sinks and what FLOATS!”</b>" },
+      { img: "img/float2.jpg", text: "First, the rock. What do YOU think? Will it sink or float? <b>“One… two… three… PLOP!”</b>" },
+      { img: "img/float3.jpg", text: "Down, down, down it went. Right to the bottom! The rock… <b>SINKS!</b>" },
+      { img: "img/float4.jpg", text: "Next, a gum leaf. Sink or float? It landed on the water and stayed there, just like a little boat. The leaf… <b>FLOATS!</b>" },
+      { img: "img/float5.jpg", text: "Now the spoon. Sink or float? <b>PLOP!</b> Down it went, next to the rock. The spoon… <b>SINKS!</b> <b>“Don't tell Grownup Hanna. That's her good spoon.”</b>" },
+      { img: "img/float6.jpg", text: "What about the orange? Steggie gave it a poke with her nose. Bob, bob, bob! The orange… <b>FLOATS!</b>" },
+      { img: "img/float7.jpg", text: "And last of all… <b>“Oh no. Not YOU again!”</b> A great big, heavy WATERMELON! It's much bigger than the spoon. Will it sink or float?" },
+      { img: "img/float8.jpg", text: "It <b>FLOATS!</b> Steggie couldn't believe it! <b>“So BIG things can float, and LITTLE things can sink! It's all about what they're made of!”</b>" },
+      { img: "img/float9.jpg", text: "Then somebody else floated past. <b>“Quack,”</b> said the duck. <b>“I float too. I'm very good at it.”</b>" },
+      { img: "img/float10.jpg", text: "Bella came to see what was going on. She looked at the duck. She looked at the water. Her tail went wag, wag, WAG. <b>“Bella… don't you DARE…”</b>" },
+      { img: "img/float11.jpg", text: "<b>“BELLA! NOOOOOOOO!”</b>" },
+      { img: "img/float12.jpg", text: "<b>KER-SPLOOOOOSH!</b> Does Bella sink or float? Nobody knows. There's no water left! 🛁" }
+    ]
+  },
   {
     id: "japan", date: "2027-01-13",
     title: "Steggie Goes to Japan",
@@ -440,7 +502,7 @@ const ALL_STORIES = [
       { img: "img/penguin8.jpg", text: "That night, the penguin looked up at the sky. He missed his mum. Steggie gave him a cuddle. <b>“I know how to get you home,”</b> she said." },
       { img: "img/penguin9.jpg", text: "She found a box with holes in it. In went lots of ice. In went a cosy red scarf. <b>“You're going in the MAIL!”</b>" },
       { img: "img/penguin10.jpg", text: "The penguin hopped in and waved his little wing. <b>“Bye-bye, penguin!”</b> said Steggie. Bella was a bit sad about it." },
-      { img: "img/penguin11.jpg", place: PLACES.antarctica, text: "And off he went, all the way to Antarctica! He ran and he ran. <b>“MUM! I'm HOME!”</b>" },
+      { img: "img/penguin11.jpg", place: PLACES.antarctica, notSteggie: true, text: "And off he went, all the way to Antarctica! He ran and he ran. <b>“MUM! I'm HOME!”</b>" },
       { img: "img/penguin12.jpg", text: "Phew! No more visitors. Then… <b>KNOCK, KNOCK, KNOCK!</b> Steggie opened the door. <b>“Uh-oh. Mr CAMEL?! How did YOU get here?”</b> 🐪" }
     ]
   },
@@ -1491,8 +1553,8 @@ function renderPage(dir){
   if (idx < story.pages.length){
     const pg = story.pages[idx];
     const hd = story.hidden && story.hidden.key && story.hidden.box && story.hidden.page === idx+1 ? story.hidden : null;
-    p.innerHTML = `<div class="pic"><img src="${pg.img}" alt="">${hd ? `<button class="hit" aria-label="Something is hiding here" style="left:${hd.box[0]}%;top:${hd.box[1]}%;width:${hd.box[2]}%;height:${hd.box[3]}%"></button>` : ''}</div><div class="text${pg.place ? ' trip' : ''}"><p>${pg.text}</p>${pg.place ? '<button class="where">🌍 Where is Steggie?</button>' : ''}</div>`;
-    if (pg.place) p.querySelector('.where').onclick = ()=>showPlace(pg.place);
+    p.innerHTML = `<div class="pic"><img src="${pg.img}" alt="">${hd ? `<button class="hit" aria-label="Something is hiding here" style="left:${hd.box[0]}%;top:${hd.box[1]}%;width:${hd.box[2]}%;height:${hd.box[3]}%"></button>` : ''}</div><div class="text${pg.place ? ' trip' : ''}"><p>${pg.text}</p>${pg.place ? `<button class="where">🌍 Where is ${pg.notSteggie ? 'this' : 'Steggie'}?</button>` : ''}</div>`;
+    if (pg.place) p.querySelector('.where').onclick = ()=>showPlace(pg.place, pg.notSteggie);
     if (hd) p.querySelector('.hit').onclick = e=>{ e.stopPropagation(); catchDino(hd.key, story.id); };
   } else {
     p.innerHTML = `<img src="${story.pages[story.pages.length-1].img}" alt=""><div class="text"><div style="width:100%;text-align:center"><p class="the-end">The End 💜</p>${story.endNote ? `<p class="end-note">${story.endNote}</p>` : ''}${story.hidden ? `<p class="end-note" style="cursor:pointer" onclick="this.textContent='🔍 It was the ${story.hidden.dino} on page ${story.hidden.page}! Did you spot it?'">🦖 Did you find the hidden mini dino? Tap to see!</p>` : ''}</div></div>`;
@@ -1508,8 +1570,8 @@ function renderPage(dir){
 }
 
 let globeJs = null;
-function showPlace(pl){
-  modal(`<h3>Steggie is in ${pl.name}!</h3><canvas role="img" aria-label="A globe showing the way from home to ${pl.name}"></canvas><p>🏠 is home. Spin the globe with your finger!</p><p class="ff">💡 ${pl.fact}</p><button class="x">Back to the story</button>`);
+function showPlace(pl, notSteggie){
+  modal(`<h3>${notSteggie ? 'This is' : 'Steggie is in'} ${pl.name}!</h3><canvas role="img" aria-label="A globe showing the way from home to ${pl.name}"></canvas><p>🏠 is home. Spin the globe with your finger!</p><p class="ff">💡 ${pl.fact}</p><button class="x">Back to the story</button>`);
   const cv = $('mbox').querySelector('canvas');
   globeJs = globeJs || new Promise((ok,no)=>{ const t=document.createElement('script'); t.src='globe.js'; t.onload=ok; t.onerror=no; document.head.appendChild(t); });
   globeJs.then(()=>{ if (cv.isConnected) window.drawSteggieGlobe(cv, pl); }).catch(()=>{ globeJs = null; cv.remove(); });
