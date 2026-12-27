@@ -199,9 +199,50 @@
 const PLACES = {
   paris: { name: "Paris, France", country: "France", lat: 48.86, lon: 2.35, fact: "People in France say “bonjour”. It means hello!" },
   egypt: { name: "Egypt", country: "Egypt", lat: 29.98, lon: 31.13, fact: "The big pyramids are more than 4,000 years old. That's even older than Grownup Hanna!" },
+  japan: { name: "Japan", country: "Japan", lat: 36.7, lon: 138.5, fact: "Japan is made of thousands of islands. That means there is sea all the way around it!" },
   antarctica: { name: "Antarctica", country: "Antarctica", lat: -72, lon: 125, fact: "It's the coldest place on Earth, right at the bottom of the world!" }
 };
 const ALL_STORIES = [
+  {
+    id: "japan", date: "2027-01-13",
+    title: "Steggie Goes to Japan",
+    blurb: "Brrrr! Who is having a bath in the SNOW?",
+    hidden: { page: 6, dino: "little Microraptor", key: "microraptor", box: [64, 26, 36, 24] },
+    pages: [
+      { img: "img/japan1.jpg", text: "It was a hot, hot day on the farm. Steggie had Jack's globe again. <b>“I wish I could go somewhere COLD,”</b> she said. The globe started to sparkle…" },
+      { img: "img/japan2.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! Over the clouds she went. <b>“Hold on to your spikes!”</b>" },
+      { img: "img/japan3.jpg", place: PLACES.japan, text: "<b>Thump!</b> She landed in the SNOW! She was in <b>JAPAN!</b> When it's summer for us, it's winter there. <b>“B-b-b-brrrr!”</b>" },
+      { img: "img/japan4.jpg", text: "<b>ZOOOOOOM!</b> What was THAT? A bullet train! It goes faster than a racing car. <b>“Come back! I want a turn!”</b>" },
+      { img: "img/japan5.jpg", text: "Steggie was hungry, so she tried some sushi. That's rice with yummy things on top, like fish. The fish was as big as her head! <b>Chomp!</b>" },
+      { img: "img/japan6.jpg", text: "Then she went for a walk in the snowy forest. In Japan, you say hello like this: <b>“Konnichiwa!”</b> Can you say it? <b>“Kon-nee-chee-wah!”</b>" },
+      { img: "img/japan7.jpg", text: "And there, in the steamy water, was a MONKEY! He was having a bath. In the snow. With a towel on his head. <b>“Um… excuse me?”</b>" },
+      { img: "img/japan8.jpg", text: "The water was lovely and warm. It gets heated up deep under the ground! <b>“Come in,”</b> said the monkey. Steggie dipped in one teeny toe. <b>“Ooooooh!”</b>" },
+      { img: "img/japan9.jpg", text: "<b>“Ahhhhhhhhh.”</b> Steggie didn't say anything else for a very long time." },
+      { img: "img/japan10.jpg", text: "Soon it was time to go home. The monkey gave her a present. A towel of her very own! <b>“Arigato!”</b> said Steggie. That means thank you." },
+      { img: "img/japan11.jpg", text: "Back on the farm, Steggie looked at her towel. Then she looked at the big old water trough. Then she had a very, VERY good idea…" },
+      { img: "img/japan12.jpg", text: "<b>“Ahhhhhhhhh,”</b> said Bella. <b>“Ahhhhhhhhh,”</b> said the cockatoo. <b>“Mooooooooo,”</b> said the cow. Um… is there any room left for Steggie? 🛁" }
+    ]
+  },
+  {
+    id: "colours", date: "2027-01-12",
+    title: "Steggie's Colour Mix-Up",
+    blurb: "Red and yellow make… what? Let’s find out!",
+    hidden: { page: 4, dino: "little Apatosaurus", key: "apatosaurus", box: [56, 15, 14, 29] },
+    pages: [
+      { img: "img/colours1.jpg", text: "Steggie found three jars of paint. <b>RED! YELLOW! BLUE!</b> <b>“Only three colours?”</b> said Steggie. <b>“That's not very many.”</b>" },
+      { img: "img/colours2.jpg", text: "She stepped in the red. <b>Squish!</b> She stepped in the yellow. <b>Squelch!</b> <b>“Uh-oh. My feet are all messy!”</b>" },
+      { img: "img/colours3.jpg", text: "Then she did a little dance. Stomp, stomp, swirl! <b>“Hey! Where did THAT come from?”</b> Red and yellow make… <b>ORANGE!</b>" },
+      { img: "img/colours4.jpg", text: "<b>“It's MAGIC! I'm doing another one!”</b> She mixed the yellow and the blue. Round and round and round. Yellow and blue make… <b>GREEN!</b>" },
+      { img: "img/colours5.jpg", text: "What about red and blue? Swish, swoosh, swirl! Steggie's mouth fell wide open. Red and blue make… <b>PURPLE!</b>" },
+      { img: "img/colours6.jpg", text: "She looked at the paint. She looked at her foot. She looked at the paint again. <b>“That's MY colour! Am I made of red and blue?!”</b>" },
+      { img: "img/colours7.jpg", text: "Next, she tipped some white into the red. <b>Glug, glug!</b> The red went softer and softer. Red and white make… <b>PINK!</b>" },
+      { img: "img/colours8.jpg", text: "Can you say them all with Steggie? <b>Red! Orange! Yellow! Green! Blue! Purple!</b> She only started with THREE!" },
+      { img: "img/colours9.jpg", text: "<b>“SQUAWK! Can I help?”</b> said the cockatoo. <b>CRASH! SPLAT!</b> Oh no. He knocked over ALL of them!" },
+      { img: "img/colours10.jpg", text: "And what do you get when you mix ALL the colours together? <b>BROWN.</b> <b>“Bleh,”</b> said Steggie. <b>“It looks like that mystery poo.”</b>" },
+      { img: "img/colours11.jpg", text: "Then along came Bella. She had green on her nose and rainbow on her toes. <b>“I did painting too!”</b> Oh, Bella. Please don't shake. Please don't shake…" },
+      { img: "img/colours12.jpg", text: "<b>SHAKE-A-SHAKE-A-SHAKE!</b> Splat! Splat! SPLAT! <b>“Well,”</b> said Steggie, <b>“now I'm EVERY colour!”</b> 🎨" }
+    ]
+  },
   {
     id: "digger", date: "2027-01-11",
     title: "Shelby and the Big Digger",
