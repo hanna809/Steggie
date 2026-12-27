@@ -51,6 +51,10 @@
   .page img{width:100%;max-height:58vh;max-height:58dvh;object-fit:contain;display:block;background:#efe4f8}
   .text{padding:18px 20px 20px;font-size:25px;line-height:1.38;font-weight:500;flex:1;display:flex;align-items:center}
   .text b{color:var(--deep);font-weight:700}
+  .text.trip{flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+  .where{align-self:center;border:0;border-radius:18px;background:#ff3d8b;color:#fff;padding:12px 20px;min-height:52px;font:700 21px 'Fredoka',sans-serif;box-shadow:0 5px 0 #b81f60;cursor:pointer}
+  .where:active{transform:translateY(3px);box-shadow:0 2px 0 #b81f60}
+  .mbox canvas{display:block;margin:0 auto;width:100%;max-width:300px;aspect-ratio:1;cursor:grab}
   .the-end{font-size:34px;color:var(--deep);font-weight:700;text-align:center;width:100%}
   .nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
   .arrow{width:64px;height:64px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:30px;cursor:pointer;box-shadow:0 4px 0 #3c1c58;flex:none}
@@ -190,7 +194,114 @@
 <script>
 // ===== Stories: add new ones to this list =====
 // Stories with a future date stay hidden until that day (Melbourne time).
+// Travel stories: add place: PLACES.xxx to a page and it gets a "Where is Steggie?" button with a spinning globe.
+// country must match the map's own name for it (that country is coloured purple).
+const PLACES = {
+  paris: { name: "Paris, France", country: "France", lat: 48.86, lon: 2.35, fact: "People in France say “bonjour”. It means hello!" },
+  egypt: { name: "Egypt", country: "Egypt", lat: 29.98, lon: 31.13, fact: "The big pyramids are more than 4,000 years old. That's even older than Grownup Hanna!" },
+  antarctica: { name: "Antarctica", country: "Antarctica", lat: -72, lon: 125, fact: "It's the coldest place on Earth, right at the bottom of the world!" }
+};
 const ALL_STORIES = [
+  {
+    id: "digger", date: "2027-01-11",
+    title: "Shelby and the Big Digger",
+    blurb: "They found a REAL dinosaur bone! …Didn’t they?",
+    hidden: { page: 8, dino: "little Therizinosaurus", key: "therizinosaurus", box: [52, 8, 26, 29] },
+    pages: [
+      { img: "img/digger1.jpg", text: "Guess who was driving the big yellow digger today? <b>SHELBY!</b> And guess who was already in the driver's seat? <b>“Hurry up, Shelby! I've got my hat on!”</b>" },
+      { img: "img/digger2.jpg", text: "Shelby grabbed the levers. Steggie stood right up the front. <b>“Left a bit! Right a bit! DIG!”</b>" },
+      { img: "img/digger3.jpg", text: "<b>RUMBLE! CRUNCH! SCOOOOOP!</b> Up came a giant bucket of dirt. Shelby is the BEST digger driver ever." },
+      { img: "img/digger4.jpg", text: "They parked the digger and had a look in the hole. Something big and white was sticking out. Steggie gasped. <b>“A BONE! A DINOSAUR BONE!”</b>" },
+      { img: "img/digger5.jpg", text: "It was even longer than Steggie! <b>“This must be from my great, great, great, GREAT grandma!”</b>" },
+      { img: "img/digger6.jpg", text: "People who dig up old bones do it very carefully. So Steggie dug very carefully too. She found… an old boot? And some tennis balls? <b>“Did dinosaurs play TENNIS?”</b>" },
+      { img: "img/digger7.jpg", text: "Then she found something soft. She pulled, and pulled, and… <b>“Eww! The GIANT UNDIES! Not YOU again!”</b>" },
+      { img: "img/digger8.jpg", text: "Steggie put it all in a row and made a museum. One bone. One boot. Four tennis balls. One pair of dinosaur undies. <b>“Please don't touch!”</b>" },
+      { img: "img/digger9.jpg", text: "Bella came to look at the museum. Hmm. Why are your paws so dirty, Bella? Bella looked the other way. <b>“Who, me?”</b>" },
+      { img: "img/digger10.jpg", text: "Then she grabbed the bone and RAN! It wasn't a dinosaur bone at all. It was BELLA'S bone! <b>“Bella! Bring back my GRANDMA!”</b>" },
+      { img: "img/digger11.jpg", text: "<b>Dig, dig, dig, DIG!</b> So THAT'S who has been burying everything! <b>“Bella! You're getting dirt in my ribs!”</b>" },
+      { img: "img/digger12.jpg", text: "<b>“Has anyone seen my hat?”</b> said Shelby. Steggie looked at Bella. Bella looked at the sky. Oh, BELLA! 👒" }
+    ]
+  },
+  {
+    id: "hiccups", date: "2027-01-10",
+    title: "Steggie Gets the Hiccups",
+    blurb: "HIC! Oh no. HIC! Make it stop!",
+    hidden: { page: 7, dino: "little Diamantinasaurus", key: "diamantinasaurus", box: [70, 46, 16, 21] },
+    pages: [
+      { img: "img/hiccups1.jpg", text: "Steggie had some fizzy lemonade. She drank it fast. She drank it REALLY fast. <b>Sluuuuuurp!</b>" },
+      { img: "img/hiccups2.jpg", text: "And then… <b>HIC!</b> Up she went! <b>“What was THAT?”</b> Uh-oh. Steggie had the HICCUPS!" },
+      { img: "img/hiccups3.jpg", text: "She went to the kitchen to find some help. <b>HIC! POOF!</b> Flour went everywhere! <b>“Sorry! HIC! Sorry!”</b>" },
+      { img: "img/hiccups4.jpg", text: "<b>“Drink some water,”</b> said Bella. So Steggie drank from Bella's bowl. Glug, glug, glug. It tasted a bit like dog. Did it work? <b>HIC!</b> Nope." },
+      { img: "img/hiccups5.jpg", text: "<b>“You need a big FRIGHT!”</b> said the cockatoo. <b>“BOO! SQUAAAWK!”</b> Did it work? <b>HIC!</b> Nope." },
+      { img: "img/hiccups6.jpg", text: "<b>HIC!</b> That was a big one! Steggie landed on something black and furry. <b>“Moo?”</b> said the cow. <b>“Just passing through!”</b> said Steggie." },
+      { img: "img/hiccups7.jpg", text: "<b>HIC!</b> In went her feet, right into the paint! <b>HIC! HIC! HIC!</b> What colour are her toes now? <b>BLUE!</b>" },
+      { img: "img/hiccups8.jpg", text: "Poor Steggie flopped on the grass. She was all hiccuped out. <b>“I'm going to… hic… bounce… hic… forever.”</b>" },
+      { img: "img/hiccups9.jpg", text: "Then along came Bella. She had one more idea. A big, wet, sloppy one. <b>SLUUUUURP!</b>" },
+      { img: "img/hiccups10.jpg", text: "Everybody waited. Everybody listened. Shhhh… Nothing! <b>“They're GONE! Bella, you FIXED me!”</b>" },
+      { img: "img/hiccups11.jpg", text: "Bella was very pleased with herself. She opened her mouth to say woof, and… <b>HIC!</b> Uh-oh." },
+      { img: "img/hiccups12.jpg", text: "<b>HIC!</b> went Bella. <b>HIC!</b> went the cockatoo. <b>HIC!</b> went the great big cow! <b>“Um,”</b> said Steggie. <b>“I might just go now. Bye!”</b> 🫧" }
+    ]
+  },
+  {
+    id: "camping", date: "2027-01-09",
+    title: "Steggie Goes Camping",
+    blurb: "What is that spooky shadow on the tent?",
+    hidden: { page: 4, dino: "little Diplodocus", key: "diplodocus", box: [47, 21, 13, 19] },
+    pages: [
+      { img: "img/camping1.jpg", text: "Steggie, Blinky and Pingu packed their backpacks. They were going CAMPING! <b>“Follow me!”</b> said Steggie. <b>“I know EXACTLY what I'm doing!”</b>" },
+      { img: "img/camping2.jpg", text: "First, they put up the tent. Um… is it meant to look like that? <b>“Who turned the lights off?!”</b> said Pingu." },
+      { img: "img/camping3.jpg", text: "They pushed and pulled and poked… and up it went! <b>“Ta-daaa!”</b> Blinky was so proud he did a big slow blink." },
+      { img: "img/camping4.jpg", text: "Then it was marshmallow time. Pink for Blinky. White for Pingu. And for Steggie? <b>“The whole bag, please!”</b>" },
+      { img: "img/camping5.jpg", text: "The sun went down and the stars came out. They were all cosy in the tent. But oh dear… who left the marshmallows outside?" },
+      { img: "img/camping6.jpg", text: "<b>Rustle… rustle… CRUNCH.</b> What was THAT? A big, spooky shadow with pointy ears! <b>“M-m-m-MONSTER!”</b>" },
+      { img: "img/camping7.jpg", text: "<b>“Quick! HIDE!”</b> They dived under the blanket. Nobody can see us now! Um… we can see your BUMS!" },
+      { img: "img/camping8.jpg", text: "Somebody had to be brave. <b>“I'll go,”</b> said Steggie. She poked her nose out, very, very slowly…" },
+      { img: "img/camping9.jpg", text: "It wasn't a monster at all. It was a POSSUM! His cheeks were full of marshmallows. <b>“Mmmf mmf,”</b> said the possum. That means “sorry”." },
+      { img: "img/camping10.jpg", text: "<b>“That's okay,”</b> said Steggie. <b>“You can share!”</b> Possums sleep all day and stay up all night, so he was VERY good at midnight snacks." },
+      { img: "img/camping11.jpg", text: "Then Steggie had a cheeky idea. Possum on the bottom. Then Pingu. Then Blinky. And Steggie on the very top! <b>“Don't… wobble…”</b>" },
+      { img: "img/camping12.jpg", text: "Outside came Grownup Hanna in her gumboots. She saw the BIGGEST, SPOOKIEST shadow ever. <b>“AAAAARGH!”</b> And the monster went… <b>“Hee hee hee!”</b> 🏕️" }
+    ]
+  },
+  {
+    id: "melon", date: "2027-01-08",
+    title: "The Runaway Watermelon",
+    blurb: "Look out! There’s a watermelon coming… and it is NOT stopping!",
+    hidden: { page: 5, dino: "little Styracosaurus", key: "styracosaurus", box: [64, 29, 23, 21] },
+    pages: [
+      { img: "img/melon1.jpg", text: "There was something HUGE in the veggie patch. It was round. It was green. It was stripy. <b>“That is the biggest watermelon in the WORLD!”</b> said Steggie." },
+      { img: "img/melon2.jpg", text: "Steggie wanted to take it home for lunch. So she pushed. And she pushed. And she <b>PUUUUUSHED!</b>" },
+      { img: "img/melon3.jpg", text: "Roll… roll… roll. It was working! Wait. It was working a bit TOO well. <b>“Come back, watermelon!”</b>" },
+      { img: "img/melon4.jpg", text: "Steggie jumped on top and ran and ran and ran! <b>“How do you STOP this thing?!”</b>" },
+      { img: "img/melon5.jpg", text: "<b>“LOOK OUT, SHEEP!”</b> One sheep jumped left. One sheep jumped right. One sheep just said <b>“BAAAAA!”</b>" },
+      { img: "img/melon6.jpg", text: "<b>FLAP! BAWK!</b> A chook landed on top too. <b>“Is this the bus?”</b> asked the chook. <b>“NO!”</b> yelled Steggie." },
+      { img: "img/melon7.jpg", text: "Then they hit the hay bale. Up, up, <b>UUUUUP</b> they went! <b>“We're FLYYYYYING!”</b>" },
+      { img: "img/melon8.jpg", text: "And what goes up must come down. <b>KER-SPLASH!</b> Right in the dam!" },
+      { img: "img/melon9.jpg", text: "Guess what? Watermelons FLOAT! It made a very good boat. A duck hopped on for a ride. <b>“Quack!”</b> That means “all aboard!”" },
+      { img: "img/melon10.jpg", text: "<b>Bump!</b> The watermelon hit a rock. <b>CRACK!</b> It split right open. Green on the outside, and what colour on the inside? <b>RED!</b>" },
+      { img: "img/melon11.jpg", text: "Lunch time! Munch, munch, slurp, slurp, <b>BURP!</b> <b>“Pardon me,”</b> said the sheep." },
+      { img: "img/melon12.jpg", text: "They ate it ALL up, and there was nothing left but the skin. So what did they do with that? <b>“Watermelon Army… MARCH!”</b> 🍉" }
+    ]
+  },
+  {
+    id: "poo", date: "2027-01-07",
+    title: "Detective Steggie and the Mystery Poo",
+    blurb: "Somebody did a poo. Steggie wants to know WHO!",
+    hidden: { page: 6, dino: "little Kentrosaurus", key: "kentrosaurus", box: [70, 37, 29, 19] },
+    pages: [
+      { img: "img/poo1.jpg", text: "What a lovely sunny day! Steggie went for a walk with her nose in the air. <b>“La la laaaa!”</b> Um, Steggie? Watch where you're going…" },
+      { img: "img/poo2.jpg", text: "<b>SQUELCH!</b> Oh no. Steggie looked down. She had stepped right in a… <b>“POO!”</b>" },
+      { img: "img/poo3.jpg", text: "This was a job for <b>Detective Steggie!</b> On went her hat. Out came her magnifying glass. <b>“WHO did this poo? I'm going to find out!”</b>" },
+      { img: "img/poo4.jpg", text: "First clue! Lots and lots of teeny round balls, all in a line. <b>“Hmmm. Very interesting!”</b>" },
+      { img: "img/poo5.jpg", text: "The balls went all the way to… a SHEEP! <b>“Baaaa,”</b> said the sheep. <b>“Yep, mine are the little round ones.”</b> But that wasn't the mystery poo." },
+      { img: "img/poo6.jpg", text: "Next clue! This one was big and flat and round, like a giant pancake. <b>“WHOA! That's bigger than ME!”</b>" },
+      { img: "img/poo7.jpg", text: "<b>“Excuse me, Mrs Cow. Is that yours?”</b> <b>“Mooooo,”</b> said the cow. She was very proud of it. But that wasn't the mystery poo." },
+      { img: "img/poo8.jpg", text: "Then Steggie found the strangest poo of all. It was SQUARE! <b>“Who does a poo like a building block?!”</b>" },
+      { img: "img/poo9.jpg", text: "A WOMBAT does! It's true! Wombats really do square poos. <b>“Clever, aren't I?”</b> said the wombat. But that wasn't the mystery poo either." },
+      { img: "img/poo10.jpg", text: "Detective Steggie lined them all up. Sheep: little balls. Cow: big pancake. Wombat: squares. <b>“So… who did the OTHER one?”</b>" },
+      { img: "img/poo11.jpg", text: "Nobody said a word. They all just looked at the ground behind Steggie. <b>“What? What are you all looking at?”</b>" },
+      { img: "img/poo12.jpg", text: "Steggie turned around. There was a teeny, tiny, PURPLE poo. <b>“Uh-oh… it was ME!”</b> Case closed, Detective Steggie! 💩" }
+    ]
+  },
   {
     id: "sheep", date: "2027-01-06",
     title: "Shelby and the Sneaky Sheep",
@@ -288,7 +399,7 @@ const ALL_STORIES = [
       { img: "img/penguin8.jpg", text: "That night, the penguin looked up at the sky. He missed his mum. Steggie gave him a cuddle. <b>“I know how to get you home,”</b> she said." },
       { img: "img/penguin9.jpg", text: "She found a box with holes in it. In went lots of ice. In went a cosy red scarf. <b>“You're going in the MAIL!”</b>" },
       { img: "img/penguin10.jpg", text: "The penguin hopped in and waved his little wing. <b>“Bye-bye, penguin!”</b> said Steggie. Bella was a bit sad about it." },
-      { img: "img/penguin11.jpg", text: "And off he went, all the way to Antarctica! He ran and he ran. <b>“MUM! I'm HOME!”</b>" },
+      { img: "img/penguin11.jpg", place: PLACES.antarctica, text: "And off he went, all the way to Antarctica! He ran and he ran. <b>“MUM! I'm HOME!”</b>" },
       { img: "img/penguin12.jpg", text: "Phew! No more visitors. Then… <b>KNOCK, KNOCK, KNOCK!</b> Steggie opened the door. <b>“Uh-oh. Mr CAMEL?! How did YOU get here?”</b> 🐪" }
     ]
   },
@@ -406,9 +517,9 @@ const ALL_STORIES = [
       { img: "img/globe5.jpg", text: "Soon it was time for Jack to go home. Bye-bye, Jack! But wait… what was that on the table? <b>“Jack! You forgot your GLOBE!”</b>" },
       { img: "img/globe6.jpg", text: "That night, Steggie gave the globe a little push. Round and round and ROUND it went. It started to sparkle… <b>“Ooooooh!”</b>" },
       { img: "img/globe7.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! Steggie was flying around the WHOLE WORLD! <b>“Look at me! I'm riding a GLOBE!”</b>" },
-      { img: "img/globe8.jpg", text: "First stop, Paris! Steggie got a fancy red hat and a croissant as big as she was. <b>Chomp!</b> <b>“Bonjour, breakfast!”</b>" },
-      { img: "img/globe9.jpg", text: "Next stop, Egypt! It was hot and sandy, and somebody had a very BIG nose. <b>Sniff, sniff, SNIFF.</b> <b>“Um… hello, Mr Camel!”</b>" },
-      { img: "img/globe10.jpg", text: "Last stop, Antarctica! <b>Brrrrr!</b> The penguins showed Steggie how to slide on her tummy. <b>“WHEEEEEEE!”</b>" },
+      { img: "img/globe8.jpg", place: PLACES.paris, text: "First stop, Paris! Steggie got a fancy red hat and a croissant as big as she was. <b>Chomp!</b> <b>“Bonjour, breakfast!”</b>" },
+      { img: "img/globe9.jpg", place: PLACES.egypt, text: "Next stop, Egypt! It was hot and sandy, and somebody had a very BIG nose. <b>Sniff, sniff, SNIFF.</b> <b>“Um… hello, Mr Camel!”</b>" },
+      { img: "img/globe10.jpg", place: PLACES.antarctica, text: "Last stop, Antarctica! <b>Brrrrr!</b> The penguins showed Steggie how to slide on her tummy. <b>“WHEEEEEEE!”</b>" },
       { img: "img/globe11.jpg", text: "Then Steggie woke up. She was back on the table! <b>“Oh. It was only a dream.”</b> But wait a minute… why was there SNOW? And SAND? And what was that on her HEAD?" },
       { img: "img/globe12.jpg", text: "Steggie packed the globe to take back to Jack, with a jar of mulberries too. All ready! Um, Steggie? Who is THAT in the suitcase? <b>“Uh-oh. Jack… can you keep a PENGUIN?”</b> 🐧" }
     ]
@@ -1339,7 +1450,8 @@ function renderPage(dir){
   if (idx < story.pages.length){
     const pg = story.pages[idx];
     const hd = story.hidden && story.hidden.key && story.hidden.box && story.hidden.page === idx+1 ? story.hidden : null;
-    p.innerHTML = `<div class="pic"><img src="${pg.img}" alt="">${hd ? `<button class="hit" aria-label="Something is hiding here" style="left:${hd.box[0]}%;top:${hd.box[1]}%;width:${hd.box[2]}%;height:${hd.box[3]}%"></button>` : ''}</div><div class="text"><p>${pg.text}</p></div>`;
+    p.innerHTML = `<div class="pic"><img src="${pg.img}" alt="">${hd ? `<button class="hit" aria-label="Something is hiding here" style="left:${hd.box[0]}%;top:${hd.box[1]}%;width:${hd.box[2]}%;height:${hd.box[3]}%"></button>` : ''}</div><div class="text${pg.place ? ' trip' : ''}"><p>${pg.text}</p>${pg.place ? '<button class="where">🌍 Where is Steggie?</button>' : ''}</div>`;
+    if (pg.place) p.querySelector('.where').onclick = ()=>showPlace(pg.place);
     if (hd) p.querySelector('.hit').onclick = e=>{ e.stopPropagation(); catchDino(hd.key, story.id); };
   } else {
     p.innerHTML = `<img src="${story.pages[story.pages.length-1].img}" alt=""><div class="text"><div style="width:100%;text-align:center"><p class="the-end">The End 💜</p>${story.endNote ? `<p class="end-note">${story.endNote}</p>` : ''}${story.hidden ? `<p class="end-note" style="cursor:pointer" onclick="this.textContent='🔍 It was the ${story.hidden.dino} on page ${story.hidden.page}! Did you spot it?'">🦖 Did you find the hidden mini dino? Tap to see!</p>` : ''}</div></div>`;
@@ -1352,6 +1464,14 @@ function renderPage(dir){
   // preload next image
   const n = story.pages[idx+1]; if (n){ const im = new Image(); im.src = n.img; }
   burst();
+}
+
+let globeJs = null;
+function showPlace(pl){
+  modal(`<h3>Steggie is in ${pl.name}!</h3><canvas role="img" aria-label="A globe showing the way from home to ${pl.name}"></canvas><p>🏠 is home. Spin the globe with your finger!</p><p class="ff">💡 ${pl.fact}</p><button class="x">Back to the story</button>`);
+  const cv = $('mbox').querySelector('canvas');
+  globeJs = globeJs || new Promise((ok,no)=>{ const t=document.createElement('script'); t.src='globe.js'; t.onload=ok; t.onerror=no; document.head.appendChild(t); });
+  globeJs.then(()=>{ if (cv.isConnected) window.drawSteggieGlobe(cv, pl); }).catch(()=>{ globeJs = null; cv.remove(); });
 }
 
 function go(d){
