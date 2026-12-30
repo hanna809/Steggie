@@ -205,9 +205,111 @@ const PLACES = {
   denmark: { name: "Denmark", country: "Denmark", lat: 55.7, lon: 12.5, fact: "Lego was invented in Denmark!" },
   scotland: { name: "Scotland", country: "United Kingdom", lat: 57.3, lon: -4.4, fact: "Scotland's special animal is the UNICORN. Really!" },
   italy: { name: "Italy", country: "Italy", lat: 43.72, lon: 10.4, fact: "Italy has a real volcano called Etna, and it still goes BOOM!" },
+  peru: { name: "Peru", country: "Peru", lat: -13.16, lon: -72.54, fact: "Potatoes first came from around here, and Peru has THOUSANDS of kinds. Some are even purple!" },
   antarctica: { name: "Antarctica", country: "Antarctica", lat: -72, lon: 125, fact: "It's the coldest place on Earth, right at the bottom of the world!" }
 };
 const ALL_STORIES = [
+  {
+    id: "stevebday", date: "2027-02-05", special: true,
+    title: "Happy Birthday, Steve!",
+    blurb: "How do you fist-bump a GIANT?",
+    endNote: "🎉 Happy birthday, Steve! Love from Steggie, Bella and all your Dino Kids 💜",
+    hidden: { page: 6, dino: "little Argentinosaurus", key: "argentinosaurus", box: [58, 62, 13, 19] },
+    pages: [
+      { img: "img/stevebday1.jpg", text: "It was Steve's birthday! Steggie wanted to give him a birthday fist-bump. But there was one teeny problem. Look at his boots. Now look up. And up. And UP…" },
+      { img: "img/stevebday2.jpg", text: "Steve is TALL. He's taller than the door! He's taller than nearly EVERYBODY! <b>“How's the weather up there?”</b> yelled Steggie." },
+      { img: "img/stevebday3.jpg", text: "<b>BONK!</b> <b>“Ow,”</b> said Steve. That happens a lot." },
+      { img: "img/stevebday4.jpg", text: "<b>“How many Steggies tall ARE you?”</b> Steggie got her chalk to find out. <b>“One Steggie, two Steggies, three Steggies…”</b> She counted NINE Steggies, and then she ran out of post!" },
+      { img: "img/stevebday5.jpg", text: "Now for that fist-bump. She got a bucket, and she streeeeeetched. <b>“Nearly!”</b> No, Steggie. Not nearly." },
+      { img: "img/stevebday6.jpg", text: "She got a hay bale. She put Bella on the hay bale. Then she put Steggie on the Bella! <b>“NEARLY!”</b> <b>“Hurry up,”</b> said Bella." },
+      { img: "img/stevebday7.jpg", text: "Then she got some balloons. Up, up, up she went! Past one button. Past two buttons. Past three buttons. <b>“Um, Steve? How do I STOP?”</b>" },
+      { img: "img/stevebday8.jpg", text: "Steve helped her down. But now that she'd seen him up close, he was very, VERY big. Steggie felt a little bit shy. So she hid behind a boot." },
+      { img: "img/stevebday9.jpg", text: "And do you know what Steve did? He got down low. He put his fist on the grass. And he waited. He didn't say <b>“hurry up”</b>. He just waited. It's okay to feel shy. You can take as long as you like." },
+      { img: "img/stevebday10.jpg", text: "So Steggie came out, one teeny step at a time. And… <b>boop!</b> <b>“Happy birthday, Steve!”</b> <b>“Thanks, DINO GIRL!”</b> said Steve." },
+      { img: "img/stevebday11.jpg", text: "Then somebody else came over for a fist-bump too. And who do you think THAT was? <b>“There he is!”</b> said Steve. <b>“It's DINO BOY!”</b> Three, two, one… <b>BOOM!</b>" },
+      { img: "img/stevebday12.jpg", text: "Then it was time for cake! Steggie had made Steve a special birthday hat. It was the tallest hat in the whole world. <b>“Mind the door, Ste—”</b> <b>BONK!</b> 🎂" }
+    ]
+  },
+  {
+    id: "band", date: "2027-01-30",
+    title: "Steggie's Very Loud Band",
+    blurb: "One, two, three, four… BANG!",
+    hidden: { page: 6, dino: "little Parasaurolophus", key: "parasaurolophus", box: [0, 48, 15, 14] },
+    pages: [
+      { img: "img/band1.jpg", text: "<b>BANG! BANG! BANG!</b> What is that noise? It's Steggie, and she's found a saucepan. <b>“I'm starting a BAND!”</b>" },
+      { img: "img/band2.jpg", text: "Blinky found two lids. <b>CRASH! CRASH! CRASH!</b> <b>“I'm VERY good at this,”</b> said Blinky." },
+      { img: "img/band3.jpg", text: "And Pingu found five bottles, with water in them. A little bit in the red one. A lot in the blue one. <b>Ting! Ting! Ting!</b>" },
+      { img: "img/band4.jpg", text: "Listen! They all sound different! The red one hasn't got much water, so it goes <b>ting!</b> up high. The blue one is full, so it goes <b>tonnnng</b> down low. Can you sing up high? Can you sing down low?" },
+      { img: "img/band5.jpg", text: "<b>“Now, let's play it LOUD!”</b> <b>BANG! CRASH! TING! BANG! CRASH! TING!</b> The dust jumped right off the floor!" },
+      { img: "img/band6.jpg", text: "<b>“And now, let's play it quiet,”</b> whispered Steggie. Shhhhh. <i>bang… crash… ting…</i> Can YOU clap as quiet as a mouse?" },
+      { img: "img/band7.jpg", text: "But something was missing. <b>“I know! A TRUMPET!”</b> <b>PAAAAAARP!</b> Pingu looked at Blinky. Blinky looked at Pingu. <b>“That was the TRUMPET!”</b> said Steggie." },
+      { img: "img/band8.jpg", text: "Steggie made a poster. <b>BIG SHOW TONIGHT!</b> Everybody's coming!" },
+      { img: "img/band9.jpg", text: "They hung up the lights. They lined up the drums. <b>“Is everybody ready?”</b> Blinky was ready. Pingu was ready. He gave her a wink." },
+      { img: "img/band10.jpg", text: "And look who came! Bella! The cockatoo! The cow! And the sheep! Please don't spit, sheep." },
+      { img: "img/band11.jpg", text: "<b>“One! Two! One, two, three, four!”</b> <b>BANG! CRASH! TING! BANG! CRASH! TING! WOOOOOO!</b>" },
+      { img: "img/band12.jpg", text: "<b>“Did you LOVE it?”</b> yelled Steggie. <b>“What?”</b> said Bella. <b>“DID YOU LOVE IT?”</b> <b>“WHAT?”</b> said the cow. Oh. That's why they looked so happy. 🥁" }
+    ]
+  },
+  {
+    id: "slide", date: "2027-01-29",
+    title: "Shelby's Giant Slippery Slide",
+    blurb: "It’s SO hot! Shelby has a very good idea…",
+    hidden: { page: 4, dino: "little Pachycephalosaurus", key: "pachycephalosaurus", box: [63, 34, 13, 11] },
+    pages: [
+      { img: "img/slide1.jpg", text: "It was hot. It was SO hot. It was too hot to walk. It was too hot to play. <b>“I'm melting,”</b> said Steggie. <b>“I'm a puddle. Goodbye.”</b>" },
+      { img: "img/slide2.jpg", text: "Then along came Shelby with something big and blue. <b>“What's THAT?”</b> said Steggie. <b>“You'll see!”</b> said Shelby. Steggie wasn't melted any more." },
+      { img: "img/slide3.jpg", text: "Shelby rolled it out. Roll, roll, roll! It went ALL the way down the hill. And what was that at the bottom? A POOL!" },
+      { img: "img/slide4.jpg", text: "Next, water! <b>PSSSSSSHHHHH!</b> <b>“Hee hee! Do my back! Do my back!”</b>" },
+      { img: "img/slide5.jpg", text: "And then, bubbles! Water makes it slippy. Soap makes it <b>SUPER slippy!</b> <b>“Look, Shelby! I've got a BEARD!”</b>" },
+      { img: "img/slide6.jpg", text: "Steggie had a look from the top. It was very long. And very steep. <b>“Um,”</b> said Steggie. <b>“You go first.”</b>" },
+      { img: "img/slide7.jpg", text: "So Shelby ran, and she jumped, and… <b>WHOOOOOOOSH!</b> <b>“WOOOOO-HOOOOO!”</b> Shelby is the FASTEST slider ever!" },
+      { img: "img/slide8.jpg", text: "Steggie's turn! One… two… three… <b>WHEEEEEEEEEE!</b> Round and round and round she went!" },
+      { img: "img/slide9.jpg", text: "<b>KER-SPLASH!</b> <b>“AGAIN! AGAIN! AGAIN!”</b>" },
+      { img: "img/slide10.jpg", text: "<b>“I just came to have a LOOOOOOOOOOK!”</b> yelled Bella. Oops. Told you it was slippy." },
+      { img: "img/slide11.jpg", text: "Then everybody stopped. There was somebody at the top of the slide. Somebody very BIG. <b>“Oh no,”</b> said Shelby. <b>“Oh YES!”</b> said Steggie." },
+      { img: "img/slide12.jpg", text: "<b>MOOOOOO-HOOOOOOO! KER-SPLOOOOOSH!</b> The cow liked it so much, she's never getting out. <b>“Same time tomorrow?”</b> said the cow. 🐄" }
+    ]
+  },
+  {
+    id: "magnet", date: "2027-01-28",
+    title: "Steggie's Super Sticky Magnet",
+    blurb: "It sticks! It sticks! Uh-oh… it REALLY sticks!",
+    hidden: { page: 5, dino: "little Protoceratops", key: "protoceratops", box: [69, 37, 11, 18] },
+    pages: [
+      { img: "img/magnet1.jpg", text: "Steggie found something funny in the shed. It was red. It was heavy. It was shaped like a horseshoe. <b>“What do YOU do?”</b>" },
+      { img: "img/magnet2.jpg", text: "<b>CLUNK!</b> A spanner jumped right up and stuck to it, all by itself! <b>“It's MAGIC!”</b> yelled Steggie. It's not magic, Steggie. It's a <b>MAGNET!</b>" },
+      { img: "img/magnet3.jpg", text: "Clink! Clank! Clunk! Nails! Bolts! Spanners! They ALL stuck! <b>“I'm going to stick EVERYTHING!”</b>" },
+      { img: "img/magnet4.jpg", text: "She tried a piece of wood. Will it stick? She pushed, and she pushed. <b>Nope!</b>" },
+      { img: "img/magnet5.jpg", text: "What about the wool? <b>Nope!</b> The leaf? <b>Nope!</b> The plastic cup? <b>Nope!</b> <b>“I get it! It only likes METAL things!”</b> Lots of metal things, anyway. Clever Steggie!" },
+      { img: "img/magnet6.jpg", text: "Now, what's the BIGGEST metal thing in the shed? <b>CLAAAAANG!</b> The tractor! <b>“Um… help? I'm a bit stuck.”</b>" },
+      { img: "img/magnet7.jpg", text: "Steggie pulled. And she pulled. And she <b>PUUUUULLED!</b> <b>“Let… GO… you silly… MAGNET!”</b>" },
+      { img: "img/magnet8.jpg", text: "<b>POP!</b> <b>“WOOOOOAAAAAH!”</b>" },
+      { img: "img/magnet9.jpg", text: "After that, she took it for a walk. It picked up every single nail on the floor! <b>“I'm CLEANING!”</b> said Steggie. <b>“Grownup Hanna is going to be so proud.”</b>" },
+      { img: "img/magnet10.jpg", text: "Outside, Bella was having her dinner. Now, Steggie. What is Bella's bowl made of? <b>“Ummm…”</b>" },
+      { img: "img/magnet11.jpg", text: "<b>CLAAAAANG!</b> <b>“STEGGIE,”</b> said Bella. <b>“That is my DINNER.”</b>" },
+      { img: "img/magnet12.jpg", text: "<b>“It's MY bowl!”</b> said Bella, and off she went! <b>“But I'm still STUUUUUUUCK!”</b> yelled Steggie. 🧲" }
+    ]
+  },
+  {
+    id: "peru", date: "2027-01-27",
+    title: "Steggie Goes to Peru",
+    blurb: "Uh-oh. That llama looks grumpy…",
+    hidden: { page: 6, dino: "little Pteranodon", key: "pteranodon", box: [28, 26, 14, 28] },
+    pages: [
+      { img: "img/peru1.jpg", text: "Steggie gave the globe a big push with her nose. Round and round and round. <b>“Where to today, globe? Surprise me!”</b>" },
+      { img: "img/peru2.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! She went higher and higher and HIGHER. <b>“I can nearly touch the sun!”</b>" },
+      { img: "img/peru3.jpg", place: PLACES.peru, text: "<b>Thump!</b> She was in <b>PERU,</b> way up high in the mountains! People built this whole city out of stone, hundreds of years ago. It's called <b>Machu Picchu.</b> You say it <b>MAH-choo PEE-choo!</b>" },
+      { img: "img/peru4.jpg", text: "And look at all the STAIRS! Steggie counted them. <b>“One… two… three… puff, puff… eleventy… I need a lie down.”</b>" },
+      { img: "img/peru5.jpg", text: "At the market, everything was stripy and bright. <b>“Do you have one in dinosaur size?”</b> They did! It even had flaps to keep her ears warm. Do you have ears, Steggie?" },
+      { img: "img/peru6.jpg", text: "Then she met a LLAMA! <b>“I like your earrings,”</b> said Steggie. <b>“I like your hat,”</b> said the llama. <b>“Give it to me.”</b> <b>“No!”</b> said Steggie." },
+      { img: "img/peru7.jpg", text: "The llama's ears went back. Uh-oh. Do you know what llamas do when they get grumpy? <b>“No,”</b> said Steggie. <b>“What do they do?”</b>" },
+      { img: "img/peru8.jpg", text: "<b>PTOOOOEY! SPLAT!</b> They SPIT! <b>“EWWWWWW!”</b> said Steggie. It was green. It was slimy. And it smelled like old grass." },
+      { img: "img/peru9.jpg", text: "<b>“Oops. Sorry,”</b> said the llama. She wiped it all off with her fluffy neck. <b>“That's okay,”</b> said Steggie. <b>“It was actually pretty COOL.”</b>" },
+      { img: "img/peru10.jpg", text: "So they were friends. They went for a walk, all along the top of the mountains. <b>Clip, clop, clip, clop.</b> <b>“Can you teach me how to do it?”</b> asked Steggie." },
+      { img: "img/peru11.jpg", text: "When she got home, she found the sheep. <b>“Good morning, class!”</b> said Steggie. <b>“Today, I'm going to teach you something VERY important.”</b>" },
+      { img: "img/peru12.jpg", text: "<b>PTOOEY! PTOOEY! PTOOEY!</b> <b>“STEGGIE!”</b> said Bella. <b>“What have you taught the SHEEP?!”</b> <b>“…Nothing,”</b> said Steggie. 🦙" }
+    ]
+  },
   {
     id: "doctor", date: "2027-01-26",
     title: "Doctor Steggie",
