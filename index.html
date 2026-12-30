@@ -204,9 +204,90 @@ const PLACES = {
   kenya: { name: "Kenya", country: "Kenya", lat: -1.5, lon: 35.2, fact: "Kenya is in Africa. It has lions, elephants, giraffes AND zebras!" },
   denmark: { name: "Denmark", country: "Denmark", lat: 55.7, lon: 12.5, fact: "Lego was invented in Denmark!" },
   scotland: { name: "Scotland", country: "United Kingdom", lat: 57.3, lon: -4.4, fact: "Scotland's special animal is the UNICORN. Really!" },
+  italy: { name: "Italy", country: "Italy", lat: 43.72, lon: 10.4, fact: "Italy has a real volcano called Etna, and it still goes BOOM!" },
   antarctica: { name: "Antarctica", country: "Antarctica", lat: -72, lon: 125, fact: "It's the coldest place on Earth, right at the bottom of the world!" }
 };
 const ALL_STORIES = [
+  {
+    id: "doctor", date: "2027-01-26",
+    title: "Doctor Steggie",
+    blurb: "Who’s next, please? The doctor is IN!",
+    hidden: { page: 8, dino: "little Ankylosaurus", key: "ankylosaurus", box: [1, 43, 18, 20] },
+    pages: [
+      { img: "img/doctor1.jpg", text: "<b>“Good morning, everybody! I'm DOCTOR Steggie!”</b> said Steggie. <b>“I know ALL about bones. I'm MADE of them!”</b>" },
+      { img: "img/doctor2.jpg", text: "<b>“This hard bit is your SKULL. It keeps your brain safe.”</b> Blinky gave his head a pat. Can you find YOUR skull? <b>Knock, knock! Anybody home?</b>" },
+      { img: "img/doctor3.jpg", text: "<b>“These are my RIBS. They keep your heart safe.”</b> Pingu gave them a poke. <b>“Hee hee! That tickles!”</b> You've got ribs too! Can you feel them?" },
+      { img: "img/doctor4.jpg", text: "<b>“And this is my SPINE. It's lots of little bones, all in a row.”</b> It goes right down your back. It helps you bend and wiggle! Can YOU wiggle?" },
+      { img: "img/doctor5.jpg", text: "Now, who's first? Blinky hopped up. Doctor Steggie had a listen to his tummy. <b>Gurgle, gurgle, BLOOP!</b> <b>“Hmmm. You are full of… BISCUITS.”</b>" },
+      { img: "img/doctor6.jpg", text: "Pingu was next. He had a sore flipper. Round and round went the bandage. <b>“All better!”</b> said Doctor Steggie. Pingu gave her a wink." },
+      { img: "img/doctor7.jpg", text: "Then in came Bella. She was holding up her paw. She looked very, very, VERY sad. <b>“Oh no! Poor Bella!”</b>" },
+      { img: "img/doctor8.jpg", text: "Doctor Steggie wrapped it up, nice and gently. <b>“You are being SO brave,”</b> she said. <b>“And do you know what brave dogs get?”</b>" },
+      { img: "img/doctor9.jpg", text: "<b>“A BISCUIT!”</b> Well, look at that. Bella felt better straight away!" },
+      { img: "img/doctor10.jpg", text: "But then Bella held up her paw again. <b>“Ow. Ow. Ow.”</b> Hang on a minute. <b>“Bella,”</b> said Doctor Steggie, <b>“that's the OTHER paw!”</b>" },
+      { img: "img/doctor11.jpg", text: "<b>“Bella! Did you tell anybody else about the biscuits?”</b> Bella looked the other way. <b>“…Maybe,”</b> said Bella." },
+      { img: "img/doctor12.jpg", text: "<b>“Moo. Ow.”</b> <b>“Baa. Ow.”</b> <b>“Quack. Ow.”</b> Oh dear. Doctor Steggie is going to need a MUCH bigger tin. 🩹" }
+    ]
+  },
+  {
+    id: "bees", date: "2027-01-25",
+    title: "Steggie and the Busy Bees",
+    blurb: "Buzz, buzz! Somebody thinks Steggie is a FLOWER!",
+    hidden: { page: 5, dino: "little Dimorphodon", key: "dimorphodon", box: [68, 27, 25, 23] },
+    pages: [
+      { img: "img/bees1.jpg", text: "Steggie found some pretty purple flowers. <b>Sniiiiiff!</b> <b>“Mmmm! They smell like Grownup Hanna's soap!”</b>" },
+      { img: "img/bees2.jpg", text: "<b>Bzzzzzz!</b> A bee landed right next to her nose! Steggie stayed very, very still. If you don't bother a bee, a bee won't bother you." },
+      { img: "img/bees3.jpg", text: "<b>“Bzzz,”</b> said the bee. She looked at Steggie's nose. She looked at Steggie's tail. <b>“Hmmmm. You're very purple.”</b>" },
+      { img: "img/bees4.jpg", text: "And then she sat on Steggie's back! <b>“Um, excuse me,”</b> said Steggie. <b>“I'm not a flower. I'm a DINOSAUR.”</b> But bees LOVE purple. It's one of their favourite colours!" },
+      { img: "img/bees5.jpg", text: "The bee went back to work. She drank the sweet juice inside the flowers. It's called nectar. And look at her legs! That yellow stuff is called pollen. <b>“Nice pants!”</b> said Steggie." },
+      { img: "img/bees6.jpg", text: "<b>“Got to go! Busy, busy, BUSY!”</b> said the bee. <b>“Wait for me!”</b> said Steggie. Zoom, zoom, zoom!" },
+      { img: "img/bees7.jpg", text: "The bee went home to her hive. Hundreds and hundreds and HUNDREDS of bees live in there! Steggie watched from her rock, nice and far back." },
+      { img: "img/bees8.jpg", text: "And THIS is what it looks like inside. All those little holes are for keeping honey in. The bees make it from the flower juice. <b>Busy, busy, busy!</b>" },
+      { img: "img/bees9.jpg", text: "When a bee finds good flowers, she does a wiggly dance to tell her friends where they are. Really! <b>Wiggle, wiggle, BUZZ!</b> Can YOU do a bee dance?" },
+      { img: "img/bees10.jpg", text: "And then Steggie had honey on toast. <b>Sluuuurp!</b> <b>“Thank you, bees! You are VERY clever.”</b>" },
+      { img: "img/bees11.jpg", text: "<b>“You missed a bit,”</b> said Bella. <b>SLUUUUURP!</b> <b>“Bella! That's my FACE!”</b>" },
+      { img: "img/bees12.jpg", text: "Now, remember that wiggly dance? Do you know what that bee was telling her friends? <b>“Come quick! I found the BIGGEST purple flower EVER!”</b> Uh-oh, Steggie. 🐝" }
+    ]
+  },
+  {
+    id: "chick", date: "2027-01-24",
+    title: "The Chick Who Copied Steggie",
+    blurb: "Can YOU copy Steggie too?",
+    hidden: { page: 7, dino: "little Oviraptor", key: "oviraptor", box: [47, 18, 20, 30] },
+    pages: [
+      { img: "img/chick1.jpg", text: "Remember the teeny chick who popped out of the very big egg? Well, somebody was following Steggie today. Step, step, step. <b>Cheep, cheep, cheep.</b>" },
+      { img: "img/chick2.jpg", text: "Steggie turned around. <b>“Oh! Hello, you!”</b> <b>“Cheep!”</b> said the chick. <b>“What are you doing?”</b> <b>“Cheep!”</b> said the chick." },
+      { img: "img/chick3.jpg", text: "Steggie put one foot up. The chick put one foot up. <b>“Hey! Are you COPYING me?”</b> Can YOU put one foot up too?" },
+      { img: "img/chick4.jpg", text: "Steggie stretched up, up, UP! The chick stretched up, up, UP! Now you do it. <b>Streeeeeetch!</b>" },
+      { img: "img/chick5.jpg", text: "Steggie did a big jump. <b>BOING!</b> The chick did a big jump. <b>BOING!</b> <b>“Stop copying me!”</b> <b>“Cheep cheepy cheep!”</b>" },
+      { img: "img/chick6.jpg", text: "So Steggie tried to sneak away. Tip-toe, tip-toe. Shhhhh. And right behind her… <b>tip-toe, tip-toe, cheep.</b>" },
+      { img: "img/chick7.jpg", text: "<b>“I know! I'll hide in this boot. She'll never find me in here.”</b> <b>“Cheep!”</b> said the chick. <b>“Oh, come ON!”</b>" },
+      { img: "img/chick8.jpg", text: "Then Steggie saw a big, muddy puddle. She couldn't help it. <b>SPLOOOOSH!</b> And guess who jumped in right after her?" },
+      { img: "img/chick9.jpg", text: "Uh-oh. You couldn't tell which one was purple and which one was yellow. <b>“That was AWESOME,”</b> said Steggie. <b>“CHEEP!”</b> said the chick." },
+      { img: "img/chick10.jpg", text: "<b>“BAWK! BAWK! BAAAAAWK!”</b> Here came Mama Hen, and she was NOT happy. <b>“Who did this to my BABY?”</b> Steggie looked at her feet. So did the chick." },
+      { img: "img/chick11.jpg", text: "Into the bath they went. Scrub, scrub, scrub! Steggie got a bubble hat. The chick got a bubble hat too. Of course she did." },
+      { img: "img/chick12.jpg", text: "The next day, Steggie went for a walk. Step, step, step. <b>Cheep, cheep, cheep, cheep, cheep, CHEEP!</b> Oh no. She's told her brothers and sisters! How many can you count? 🐥" }
+    ]
+  },
+  {
+    id: "italy", date: "2027-01-23",
+    title: "Steggie Goes to Italy",
+    blurb: "Uh-oh. Did Steggie break that tower?!",
+    hidden: { page: 6, dino: "little Allosaurus", key: "allosaurus", box: [55, 26, 15, 20] },
+    pages: [
+      { img: "img/italy1.jpg", text: "Steggie's tummy was rumbling. <b>“I want pizza,”</b> she told the globe. <b>“REAL pizza. The best pizza in the whole world!”</b> And the globe knew just where to go…" },
+      { img: "img/italy2.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! <b>“Can you smell cheese? I can smell CHEESE!”</b>" },
+      { img: "img/italy3.jpg", place: PLACES.italy, text: "<b>Thump!</b> She was in <b>ITALY!</b> <b>“Ciao!”</b> You say it like <b>“chow”</b>, and it means hello. But hang on. Look at that tower. It's all WONKY!" },
+      { img: "img/italy4.jpg", text: "<b>“I can fix it. I'm VERY strong!”</b> Steggie pushed. And she pushed. And she <b>PUUUUUSHED!</b>" },
+      { img: "img/italy5.jpg", text: "Uh-oh. It was STILL wonky. <b>“It wasn't me! It was like that when I got here!”</b> And it was! The ground is soft on one side, so the tower has been leaning for hundreds of years." },
+      { img: "img/italy6.jpg", text: "Time for lunch! Steggie took a big bite, and the cheese went <b>streeeeeeeetch!</b> <b>“Mmmmf mmf!”</b> That means “best pizza EVER”." },
+      { img: "img/italy7.jpg", text: "Next, spaghetti! You're meant to put it in your tummy, Steggie. Not sit in it! <b>“But it's so WARM,”</b> said Steggie." },
+      { img: "img/italy8.jpg", text: "Then she went for a ride in a long, skinny boat called a gondola. In Venice, the streets are made of WATER! <b>“Where do they ride their bikes?”</b>" },
+      { img: "img/italy9.jpg", text: "And for dessert… <b>GELATO!</b> That's Italian ice cream. Pink! Green! Yellow! White! <b>“I'll have ALL of them, please!”</b>" },
+      { img: "img/italy10.jpg", text: "One, two, THREE scoops! It was taller than she was. <b>Lick, lick, lick!</b> This was the best day of her whole life." },
+      { img: "img/italy11.jpg", text: "<b>FLAP, FLAP, SWOOP!</b> <b>“HEY! Come back! That's MINE!”</b> <b>“Ciao!”</b> said the pigeon. It means goodbye, too." },
+      { img: "img/italy12.jpg", text: "When Steggie got home, she gave the old dunny a teeny little push. Just to see. <b>“Steggie,”</b> said Bella, <b>“why is the dunny wonky?”</b> <b>“It was like that when I got here!”</b> 🍕" }
+    ]
+  },
   {
     id: "fallentree", date: "2027-01-22",
     title: "Shelby and the Fallen Tree",
