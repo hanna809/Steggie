@@ -206,9 +206,50 @@ const PLACES = {
   scotland: { name: "Scotland", country: "United Kingdom", lat: 57.3, lon: -4.4, fact: "Scotland's special animal is the UNICORN. Really!" },
   italy: { name: "Italy", country: "Italy", lat: 43.72, lon: 10.4, fact: "Italy has a real volcano called Etna, and it still goes BOOM!" },
   peru: { name: "Peru", country: "Peru", lat: -13.16, lon: -72.54, fact: "Potatoes first came from around here, and Peru has THOUSANDS of kinds. Some are even purple!" },
+  canada: { name: "Canada", country: "Canada", lat: 51.33, lon: -116.18, fact: "Canada has more lakes than any other country in the world!" },
   antarctica: { name: "Antarctica", country: "Antarctica", lat: -72, lon: 125, fact: "It's the coldest place on Earth, right at the bottom of the world!" }
 };
 const ALL_STORIES = [
+  {
+    id: "teeny", date: "2027-02-07",
+    title: "Oscar and the Teeny Tiny Dog",
+    blurb: "There’s a new dog in the house… and she wants EVERYTHING!",
+    hidden: { page: 5, dino: "little Corythosaurus", key: "corythosaurus", box: [58, 27, 18, 22] },
+    pages: [
+      { img: "img/teeny1.jpg", text: "This is Oscar. Oscar is BIG. And this is Peanut. Peanut is teeny, tiny, weeny. <b>Sniff, sniff. Boop!</b> <b>“Hello,”</b> said Peanut. <b>“I live here now.”</b>" },
+      { img: "img/teeny2.jpg", text: "Oscar had a lovely big bed. <b>“Thank you,”</b> said Peanut. <b>“I'll take it.”</b> <b>“But… that's MY bed,”</b> said Oscar." },
+      { img: "img/teeny3.jpg", text: "Oscar had a lovely red ball. <b>“Thank ooh,”</b> said Peanut, with her mouth full. <b>“But… that's MY ball,”</b> said Oscar." },
+      { img: "img/teeny4.jpg", text: "Oscar had a lovely big dinner. Peanut climbed right IN it! <b>Munch, munch, munch!</b> <b>“But… but… that's my DINNER!”</b>" },
+      { img: "img/teeny5.jpg", text: "Oscar was not happy. He turned his back on everybody. <b>“Hmph,”</b> said Oscar. <b>“Is he cross?”</b> whispered Peanut. <b>“He's just got the grumps,”</b> whispered Steggie." },
+      { img: "img/teeny6.jpg", text: "So Peanut went to cheer him up. She climbed up on his head. <b>“I can see EVERYTHING from up here!”</b> <b>“Get. Off. My. Head,”</b> said Oscar." },
+      { img: "img/teeny7.jpg", text: "But that night, Oscar was all warm and scruffy, and Peanut was all little and sleepy. <b>Snore… snore… snore.</b> <b>“I don't like her,”</b> said Oscar, very quietly. <b>“I'm just keeping her warm.”</b>" },
+      { img: "img/teeny8.jpg", text: "In the morning, Peanut went off to work with Daddy. <b>“Bye, Oscar!”</b> <b>“Good,”</b> said Oscar. <b>“Now I've got my bed back. And my ball. And my dinner.”</b>" },
+      { img: "img/teeny9.jpg", text: "But the bed was too big. The ball was too quiet. And nobody was standing on his head. <b>“Oscar,”</b> said Steggie, <b>“do you MISS her?”</b> <b>“…No,”</b> said Oscar. Sniff." },
+      { img: "img/teeny10.jpg", text: "Then the door opened. Pitter, patter, pitter, patter! <b>“PEANUT! PEANUT! PEANUT'S HOME!”</b> Oscar jumped so high, the whole house shook!" },
+      { img: "img/teeny11.jpg", text: "And do you know what Oscar did? He got his best red ball, and he pushed it over to her. <b>“You can have it,”</b> he said. <b>“If you want. I don't mind.”</b>" },
+      { img: "img/teeny12.jpg", text: "And he let her have the big bed, too. <b>“But where will YOU sleep, Oscar?”</b> <b>“I'm fine,”</b> said Oscar. <b>“I'm very… oof… comfy.”</b> 🐾" }
+    ]
+  },
+  {
+    id: "work", date: "2027-02-06",
+    title: "Peanut Goes to Work",
+    blurb: "She’s very small. But she has a VERY big job!",
+    hidden: { page: 6, dino: "little Triceratops", key: "triceratops", box: [86, 57, 14, 10] },
+    pages: [
+      { img: "img/work1.jpg", text: "This is <b>Peanut.</b> She's very, very little. And every day, she goes to work with Daddy! <b>“Today you can come too,”</b> she told Steggie. <b>“But you have to do what I say. I'm the BOSS.”</b>" },
+      { img: "img/work2.jpg", text: "Daddy builds HOUSES! First, hard hats on. <b>“Where's the house?”</b> said Steggie. <b>“You're standing on it,”</b> said Peanut. First comes the <b>FLOOR.</b> It has to be flat, flat, flat!" },
+      { img: "img/work3.jpg", text: "Next, Daddy measured the wood. <b>“Hold thith,”</b> said Peanut, with the tape in her teeth. Measure it two times, and cut it one time. That's the rule!" },
+      { img: "img/work4.jpg", text: "Then up went the <b>FRAME!</b> Steggie looked at it for a long time. <b>“It's a house SKELETON!”</b> she said. <b>“It looks just like ME!”</b>" },
+      { img: "img/work5.jpg", text: "<b>BANG! BANG! BANG!</b> went Daddy's hammer. <b>“Nail, please,”</b> said Daddy. Steggie had one ready. <b>“Mmmf!”</b> said Steggie. That means “here you go!”" },
+      { img: "img/work6.jpg", text: "On went the <b>ROOF!</b> Now the rain can't get in. <b>“Good work, everybody,”</b> said Peanut. Peanut hadn't really done very much." },
+      { img: "img/work8.jpg", text: "Lunch time! Daddy opened up his lunch box. Daddy looked in his lunch box. <b>“Hey! Where's my SANDWICH?”</b>" },
+      { img: "img/work9.jpg", text: "<b>“I didn't see anything,”</b> said Peanut. Um, Peanut? You've got lettuce on your head." },
+      { img: "img/work10.jpg", text: "But Daddy wasn't cross. He'd been busy with the leftover wood. And do you know what he made? A teeny tiny house, just for PEANUT! <b>“It's got a red ROOF!”</b>" },
+      { img: "img/work7.jpg", text: "Then on went the <b>WALLS,</b> and the windows, and a big red door. <b>FINISHED!</b> Floor, frame, roof, walls! <b>“We built a HOUSE!”</b> said Steggie. Daddy helped a bit too." },
+      { img: "img/work11.jpg", text: "They took the teeny house home. But when they turned around, somebody was already in it. <b>“Oscar!”</b> said Peanut. <b>“That's MY house!”</b> <b>“It's lovely,”</b> said Oscar. <b>“Bit tight.”</b>" },
+      { img: "img/work12.jpg", text: "<b>“Come out, Oscar.”</b> <b>“I can't,”</b> said Oscar. <b>“I think I live here now.”</b> And off he went, house and all! 🏠" }
+    ]
+  },
   {
     id: "stevebday", date: "2027-02-05", special: true,
     title: "Happy Birthday, Steve!",
@@ -228,6 +269,46 @@ const ALL_STORIES = [
       { img: "img/stevebday10.jpg", text: "So Steggie came out, one teeny step at a time. And… <b>boop!</b> <b>“Happy birthday, Steve!”</b> <b>“Thanks, DINO GIRL!”</b> said Steve." },
       { img: "img/stevebday11.jpg", text: "Then somebody else came over for a fist-bump too. And who do you think THAT was? <b>“There he is!”</b> said Steve. <b>“It's DINO BOY!”</b> Three, two, one… <b>BOOM!</b>" },
       { img: "img/stevebday12b.jpg", text: "Then it was time for cake! Steggie had made Steve a special birthday hat. It was the tallest hat in the whole world. <b>“Mind the door, Ste—”</b> <b>BONK!</b> 🎂" }
+    ]
+  },
+  {
+    id: "canada", date: "2027-02-01",
+    title: "Steggie Goes to Canada",
+    blurb: "Chomp, chomp, chomp! Who’s eating that TREE?",
+    hidden: { page: 6, dino: "little Mosasaurus", key: "mosasaurus", box: [72, 42, 21, 12] },
+    pages: [
+      { img: "img/canada1.jpg", text: "<b>“Ready, globe?”</b> said Steggie. She gave it a great big push. Round and round and round. <b>“Take me somewhere with PANCAKES!”</b>" },
+      { img: "img/canada2.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! It was a very, very long way. <b>“Are we there yet? Are we there yet? Are we there YET?”</b>" },
+      { img: "img/canada3.jpg", place: PLACES.canada, text: "<b>Thump!</b> She was in <b>CANADA!</b> There were snowy mountains, and pointy trees, and the bluest water she had ever seen. Good thing she packed her beanie!" },
+      { img: "img/canada4.jpg", text: "Then she saw some legs. Very LONG legs. It was a <b>MOOSE!</b> <b>“Nice hat,”</b> said the moose. <b>“Nice… um… branches,”</b> said Steggie. They're called antlers, Steggie." },
+      { img: "img/canada5.jpg", text: "And there WERE pancakes! With maple syrup all over the top. Do you know where maple syrup comes from? It comes from inside a TREE! <b>Sluuuuurp!</b>" },
+      { img: "img/canada6.jpg", text: "<b>Chomp, chomp, chomp!</b> What was that noise? It was a <b>BEAVER!</b> He was chewing right through a tree with his big orange teeth. <b>“Are you eating that for LUNCH?”</b>" },
+      { img: "img/canada7.jpg", text: "<b>“No, silly. I'm BUILDING something,”</b> said the beaver. <b>“Hop on!”</b> Beavers are super swimmers. <b>“Faster!”</b> yelled Steggie. <b>“FASTER!”</b>" },
+      { img: "img/canada8.jpg", text: "And look what he built! A <b>DAM!</b> It's a great big wall of sticks and mud. It stops the water, so he has his very own pond to live in. <b>“You did that with your TEETH?!”</b>" },
+      { img: "img/canada9.jpg", text: "<b>“What's your flat tail for?”</b> asked Steggie. <b>“When there's danger, I slap it on the water,”</b> said the beaver. <b>“SLAP! That tells everybody to look out!”</b> <b>“Mine's just pointy,”</b> said Steggie." },
+      { img: "img/canada10.jpg", text: "That night, the sky turned green. And pink! And it DANCED! They're called the <b>Northern Lights.</b> For once, Steggie didn't say anything at all." },
+      { img: "img/canada11.jpg", text: "When she got home, she told Bella all about it. <b>“You get a stick,”</b> said Steggie, <b>“and then you get ANOTHER stick…”</b> Bella was listening very, very carefully. Uh-oh." },
+      { img: "img/canada12.jpg", text: "<b>“LOOK!”</b> said Bella. <b>“I'm a BEAVER!”</b> Oh, Bella. That's a very good dam. But that's Grownup Hanna's other gumboot. 🦫" }
+    ]
+  },
+  {
+    id: "grumps", date: "2027-01-31",
+    title: "Steggie Gets the Grumps",
+    blurb: "Uh-oh. Somebody is very, VERY cross…",
+    hidden: { page: 6, dino: "little Diplodocus", key: "diplodocus", box: [4, 53, 16, 19] },
+    pages: [
+      { img: "img/grumps1.jpg", text: "Steggie was building something. One biscuit… and another biscuit… and another biscuit… Shhhh. She needed to be very, VERY careful." },
+      { img: "img/grumps2.jpg", text: "<b>“TA-DAAA! It's the TALLEST biscuit tower in the whole WORLD!”</b> Steggie had never been so proud of anything in her life." },
+      { img: "img/grumps3.jpg", text: "Then along came the cockatoo. <b>“Hello, everybody! What's that y—”</b> <b>CRASH! CRUNCH! SPLAT!</b>" },
+      { img: "img/grumps4.jpg", text: "Oh no. All that work. All those biscuits. Steggie's tummy went tight. Her face went hot. <b>“Grrrrrrr…”</b>" },
+      { img: "img/grumps5.jpg", text: "<b>“I am SO CROSS! STOMP! STOMP! STOMP!”</b> Steggie had the <b>GRUMPS.</b> Everybody gets the grumps sometimes. Even dinosaurs. Even grown-ups!" },
+      { img: "img/grumps6.jpg", text: "She went and sat all by herself. <b>“I'm not talking to ANYBODY,”</b> said Steggie. <b>“Not ever, ever, EVER.”</b>" },
+      { img: "img/grumps7.jpg", text: "Bella came and lay down beside her. She didn't say anything. She just stayed. That helped a little bit." },
+      { img: "img/grumps8.jpg", text: "Then Bella showed her a trick. First, <b>smell the flower.</b> Breathe in, nice and slow… <b>sniiiiiiiff.</b> Can you do it too?" },
+      { img: "img/grumps9.jpg", text: "Now, <b>blow the feather.</b> Breathe out, nice and slow… <b>whoooooooo.</b> Do it again. Smell the flower… blow the feather. The grumps got smaller, and smaller, and smaller." },
+      { img: "img/grumps10.jpg", text: "<b>“I'm very sorry,”</b> said the cockatoo. <b>“I need to look where I'm landing.”</b> He gave her a biscuit. <b>“That's okay,”</b> said Steggie. <b>“Do you want to help me build a new one?”</b>" },
+      { img: "img/grumps11.jpg", text: "So they ALL built it. And it was even TALLER than the first one! <b>“Nobody move,”</b> whispered Steggie. <b>“Nobody even BREATHE.”</b>" },
+      { img: "img/grumps12.jpg", text: "<b>“Ah… ahh… AHHH-CHOOO!”</b> went Bella. <b>CRASH!</b> Uh-oh. Now BELLA has got the grumps. <b>“Smell the flower, Bella,”</b> said Steggie. <b>“Grrrrrrr,”</b> said Bella. 🌸" }
     ]
   },
   {
