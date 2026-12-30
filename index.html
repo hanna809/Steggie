@@ -154,6 +154,29 @@
   .nd{font:700 16px 'Fredoka',sans-serif;color:#b0216a!important}
   .ff{font:600 17px 'Fredoka',sans-serif;color:#2f7d4f!important;background:#e7f3ea;border-radius:12px;padding:8px 10px}
   .mbox{max-height:92vh;overflow:auto}
+  /* Levels: 1 caught, 2 awake, 3 gold */
+  .dcard.l2 .dart img,.dcard.l3 .dart img{animation:breathe 2.6s ease-in-out infinite!important;transform-origin:50% 90%}
+  @keyframes breathe{0%,100%{transform:none}50%{transform:scale(1.05,.97) rotate(-2deg)}}
+  .dcard.stomp .dart img{animation:stomp .9s ease!important}
+  @keyframes stomp{0%{transform:none}15%{transform:translateY(-14%) rotate(-8deg)}30%{transform:translateY(0) scale(1.12,.88)}45%{transform:translateY(-14%) rotate(8deg)}60%{transform:translateY(0) scale(1.12,.88)}78%{transform:scale(1.18)}100%{transform:none}}
+  .dcard.stomp{animation:shake .9s ease}
+  @keyframes shake{20%,50%{transform:translateX(-4px) rotate(-1.5deg)}35%,65%{transform:translateX(4px) rotate(1.5deg)}}
+  .dcard.l3{background:linear-gradient(115deg,#b57a00 0%,#ffd84d 22%,#fffbe0 36%,#f5b800 50%,#ffe88a 66%,#fffbe0 78%,#b57a00 100%)!important;background-size:260% 260%!important;animation:holo 3.6s ease-in-out infinite;box-shadow:0 4px 0 #8a5a00,0 0 0 2px #fff3b0,0 0 20px rgba(255,200,40,.95)!important;color:#5a3600}
+  .dcard.l3.stomp{animation:shake .9s ease}
+  .dcard.l3 .dname,.dcard.l3 .drare{text-shadow:none}
+  .dcard.l3 .dstars{color:#8a4b00;text-shadow:none}
+  .dcard .dart{position:relative}
+  .dcard .baby{position:absolute;right:2%;bottom:2%;width:42%!important;height:42%!important}
+  .dcard .lv{position:absolute;top:-9px;left:-7px;font-size:19px;line-height:1;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+  .mcard.tap{cursor:pointer}
+  .roar{border:0;border-radius:16px;margin-top:14px;padding:12px 22px;font:700 21px 'Fredoka',sans-serif;color:#fff;background:#e0559a;box-shadow:0 4px 0 #a8326b;cursor:pointer}
+  .roar:active{transform:translateY(2px);box-shadow:0 2px 0 #a8326b}
+  .secret{background:#f4eafc;border:2px dashed #b98fdc;border-radius:16px;padding:10px 12px;margin:12px 0 6px}
+  .secret b{color:#b0216a}
+  .mbox .secret p{color:#4a2a63;margin:4px 0}
+  .steves{font-size:20px;line-height:1.25;letter-spacing:-1px;word-break:break-all}
+  .nextlv{font:600 17px 'Fredoka',sans-serif;color:#7a4b00!important;background:#fff3cf;border-radius:12px;padding:8px 10px}
+  @media (prefers-reduced-motion: reduce){.dcard,.dcard *,.mcard{animation:none!important}}
 </style>
 </head>
 <body>
@@ -272,7 +295,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "shop", date: "2027-02-04",
+    id: "shop", date: "2027-01-26",
     title: "Steggie's Shop",
     blurb: "One apple, two bananas… and one very hungry cow!",
     hidden: { page: 5, dino: "little Iguanodon", key: "iguanodon", box: [90, 72, 10, 14] },
@@ -312,7 +335,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "seesaw", date: "2027-02-02",
+    id: "seesaw", date: "2027-01-28",
     title: "The Great Big Seesaw",
     blurb: "Up! Down! Up! Down! Uh-oh… here comes the COW!",
     hidden: { page: 4, dino: "little Muttaburrasaurus", key: "muttaburrasaurus", box: [48, 33, 22, 15] },
@@ -393,7 +416,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "canada", date: "2027-02-01",
+    id: "canada", date: "2027-02-02",
     title: "Steggie Goes to Canada",
     blurb: "Chomp, chomp, chomp! Who’s eating that TREE?",
     hidden: { page: 6, dino: "little Mosasaurus", key: "mosasaurus", box: [72, 42, 21, 12] },
@@ -413,7 +436,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "grumps", date: "2027-01-31",
+    id: "grumps", date: "2027-01-19",
     title: "Steggie Gets the Grumps",
     blurb: "Uh-oh. Somebody is very, VERY cross…",
     hidden: { page: 6, dino: "little Diplodocus", key: "diplodocus", box: [4, 53, 16, 19] },
@@ -433,7 +456,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "band", date: "2027-01-30",
+    id: "band", date: "2027-01-15",
     title: "Steggie's Very Loud Band",
     blurb: "One, two, three, four… BANG!",
     hidden: { page: 6, dino: "little Parasaurolophus", key: "parasaurolophus", box: [0, 48, 15, 14] },
@@ -453,7 +476,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "slide", date: "2027-01-29",
+    id: "slide", date: "2027-01-30",
     title: "Shelby's Giant Slippery Slide",
     blurb: "It’s SO hot! Shelby has a very good idea…",
     hidden: { page: 4, dino: "little Pachycephalosaurus", key: "pachycephalosaurus", box: [63, 34, 13, 11] },
@@ -473,7 +496,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "magnet", date: "2027-01-28",
+    id: "magnet", date: "2027-01-23",
     title: "Steggie's Super Sticky Magnet",
     blurb: "It sticks! It sticks! Uh-oh… it REALLY sticks!",
     hidden: { page: 5, dino: "little Protoceratops", key: "protoceratops", box: [69, 37, 11, 18] },
@@ -493,7 +516,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "peru", date: "2027-01-27",
+    id: "peru", date: "2027-01-10",
     title: "Steggie Goes to Peru",
     blurb: "Uh-oh. That llama looks grumpy…",
     hidden: { page: 6, dino: "little Pteranodon", key: "pteranodon", box: [28, 26, 14, 28] },
@@ -513,7 +536,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "doctor", date: "2027-01-26",
+    id: "doctor", date: "2027-01-08",
     title: "Doctor Steggie",
     blurb: "Who’s next, please? The doctor is IN!",
     hidden: { page: 8, dino: "little Ankylosaurus", key: "ankylosaurus", box: [1, 43, 18, 20] },
@@ -533,7 +556,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "bees", date: "2027-01-25",
+    id: "bees", date: "2027-02-01",
     title: "Steggie and the Busy Bees",
     blurb: "Buzz, buzz! Somebody thinks Steggie is a FLOWER!",
     hidden: { page: 5, dino: "little Dimorphodon", key: "dimorphodon", box: [68, 27, 25, 23] },
@@ -553,7 +576,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "chick", date: "2027-01-24",
+    id: "chick", date: "2027-01-05",
     title: "The Chick Who Copied Steggie",
     blurb: "Can YOU copy Steggie too?",
     hidden: { page: 7, dino: "little Oviraptor", key: "oviraptor", box: [47, 18, 20, 30] },
@@ -573,7 +596,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "italy", date: "2027-01-23",
+    id: "italy", date: "2027-01-21",
     title: "Steggie Goes to Italy",
     blurb: "Uh-oh. Did Steggie break that tower?!",
     hidden: { page: 6, dino: "little Allosaurus", key: "allosaurus", box: [55, 26, 15, 20] },
@@ -593,7 +616,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "fallentree", date: "2027-01-22",
+    id: "fallentree", date: "2027-02-04",
     title: "Shelby and the Fallen Tree",
     blurb: "Shelby’s chainsaw is BACK! Safety first, Steggie!",
     hidden: { page: 4, dino: "little Australovenator", key: "australovenator", box: [6, 48, 27, 18] },
@@ -613,7 +636,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "box", date: "2027-01-21",
+    id: "box", date: "2027-01-29",
     title: "What's in the Box?",
     blurb: "Put your hand in the hole… if you’re BRAVE!",
     hidden: { page: 7, dino: "little Giganotosaurus", key: "giganotosaurus", box: [77, 16, 14, 16] },
@@ -633,7 +656,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "wings", date: "2027-01-20",
+    id: "wings", date: "2027-01-02",
     title: "Steggie Wants Wings",
     blurb: "Something very teeny is about to turn into something AMAZING!",
     hidden: { page: 5, dino: "little Compsognathus", key: "compsognathus", box: [43, 36, 21, 19] },
@@ -653,7 +676,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "scotland", date: "2027-01-19",
+    id: "scotland", date: "2027-01-06",
     title: "Steggie Goes to Scotland",
     blurb: "There’s something BIG in the water…",
     hidden: { page: 4, dino: "little Velociraptor", key: "velociraptor", box: [59, 59, 24, 15] },
@@ -673,7 +696,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "ute", date: "2027-01-18",
+    id: "ute", date: "2027-01-24",
     title: "Shelby and the Muddy Ute",
     blurb: "Vroom, vroom, SPLAT! Uh-oh…",
     hidden: { page: 5, dino: "little Carnotaurus", key: "carnotaurus", box: [77, 31, 23, 21] },
@@ -693,7 +716,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "denmark", date: "2027-01-17",
+    id: "denmark", date: "2027-01-13",
     title: "Steggie Goes to Denmark",
     blurb: "All aboard! Steggie wants to be a VIKING!",
     hidden: { page: 6, dino: "little Brachiosaurus", key: "brachiosaurus", box: [45, 30, 20, 26] },
@@ -713,7 +736,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "sun", date: "2027-01-16",
+    id: "sun", date: "2027-01-31",
     title: "Where Does the Sun Go?",
     blurb: "The sun is GONE! Who took it?",
     hidden: { page: 5, dino: "little Gallimimus", key: "gallimimus", box: [0, 21, 22, 17] },
@@ -733,7 +756,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "kenya", date: "2027-01-15",
+    id: "kenya", date: "2027-01-17",
     title: "Steggie Goes to Kenya",
     blurb: "Who has a PURPLE tongue? You’ll never guess!",
     hidden: { page: 5, dino: "little Triceratops", key: "triceratops", box: [72, 79, 25, 19] },
@@ -753,7 +776,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "float", date: "2027-01-14",
+    id: "float", date: "2027-01-12",
     title: "Sink or Float?",
     blurb: "Plop! Will it sink… or will it float?",
     hidden: { page: 7, dino: "little Plesiosaurus", key: "plesiosaurus", box: [64, 59, 22, 23] },
@@ -773,7 +796,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "japan", date: "2027-01-13",
+    id: "japan", date: "2027-01-25",
     title: "Steggie Goes to Japan",
     blurb: "Brrrr! Who is having a bath in the SNOW?",
     hidden: { page: 6, dino: "little Microraptor", key: "microraptor", box: [64, 26, 36, 24] },
@@ -793,7 +816,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "colours", date: "2027-01-12",
+    id: "colours", date: "2027-01-27",
     title: "Steggie's Colour Mix-Up",
     blurb: "Red and yellow make… what? Let’s find out!",
     hidden: { page: 4, dino: "little Apatosaurus", key: "apatosaurus", box: [56, 15, 14, 29] },
@@ -813,7 +836,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "digger", date: "2027-01-11",
+    id: "digger", date: "2027-01-18",
     title: "Shelby and the Big Digger",
     blurb: "They found a REAL dinosaur bone! …Didn’t they?",
     hidden: { page: 8, dino: "little Therizinosaurus", key: "therizinosaurus", box: [52, 8, 26, 29] },
@@ -833,7 +856,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "hiccups", date: "2027-01-10",
+    id: "hiccups", date: "2027-01-22",
     title: "Steggie Gets the Hiccups",
     blurb: "HIC! Oh no. HIC! Make it stop!",
     hidden: { page: 7, dino: "little Diamantinasaurus", key: "diamantinasaurus", box: [70, 46, 16, 21] },
@@ -853,7 +876,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "camping", date: "2027-01-09",
+    id: "camping", date: "2027-01-16",
     title: "Steggie Goes Camping",
     blurb: "What is that spooky shadow on the tent?",
     hidden: { page: 4, dino: "little Diplodocus", key: "diplodocus", box: [47, 21, 13, 19] },
@@ -873,7 +896,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "melon", date: "2027-01-08",
+    id: "melon", date: "2027-01-09",
     title: "The Runaway Watermelon",
     blurb: "Look out! There’s a watermelon coming… and it is NOT stopping!",
     hidden: { page: 5, dino: "little Styracosaurus", key: "styracosaurus", box: [64, 29, 23, 21] },
@@ -913,7 +936,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "sheep", date: "2027-01-06",
+    id: "sheep", date: "2027-01-11",
     title: "Shelby and the Sneaky Sheep",
     blurb: "The sheep are out! Shelby and Steggie jump on the dirt bike… VROOOM!",
     hidden: { page: 7, dino: "little Minmi", key: "minmi", box: [64, 63, 34, 27] },
@@ -933,7 +956,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "magic", date: "2027-01-05",
+    id: "magic", date: "2027-01-14",
     title: "Steggie's Magic Show",
     blurb: "Abracadabra! What will pop out of Steggie's magic hat?",
     hidden: { page: 8, dino: "little Corythosaurus", key: "corythosaurus", box: [74, 33, 13, 25] },
@@ -974,7 +997,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "super", date: "2027-01-03",
+    id: "super", date: "2027-01-20",
     title: "Super Steggie",
     blurb: "Who needs help? SUPER STEGGIE is on her way!",
     hidden: { page: 4, dino: "little Protoceratops", key: "protoceratops", box: [79, 47, 21, 21] },
@@ -994,7 +1017,7 @@ const ALL_STORIES = [
     ]
   },
   {
-    id: "penguin", date: "2027-01-02",
+    id: "penguin", date: "2027-01-03",
     title: "The Penguin Who Came to Stay",
     blurb: "There's a penguin on the farm… and he is much too HOT!",
     hidden: { page: 5, dino: "little Leaellynasaura", key: "leaellynasaura", box: [46, 15, 21, 27] },
@@ -2125,14 +2148,64 @@ const FACTS = {allosaurus:["10-12 m long","m"],ankylosaurus:["6-10 m long","p"],
 const FUN = {"allosaurus": ["It lived millions of years BEFORE T-Rex!", "It had little horn bumps above its eyes.", "Its name means 'different lizard'."], "ankylosaurus": ["It was built like a tank, covered in bony armour.", "It swung its tail club to bonk away hungry meat-eaters.", "Even its eyelids had armour!"], "apatosaurus": ["Lots of people used to call it Brontosaurus.", "Its neck was WAY longer than a giraffe's.", "It munched plants all day to fill its giant tummy."], "argentinosaurus": ["One of the BIGGEST animals that ever walked on land!", "It was as long as 3 school buses.", "It was found in Argentina. That's how it got its name!"], "brachiosaurus": ["Its front legs were longer than its back legs, like a giraffe.", "It could reach leaves as high as a 4-storey building.", "Its name means 'arm lizard'."], "compsognathus": ["One of the smallest dinosaurs, about as big as a chicken!", "It was a super speedy little hunter.", "It snapped up lizards and bugs."], "dilophosaurus": ["It had two crests on its head, like a fancy hat.", "Its name means 'two-crested lizard'.", "It was one of the biggest hunters of its time."], "dimorphodon": ["It's not a dinosaur. It's a flying reptile called a pterosaur!", "It had a HUGE head for its little body.", "It had two kinds of teeth. That's what its name means."], "gallimimus": ["It ran super fast, like an ostrich.", "Its name means 'chicken mimic'.", "It had a beak with no teeth."], "giganotosaurus": ["It might have been even bigger than T-Rex!", "Its name means 'giant southern lizard'.", "It lived in South America."], "iguanodon": ["It had a big spiky thumb!", "Its teeth looked like a giant iguana's teeth.", "It was one of the very first dinosaurs ever discovered."], "kronosaurus": ["It's not a dinosaur. It's a giant sea reptile!", "It swam in the sea right here in Australia!", "It had a huge head full of big teeth."], "mosasaurus": ["It's not a dinosaur. It's a giant sea lizard!", "It swam with flippers and a shark-like tail.", "It gulped down fish, turtles and even sharks."], "pachycephalosaurus": ["It had a super thick, bony dome on its head.", "Its name means 'thick-headed lizard'.", "It had little knobbly spikes around its head."], "parasaurolophus": ["Its long head crest worked like a trumpet to make honking sounds!", "It could walk on 2 legs or 4 legs.", "It munched on plants."], "pentaceratops": ["Its name means 'five-horned face'.", "It had one of the biggest heads of any land animal ever!", "It's a cousin of Triceratops."], "plesiosaurus": ["It's not a dinosaur. It's a sea reptile with a long neck!", "It swam with four flippers, like a turtle flying underwater.", "It snapped up fish."], "pteranodon": ["It's not a dinosaur. It's a flying reptile!", "It had no teeth. Its name means 'wing without teeth'.", "Its wings were wider than a car is long!"], "pterodactyl": ["It's not a dinosaur. It's a flying reptile called a pterosaur!", "It was only about as big as a seagull.", "It ate fish and bugs."], "rhamphorhynchus": ["It's not a dinosaur. It's a flying reptile!", "It had a long tail with a diamond shape on the end.", "It snatched fish out of the water with its pointy teeth."], "spinosaurus": ["It had a giant sail on its back.", "It loved swimming and catching fish.", "It was even longer than T-Rex!"], "stegosaurus": ["It's Steggie's real-life cousin!", "It had big plates on its back and 4 spikes on its tail.", "Its brain was only about the size of a lemon."], "styracosaurus": ["It had one giant horn on its nose, like a rhino!", "It had long spikes all around its frill.", "Its name means 'spiked lizard'."], "triceratops": ["It had three horns and a big bony frill.", "Its name means 'three-horned face'.", "It had a beak like a parrot for munching plants."], "tyrannosaurus": ["It had one of the strongest bites of any animal EVER.", "Its arms were tiny, but still strong!", "Its name means 'tyrant lizard king'."], "velociraptor": ["It was only about as big as a turkey!", "It had feathers, like a bird.", "It had a big curved claw on each foot."], "muttaburrasaurus": ["It was found near a town called Muttaburra in Queensland!", "Its big nose bump might have helped it make loud honks.", "It munched on tough plants."], "australovenator": ["Its name means 'southern hunter'.", "It was found in Queensland, Australia!", "It was slim and super speedy."], "diamantinasaurus": ["It was found near the Diamantina River in Queensland.", "It's one of Australia's biggest dinosaurs!", "It had a long neck for reaching plants."], "minmi": ["One of the smallest armoured dinosaurs!", "It was found in Queensland, Australia!", "Even its tummy had little armour bumps."], "leaellynasaura": ["It was found in VICTORIA, at a place called Dinosaur Cove!", "Its tail was about 3 times longer than its body!", "It was named after a little girl called Leaellyn."], "carnotaurus": ["Its name means 'meat-eating bull'.", "It had two horns, like a bull!", "Its arms were even tinier than T-Rex's!"], "therizinosaurus": ["It had some of the longest claws of any animal EVER, as long as a baseball bat!", "Even with giant claws, it ate plants!", "It was covered in fluffy feathers."], "baryonyx": ["Its name means 'heavy claw'.", "It loved catching fish.", "It had a snout like a crocodile."], "oviraptor": ["Its name means 'egg thief', but it was really looking after its OWN eggs!", "It had a beak with no teeth.", "It was covered in feathers, like a bird."], "microraptor": ["It had FOUR wings!", "It was about as big as a crow.", "Its shiny black feathers sparkled blue."], "quetzalcoatlus": ["It's not a dinosaur. It's a flying reptile!", "One of the biggest flying animals EVER.", "Standing up, it was as tall as a giraffe!"], "ichthyosaurus": ["It's not a dinosaur. It's a sea reptile!", "It looked a lot like a dolphin.", "It had big eyes for seeing deep underwater."], "diplodocus": ["One of the longest dinosaurs ever!", "It might have cracked its tail like a whip.", "Its peg-like teeth were perfect for stripping leaves."], "protoceratops": ["It was about as big as a sheep.", "It's a little cousin of Triceratops.", "Lots of its eggs and babies have been found!"], "corythosaurus": ["Its crest looked like a helmet!", "Its name means 'helmet lizard'.", "Its crest might have made loud honking sounds."], "kentrosaurus": ["It's a smaller cousin of Stegosaurus, and Steggie!", "Its name means 'spiky lizard'.", "It had long spikes on its shoulders and tail."]};
 const NOTDINO = ["dimorphodon", "kronosaurus", "mosasaurus", "plesiosaurus", "pteranodon", "pterodactyl", "rhamphorhynchus", "quetzalcoatlus", "ichthyosaurus"];
 const STARS = {common:"★", rare:"★★", epic:"★★★"};
+// ===== Levels =====
+// Common + rare: 1 catch = in the deck, 2 = wakes up (roars + secret facts), 3 = gold card (and a baby).
+// Epics are so hard to find that they wake up on the 1st catch and go gold on the 2nd.
+const level = (k, n) => n < 1 ? 0 : rarity(k) === 'epic' ? (n > 1 ? 3 : 2) : Math.min(n, 3);
+// Babies: add a dino's key here once its picture is saved as sticker/baby/<key>.webp
+const BABIES = [];
+// Top secret: [how many Steves long (Steve is about 2 m), a bonus fact]
+const SECRET = {"allosaurus": [5, "The most famous one has a nickname. It's called Big Al!"], "ankylosaurus": [4, "Its tail club was strong enough to break bones!"], "apatosaurus": [12, "Its name means 'tricky lizard'."], "argentinosaurus": [16, "Just ONE of its back bones was taller than a kid!"], "brachiosaurus": [13, "It was heavier than 5 elephants!"], "compsognathus": [0, "One was found with a whole lizard in its tummy!"], "dilophosaurus": [4, "In a famous movie, it spits. The real one didn't!"], "dimorphodon": [0, "On the ground, it folded up its wings and walked on all fours."], "gallimimus": [3, "Its eyes were on the sides of its head, so it could see nearly all the way around!"], "giganotosaurus": [6, "A man found its bones while he was out driving his dune buggy!"], "iguanodon": [5, "When people first found its thumb spike, they stuck it on its NOSE by mistake!"], "kronosaurus": [5, "It's named after a giant from very old Greek stories."], "mosasaurus": [8, "It had extra teeth on the ROOF of its mouth!"], "pachycephalosaurus": [2, "The bone on top of its head was nearly as thick as a ruler is long!"], "parasaurolophus": [5, "Its head crest could grow as long as a cricket bat!"], "pentaceratops": [3, "Two of its five horns aren't really horns. They're just pointy cheeks!"], "plesiosaurus": [8, "The first whole one was found by a lady called Mary Anning, a famous fossil hunter."], "pteranodon": [1, "The boys had big fancy crests. The girls had little ones."], "pterodactyl": [0, "It was the first flying reptile that anybody ever discovered!"], "rhamphorhynchus": [0, "Its name means 'beak snout'."], "spinosaurus": [7, "Its sail was as tall as a grown-up!"], "stegosaurus": [5, "The spiky bit of its tail is called a THAGOMIZER. A cartoon made that word up!"], "styracosaurus": [3, "Its nose horn could be nearly as long as two rulers!"], "triceratops": [5, "It could have as many as 800 teeth!"], "tyrannosaurus": [6, "Its teeth were as big as BANANAS!"], "velociraptor": [1, "One was found still having a fight with a Protoceratops!"], "muttaburrasaurus": [4, "It was found by a farmer!"], "australovenator": [3, "The first one ever found has a nickname. It's called Banjo!"], "diamantinasaurus": [8, "The first one ever found has a nickname. It's called Matilda!"], "minmi": [2, "It has one of the shortest names of any dinosaur. Just 5 letters!"], "leaellynasaura": [1, "Its big eyes might have helped it see in the long, dark winters."], "carnotaurus": [4, "We know what its skin was like: bumpy, with lots of little scales!"], "therizinosaurus": [5, "When people first found its claws, they thought they came from a giant TURTLE!"], "baryonyx": [5, "Its big claw was as long as a ruler!"], "oviraptor": [1, "One of its cousins was found still sitting on her nest."], "microraptor": [0, "It could glide from tree to tree, just like a sugar glider!"], "quetzalcoatlus": [5, "It's named after a feathered snake from very old stories in Mexico."], "ichthyosaurus": [1, "Mary Anning was only about 12 when she and her brother found a famous one!"], "diplodocus": [13, "Its tail had about 80 bones in it!"], "protoceratops": [1, "Its frill got bigger and bigger as it grew up."], "corythosaurus": [5, "The babies didn't have a helmet. It grew as they got older!"], "kentrosaurus": [2, "It was found in Africa."]};
+const toGo = (k, n) => {
+  const l = level(k, n), name = DINOS[k];
+  return l === 1 ? `😴 Find ${esc(name)} 1 more time and it will WAKE UP!` : l === 2 ? `👑 Find ${esc(name)} 1 more time and it will turn GOLD!` : '';
+};
+function secretHTML(k){
+  const [n, fact] = SECRET[k] || [0, ''], what = k === 'quetzalcoatlus' ? 'wide' : 'long';
+  const st = n < 1 ? 'Not even ONE Steve long!' : `About ${n} ${n === 1 ? 'Steve' : 'Steves'} ${what}!`;
+  return `<div class="secret"><b>🤫 TOP SECRET</b><p>📏 ${st}</p>${n < 1 ? '' : `<div class="steves" aria-hidden="true">${'🧍'.repeat(n)}</div>`}<p>💡 ${esc(fact)}</p></div>`;
+}
+// Roars are made by the phone itself, so there are no sound files to load.
+const SMALL = ['compsognathus','velociraptor','microraptor','oviraptor','leaellynasaura','protoceratops','gallimimus','minmi'];
+let AC = null;
+function roar(k){
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume();
+    const kind = (FACTS[k]||[])[2], t = AC.currentTime + .02;
+    // [start pitch, top pitch, end pitch, seconds, growl speed, noise]
+    const [a, b, c, d, g, nz] = kind === 'fly' ? [700, 1500, 600, .7, 38, .12] : kind === 'swim' ? [130, 330, 95, 1.5, 6, .05]
+      : SMALL.includes(k) ? [420, 900, 380, .55, 30, .12] : (FACTS[k]||[])[1] === 'm' ? [85, 170, 48, 1.4, 27, .5] : [110, 215, 80, 1.2, 17, .2];
+    const out = AC.createGain(), lp = AC.createBiquadFilter(), am = AC.createGain(), lfo = AC.createOscillator(), depth = AC.createGain();
+    lp.type = 'lowpass'; lp.frequency.value = Math.max(900, b * 5);
+    out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.4, t + d * .15); out.gain.setValueAtTime(.4, t + d * .55); out.gain.exponentialRampToValueAtTime(.0001, t + d);
+    am.gain.value = .65; depth.gain.value = .35; lfo.frequency.value = g; lfo.connect(depth).connect(am.gain); lfo.start(t); lfo.stop(t + d);
+    [1, 1.51].forEach(m => { const o = AC.createOscillator(); o.type = kind === 'swim' ? 'triangle' : 'sawtooth'; o.frequency.setValueAtTime(a * m, t); o.frequency.exponentialRampToValueAtTime(b * m, t + d * .3); o.frequency.exponentialRampToValueAtTime(c * m, t + d); o.connect(am); o.start(t); o.stop(t + d); });
+    const buf = AC.createBuffer(1, Math.ceil(AC.sampleRate * d), AC.sampleRate), ch = buf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    const ns = AC.createBufferSource(), ng = AC.createGain(); ns.buffer = buf; ng.gain.value = nz; ns.connect(ng).connect(am); ns.start(t);
+    am.connect(lp).connect(out).connect(AC.destination);
+  } catch(e){}
+}
+function wake(k){
+  const c = document.querySelector('#mbox .dcard'); if (!c) return;
+  c.classList.remove('stomp'); void c.offsetWidth; c.classList.add('stomp'); setTimeout(()=>c.classList.remove('stomp'), 950);
+  roar(k);
+}
+function hookRoar(k){ $('mbox').querySelectorAll('.roar,.mcard.tap').forEach(x=>x.onclick=()=>wake(k)); }
+function confetti(){
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){}
+  const l = document.createElement('div'); l.className = 'burst'; l.style.cssText = 'left:50vw;top:38vh;z-index:70';
+  const set = ['👑','⭐','✨','🦖','💛','🎉'];
+  for (let i = 0; i < 28; i++){ const x = document.createElement('span'), a = Math.random()*6.28, r = 90 + Math.random()*170; x.textContent = set[i % set.length]; x.style.cssText = `--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*360}deg;font-size:${20+Math.random()*18}px`; l.appendChild(x); }
+  document.body.appendChild(l); setTimeout(()=>l.remove(), 1800);
+}
 function cardHTML(k, n){
-  const f = FACTS[k] || ["",""], r = rarity(k);
+  const f = FACTS[k] || ["",""], r = rarity(k), l = level(k, n);
   const chips = [`<span>📏 ${f[0]}</span>`, `<span>${f[1]==='m' ? '🍖 Meat' : f[1]==='o' ? '🍓 Bit of everything' : '🌿 Plants'}</span>`];
   if (f[2]==='fly') chips.push('<span>🪽 Flies</span>'); if (f[2]==='swim') chips.push('<span>🌊 Swims</span>');
   if (AUSSIE.includes(k)) chips.push('<span>🦘 Aussie!</span>');
-  return `<div class="dcard ${r}" data-k="${k}"><div class="dtop"><span class="dname" style="${DINOS[k].length>13?'font-size:10px':DINOS[k].length>10?'font-size:11.5px':''}">${esc(DINOS[k])}</span><span class="dstars">${STARS[r]}</span></div>
-    <div class="dart"><img src="sticker/${k}.webp" alt="${esc(DINOS[k])}" loading="lazy"></div>
-    <div class="dchips">${chips.join('')}</div><div class="drare">${RLABEL[r]}</div>${n>1?`<span class="times">×${n}</span>`:''}</div>`;
+  return `<div class="dcard ${r} l${l}" data-k="${k}">${l>1?`<span class="lv">${l===3?'👑':'👀'}</span>`:''}<div class="dtop"><span class="dname" style="${DINOS[k].length>13?'font-size:10px':DINOS[k].length>10?'font-size:11.5px':''}">${esc(DINOS[k])}</span><span class="dstars">${STARS[r]}</span></div>
+    <div class="dart"><img src="sticker/${k}.webp" alt="${esc(DINOS[k])}" loading="lazy">${l===3 && BABIES.includes(k) ? `<img class="baby" src="sticker/baby/${k}.webp" alt="Baby ${esc(DINOS[k])}">` : ''}</div>
+    <div class="dchips">${chips.join('')}</div><div class="drare">${l===3 ? '👑 GOLD 👑' : RLABEL[r]}</div>${n>1?`<span class="times">×${n}</span>`:''}</div>`;
 }
 // Secret words are stored only as scrambled hashes.
 const CODES = {
@@ -2196,10 +2269,11 @@ function renderDeck(){
   if (!DS.kids.length){ body.innerHTML = '<p class="count">Nobody is logged in on this phone yet.</p>'; return; }
   if (!DS.kids.includes(deckKid)) deckKid = DS.kids[0];
   const got = DS.caught[deckKid] || {};
+  const awake = DKEYS.filter(k=>level(k,got[k]||0)===2).length, gold = DKEYS.filter(k=>level(k,got[k]||0)===3).length;
   const uniq = DKEYS.filter(k=>got[k]).length, total = DKEYS.reduce((n,k)=>n+(got[k]||0),0);
   const order = [...DKEYS].sort((a,b)=>({epic:0,rare:1,common:2}[rarity(a)]-{epic:0,rare:1,common:2}[rarity(b)]));
   body.innerHTML = `<div class="kids">${DS.kids.map(k=>`<button data-k="${esc(k)}" class="${k===deckKid?'on':''}">${esc(k)}</button>`).join('')}</div>
-    <p class="count">${uniq} of ${DKEYS.length} dinos found!${total>uniq ? `<br><small>${total} catches altogether</small>` : ''}</p>
+    <p class="count">${uniq} of ${DKEYS.length} dinos found!${awake||gold ? `<br><small>👀 ${awake} awake · 👑 ${gold} gold</small>` : ''}</p>
     <div class="grid">${order.map(k=> got[k]
       ? cardHTML(k, got[k])
       : `<div class="slot no ${rarity(k)}"><b>?</b>Still on the loose!<span class="rlab">${RLABEL[rarity(k)]}</span></div>`).join('')}</div>
@@ -2215,9 +2289,12 @@ $('modal').onclick = e=>{ if(e.target.id==='modal') closeModal(); };
 
 function showInfo(k){
   const c = (DS.caught[deckKid]||{})[k] || 0, f = FUN[k] || [];
-  modal(`<div class="mcard">${cardHTML(k,1)}</div>${NOTDINO.includes(k) ? '<p class="nd">🤫 Shhh! Not actually a dinosaur!</p>' : ''}
-    <ul class="facts">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <p>${esc(deckKid)} has found ${c} ${c===1?'time':'times'}.</p><button class="x">Back to deck</button>`);
+  const l = level(k, c), go = toGo(k, c);
+  modal(`<div class="mcard${l>1?' tap':''}">${cardHTML(k,c)}</div>${l>1 ? '<button class="roar">🔊 ROAR!</button>' : ''}${NOTDINO.includes(k) ? '<p class="nd">🤫 Shhh! Not actually a dinosaur!</p>' : ''}
+    <ul class="facts">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${l>1 ? secretHTML(k) : ''}
+    ${go ? `<p class="nextlv">${go}</p>` : ''}
+    <p>${esc(deckKid)} has found it ${c} ${c===1?'time':'times'}.</p><button class="x">Back to deck</button>`);
+  hookRoar(k);
 }
 function catchDino(key, sid){
   const name = DINOS[key] || 'dino', r = rarity(key);
@@ -2232,10 +2309,16 @@ function catchDino(key, sid){
     const fresh = !f.includes(sid);
     if (fresh){ f.push(sid); c[key] = (c[key]||0) + 1; saveDS(); sync(k); }
     const n = c[key] || 0;
+    const l = level(key, n), up = fresh && l > level(key, n-1), epic = r === 'epic', go = toGo(key, n);
     const head = !fresh ? `${esc(k)} already caught this one!`
-      : n === 1 ? `NEW DINO! The ${esc(name)} is in ${esc(k)}'s deck!`
+      : up && l === 3 ? `👑 GOLD! ${esc(k)}'s ${esc(name)} turned GOLD!`
+      : up && l === 2 && !epic ? `👀 It WOKE UP! ${esc(k)}'s ${esc(name)} is awake!`
+      : n === 1 ? `NEW DINO! The ${esc(name)} is in ${esc(k)}'s deck!${epic ? " And it's AWAKE!" : ''}`
       : `Another ${esc(name)}! That's ${n} for ${esc(k)}!`;
-    modal(`${img}${tag}<h3>${head}</h3>${fresh && FUN[key] ? `<p class="ff">💡 ${esc(FUN[key][Math.min(n-1, FUN[key].length-1)])}</p>` : ''}<p>${DKEYS.filter(x=>c[x]).length} of ${DKEYS.length} dinos found.</p><button class="x">Yay! 🦖</button>`);
+    const bit = !fresh ? '' : up && l === 2 && !epic ? secretHTML(key) : FUN[key] ? `<p class="ff">💡 ${esc(FUN[key][Math.min(n-1, FUN[key].length-1)])}</p>` : '';
+    modal(`<div class="mcard${l>1?' tap':''}">${cardHTML(key,n)}</div>${l>1 ? '<button class="roar">🔊 ROAR!</button>' : ''}<h3>${head}</h3>${bit}${go ? `<p class="nextlv">${go}</p>` : ''}<p>${DKEYS.filter(x=>c[x]).length} of ${DKEYS.length} dinos found.</p><button class="x">Yay! 🦖</button>`);
+    hookRoar(key);
+    if (up && l > 1){ setTimeout(()=>wake(key), 750); if (l === 3) confetti(); }
     if (fresh) burst();
   };
   if (DS.kids.length === 1){ give(DS.kids[0]); return; }
