@@ -202,9 +202,71 @@ const PLACES = {
   egypt: { name: "Egypt", country: "Egypt", lat: 29.98, lon: 31.13, fact: "The big pyramids are more than 4,000 years old. That's even older than Grownup Hanna!" },
   japan: { name: "Japan", country: "Japan", lat: 36.7, lon: 138.5, fact: "Japan is made of thousands of islands. That means there is sea all the way around it!" },
   kenya: { name: "Kenya", country: "Kenya", lat: -1.5, lon: 35.2, fact: "Kenya is in Africa. It has lions, elephants, giraffes AND zebras!" },
+  denmark: { name: "Denmark", country: "Denmark", lat: 55.7, lon: 12.5, fact: "Lego was invented in Denmark!" },
+  scotland: { name: "Scotland", country: "United Kingdom", lat: 57.3, lon: -4.4, fact: "Scotland's special animal is the UNICORN. Really!" },
   antarctica: { name: "Antarctica", country: "Antarctica", lat: -72, lon: 125, fact: "It's the coldest place on Earth, right at the bottom of the world!" }
 };
 const ALL_STORIES = [
+  {
+    id: "scotland", date: "2027-01-19",
+    title: "Steggie Goes to Scotland",
+    blurb: "There’s something BIG in the water…",
+    hidden: { page: 4, dino: "little Velociraptor", key: "velociraptor", box: [59, 59, 24, 15] },
+    pages: [
+      { img: "img/scotland1.jpg", text: "Steggie gave the globe a big push. Round and round and round. <b>“Today I'm going to find a MONSTER!”</b>" },
+      { img: "img/scotland2.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! Over the clouds she went, all the way to <b>SCOTLAND!</b>" },
+      { img: "img/scotland3.jpg", place: PLACES.scotland, text: "<b>Thump!</b> She landed in some flowers called heather. They were purple. Steggie was purple. <b>“Ha! You can't see me!”</b> Um… yes we can." },
+      { img: "img/scotland4.jpg", text: "There was a big old castle made of stone. Kings and queens used to live in castles like that! <b>“HELLOOOO!”</b> said Steggie. <b>“Is there any CAKE?”</b>" },
+      { img: "img/scotland5.jpg", text: "Then she met a big hairy cow. A Highland cow! Its long shaggy hair keeps it warm in the snow. <b>“Nice hair,”</b> said Steggie. <b>“Nice rug,”</b> said the cow." },
+      { img: "img/scotland6.jpg", text: "<b>“But where are your EYES?”</b> Steggie had a look under all that hair. <b>“Peekaboo! FOUND you!”</b>" },
+      { img: "img/scotland7.jpg", text: "Then Steggie found some bagpipes. You blow in the pipe, and the bag fills up with air, and out comes the music! She took a great big breath…" },
+      { img: "img/scotland8.jpg", text: "<b>HOOOOONK! SQUEEEEEAL! PAAAAARP!</b> <b>“Please,”</b> said the cow. <b>“Please stop.”</b>" },
+      { img: "img/scotland9.jpg", text: "Next, she went to a big, deep lake. In Scotland, a lake is called a LOCH. People tell stories about a monster called Nessie who lives in one! <b>“I can't see any monster,”</b> said Steggie." },
+      { img: "img/scotland10.jpg", text: "<b>“Nope. No monster here.”</b> Steggie! Look BEHIND you!" },
+      { img: "img/scotland11.jpg", text: "<b>“Oh! Hello!”</b> She wasn't scary at all. She was just shy. <b>“Would you like to come to my place?”</b> asked Steggie." },
+      { img: "img/scotland12.jpg", text: "Back on the farm, Bella went down to the dam for a drink. <b>“STEGGIE! What is THAT?!”</b> <b>“Shhhh,”</b> said Steggie. <b>“She's wearing a disguise.”</b> 🦕" }
+    ]
+  },
+  {
+    id: "ute", date: "2027-01-18",
+    title: "Shelby and the Muddy Ute",
+    blurb: "Vroom, vroom, SPLAT! Uh-oh…",
+    hidden: { page: 5, dino: "little Carnotaurus", key: "carnotaurus", box: [77, 31, 23, 21] },
+    pages: [
+      { img: "img/ute1.jpg", text: "Shelby was going for a drive in the old farm ute. But somebody was already in there. <b>“Come on, Shelby! I've been waiting for AGES!”</b>" },
+      { img: "img/ute2.jpg", text: "<b>VROOM! SPLOOOOOSH!</b> Right through the biggest puddle on the whole farm! Mud went EVERYWHERE!" },
+      { img: "img/ute3.jpg", text: "<b>“AGAIN! AGAIN!”</b> yelled Steggie. Shelby is a very, very good driver." },
+      { img: "img/ute4.jpg", text: "Vroom… vroooom… vroooooom… Hmm. The wheels were going round, but the ute wasn't going anywhere. They were <b>BOGGED!</b>" },
+      { img: "img/ute5.jpg", text: "<b>“Don't worry, Shelby! I'm VERY strong!”</b> Steggie pushed. And she pushed. And she <b>PUUUUUSHED!</b> The ute didn't move one little bit." },
+      { img: "img/ute6.jpg", text: "<b>“Try it now, Shelby!”</b> Round went the wheel. <b>SPLAT! SPLAT! SPLATTER!</b> Oh dear. Steggie was standing in the wrong spot." },
+      { img: "img/ute7.jpg", text: "Who is THIS? It's a <b>MUDASAURUS!</b> <b>“Very funny,”</b> said Steggie." },
+      { img: "img/ute8.jpg", text: "Shelby had a clever idea. Mud is too slippery for wheels. They need something to hold on to! So she pushed a bit of wood right under the tyre." },
+      { img: "img/ute9.jpg", text: "Slowly… slowly… The wheel went up on the wood. It wasn't slipping any more. It was WORKING!" },
+      { img: "img/ute10.jpg", text: "<b>“WOOOOO-HOOOOO!”</b> Out it came! Shelby and Steggie did a big happy dance." },
+      { img: "img/ute11.jpg", text: "The next day, somebody else drove down there. Guess what they got bogged? The TRACTOR! Shelby put her hands on her hips. <b>“Who did THAT?”</b> Nobody said a word." },
+      { img: "img/ute12.jpg", text: "<b>“I don't know why everyone keeps trying to get OUT of the mud,”</b> said the cow. <b>“It's LOVELY in here.”</b> 🐄" }
+    ]
+  },
+  {
+    id: "denmark", date: "2027-01-17",
+    title: "Steggie Goes to Denmark",
+    blurb: "All aboard! Steggie wants to be a VIKING!",
+    hidden: { page: 6, dino: "little Brachiosaurus", key: "brachiosaurus", box: [45, 30, 20, 26] },
+    pages: [
+      { img: "img/denmark1.jpg", text: "Steggie had a good look at Jack's globe. <b>“Olive and Bodhi's grandma is called FARMOR,”</b> she said. <b>“That's a Danish word! I'm going to DENMARK!”</b>" },
+      { img: "img/denmark2.jpg", text: "<b>WHOOOOSH!</b> Up, up and away! All the way to the other side of the world. <b>“Are we there yet?”</b>" },
+      { img: "img/denmark3.jpg", place: PLACES.denmark, text: "<b>Thump!</b> She was in Denmark! The houses were red and blue and orange and yellow. In Denmark, hello is <b>“Hej!”</b> You say it just like <b>“Hi!”</b> Easy!" },
+      { img: "img/denmark4.jpg", text: "And look at all the BIKES! One, two, three, four… lots and lots and LOTS. Nearly everybody in Denmark rides a bike. <b>“I want a go!”</b>" },
+      { img: "img/denmark5.jpg", text: "<b>Ding, ding!</b> Bumpity-bump went the bike, all the way down the street. <b>“Faster! FASTER!”</b>" },
+      { img: "img/denmark6.jpg", text: "Time for a snack! This is a Danish pastry. It was as big as Steggie. <b>Nom, nom, NOM!</b> <b>“Tak!”</b> said Steggie. That means thank you." },
+      { img: "img/denmark7.jpg", text: "Then she saw a great big wooden ship. It was a VIKING ship! Vikings lived a long, long time ago, and they sailed all over the sea. <b>“WOW!”</b>" },
+      { img: "img/denmark8.jpg", text: "Steggie found a Viking helmet just her size. Did you know real Vikings didn't have horns on their helmets? <b>“That's okay,”</b> said Steggie. <b>“I've got my own spikes!”</b>" },
+      { img: "img/denmark9.jpg", text: "<b>“Full speed ahead!”</b> The wind blew. The big stripy sail went <b>FLAP!</b> Captain Steggie the Viking was off to sea!" },
+      { img: "img/denmark10.jpg", text: "When she got home, she missed her ship. So she got a box, and a hammer, and… <b>BANG! BANG! BANG!</b>" },
+      { img: "img/denmark11.jpg", text: "Next, she needed a stripy sail. <b>“That will do nicely,”</b> said Steggie. Um, Steggie? Is that Grownup Hanna's good tea towel?" },
+      { img: "img/denmark12.jpg", text: "<b>“All aboard!”</b> Bella the Viking! Cockatoo the Viking! Chook the Viking! <b>“Where are we going?”</b> asked Bella. <b>“To pinch some BISCUITS!”</b> ⛵" }
+    ]
+  },
   {
     id: "sun", date: "2027-01-16",
     title: "Where Does the Sun Go?",
